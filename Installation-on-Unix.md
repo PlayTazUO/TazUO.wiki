@@ -19,7 +19,22 @@ DYLD_LIBRARY_PATH=./bin/Release/osx/ mono ./bin/Release/ClassicUO.exe
 
 This will create an empty settings.json file to edit with your uo and server info.
 This guide was done using Ubuntu, you may need to change a few commands depending on your OS
+
 Build from source
+
+sudo apt install git <-- Install git
+
+mkdir TazUO && cd TazUO <-- Create and enter TazUO folder
+
+For the next step you may have issues if you don't run this first: git config --global url.https://.insteadOf git://, but you can try without it if you'd like.
+
+git clone https://github.com/jsebold666/TazUO.git . --recursive <-- Clone TazUO into current folder
+
+sudo apt install dotnet-sdk-8.0 <-- Install dotnet
+
+sudo apt install zlib1g-dev <-- Install Zlib
+
+dotnet publish src/ClassicUO.Client/ClassicUO.Client.csproj -c Release -o ../../bin/dist
 
 Download prebuilt
 
