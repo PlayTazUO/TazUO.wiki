@@ -1,4 +1,5 @@
 # Nearby Items
+This shows nearby items on the ground for easier looting/using.  
 
 ![image](https://github.com/user-attachments/assets/adf8c7c3-44cf-485f-ace7-2c07cf0b6b55)
 
