@@ -5,22 +5,63 @@ This was automatically generated on version `v3.28.0.0`.
 This class represents the **API** type.  
 
 ## Properties
-_No properties found._
+- **Found** (*UInt32*)
+- **LeftHandClearedItem** (*UInt32*)
+- **RightHandClearedItem** (*UInt32*)
+- **Backpack** (*Item*)
+- **Player** (*PlayerMobile*)
 
 ## Methods
 
-### SysMsg(message)
+### Attack(serial)
 **Parameters**  
 | Name | Type | Optional |
 | --- | --- | --- |
-| message | String | No |
+| serial | UInt32 | No |
 #### Does not return anything
 
 ***
 
 
-### Player()
-#### Return Type: *PlayerMobile*
+### BandageSelf()
+#### Return Type: *Boolean*
+
+***
+
+
+### ClearLeftHand()
+#### Does not return anything
+
+***
+
+
+### ClearRightHand()
+#### Does not return anything
+
+***
+
+
+### MoveItem(serial, destination, *amt*, *x*, *y*)
+**Parameters**  
+| Name | Type | Optional |
+| --- | --- | --- |
+| serial | UInt32 | No |
+| destination | UInt32 | No |
+| *amt* | *Int32* | YES |
+| *x* | *Int32* | YES |
+| *y* | *Int32* | YES |
+#### Does not return anything
+
+***
+
+
+### SysMsg(message, *hue*)
+**Parameters**  
+| Name | Type | Optional |
+| --- | --- | --- |
+| message | String | No |
+| *hue* | *UInt16* | YES |
+#### Does not return anything
 
 ***
 
@@ -49,8 +90,13 @@ _No properties found._
 ***
 
 
-### Backpack()
-#### Return Type: *Item*
+### UseObject(serial, *skipQueue*)
+**Parameters**  
+| Name | Type | Optional |
+| --- | --- | --- |
+| serial | UInt32 | No |
+| *skipQueue* | *Boolean* | YES |
+#### Does not return anything
 
 ***
 
