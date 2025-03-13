@@ -1,3 +1,6 @@
+[API.zip](https://github.com/user-attachments/files/19237033/API.zip) 👈 You can put this API.py into the same directory as your legion `.py` script, add `import API` to the top of your `.py` script and it will give you some intellisense help.
+
+
 # API  
 This was automatically generated on version `v3.28.0.0`.  
 
