@@ -1,4 +1,4 @@
-[API.zip](https://github.com/user-attachments/files/19238999/API.zip) 👈 You can put this API.py into the same directory as your legion `.py` script, add `import API` to the top of your `.py` script and it will give you some intellisense help.
+[API.zip](https://github.com/user-attachments/files/19241032/API.zip) 👈 You can put this API.py into the same directory as your legion `.py` script, add `import API` to the top of your `.py` script and it will give you some intellisense help.
 
 # API  
 This was automatically generated on version `v3.28.0.0`.  
@@ -12,6 +12,22 @@ This class represents the **API** type.
 - **RightHandClearedItem** (*UInt32*)
 - **Backpack** (*Item*)
 - **Player** (*PlayerMobile*)
+
+## Enums
+### Direction
+| Name | Value |
+| --- | --- |
+| North | 0 |
+| Right | 1 |
+| East | 2 |
+| Down | 3 |
+| South | 4 |
+| Left | 5 |
+| West | 6 |
+| Up | 7 |
+| Running | 128 |
+| NONE | 237 |
+
 
 ## Methods
 
@@ -153,12 +169,35 @@ This class represents the **API** type.
 ***
 
 
+### FindLayer(layer, *serial*)
+**Parameters**  
+| Name | Type | Optional |
+| --- | --- | --- |
+| layer | String | No |
+| *serial* | *UInt32* | YES |
+
+#### Return Type: *Tuple(Boolean, UInt32)*
+***
+
+
 ### UseObject(serial, *skipQueue*)
 **Parameters**  
 | Name | Type | Optional |
 | --- | --- | --- |
 | serial | UInt32 | No |
 | *skipQueue* | *Boolean* | YES |
+#### Does not return anything
+
+***
+
+
+### CreateCooldownBar(seconds, text, hue)
+**Parameters**  
+| Name | Type | Optional |
+| --- | --- | --- |
+| seconds | Double | No |
+| text | String | No |
+| hue | UInt16 | No |
 #### Does not return anything
 
 ***
