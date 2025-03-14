@@ -1,4 +1,4 @@
-[API.zip](https://github.com/user-attachments/files/19237155/API.zip) 👈 You can put this API.py into the same directory as your legion `.py` script, add `import API` to the top of your `.py` script and it will give you some intellisense help.
+[API.zip](https://github.com/user-attachments/files/19238999/API.zip) 👈 You can put this API.py into the same directory as your legion `.py` script, add `import API` to the top of your `.py` script and it will give you some intellisense help.
 
 # API  
 This was automatically generated on version `v3.28.0.0`.  
@@ -63,6 +63,27 @@ This class represents the **API** type.
 ***
 
 
+### ContextMenu(serial, entry)
+**Parameters**  
+| Name | Type | Optional |
+| --- | --- | --- |
+| serial | UInt32 | No |
+| entry | UInt16 | No |
+#### Does not return anything
+
+***
+
+
+### EquipItem(serial)
+**Parameters**  
+| Name | Type | Optional |
+| --- | --- | --- |
+| serial | UInt32 | No |
+#### Does not return anything
+
+***
+
+
 ### MoveItem(serial, destination, *amt*, *x*, *y*)
 **Parameters**  
 | Name | Type | Optional |
@@ -73,6 +94,26 @@ This class represents the **API** type.
 | *x* | *Int32* | YES |
 | *y* | *Int32* | YES |
 #### Does not return anything
+
+***
+
+
+### UseSkill(skillName)
+**Parameters**  
+| Name | Type | Optional |
+| --- | --- | --- |
+| skillName | String | No |
+#### Does not return anything
+
+***
+
+
+### BuffExists(buffName)
+**Parameters**  
+| Name | Type | Optional |
+| --- | --- | --- |
+| buffName | String | No |
+#### Return Type: *Boolean*
 
 ***
 
