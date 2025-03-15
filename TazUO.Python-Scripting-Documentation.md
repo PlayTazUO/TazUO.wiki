@@ -7,9 +7,6 @@ This was automatically generated on version `v3.28.0.0`.
 This class represents the **API** type.  
 
 ## Properties
-- **Found** (*UInt32*)
-- **LeftHandClearedItem** (*UInt32*)
-- **RightHandClearedItem** (*UInt32*)
 - **Backpack** (*Item*)
 - **Player** (*PlayerMobile*)
 
@@ -48,13 +45,13 @@ This class represents the **API** type.
 
 
 ### ClearLeftHand()
-#### Does not return anything
+#### Return Type: *Item*
 
 ***
 
 
 ### ClearRightHand()
-#### Does not return anything
+#### Return Type: *Item*
 
 ***
 
@@ -164,7 +161,7 @@ This class represents the **API** type.
 | *range* | *UInt16* | YES |
 | *hue* | *UInt16* | YES |
 | *minamount* | *UInt16* | YES |
-#### Return Type: *Boolean*
+#### Return Type: *Item*
 
 ***
 
@@ -175,8 +172,8 @@ This class represents the **API** type.
 | --- | --- | --- |
 | layer | String | No |
 | *serial* | *UInt32* | YES |
+#### Return Type: *Item*
 
-#### Return Type: *Tuple(Boolean, UInt32)*
 ***
 
 
