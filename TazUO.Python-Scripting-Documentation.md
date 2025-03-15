@@ -1,4 +1,4 @@
-[API.zip](https://github.com/user-attachments/files/19241032/API.zip) 👈 You can put this API.py into the same directory as your legion `.py` script, add `import API` to the top of your `.py` script and it will give you some intellisense help.
+[API.zip](https://github.com/user-attachments/files/19257713/API.zip) 👈 You can put this API.py into the same directory as your legion `.py` script, add `import API` to the top of your `.py` script and it will give you some intellisense help.
 
 # API  
 This was automatically generated on version `v3.28.0.0`.  
@@ -195,6 +195,22 @@ This class represents the **API** type.
 | seconds | Double | No |
 | text | String | No |
 | hue | UInt16 | No |
+#### Does not return anything
+
+***
+
+
+### IgnoreObject(serial)
+**Parameters**  
+| Name | Type | Optional |
+| --- | --- | --- |
+| serial | UInt32 | No |
+#### Does not return anything
+
+***
+
+
+### ClearIgnoreList()
 #### Does not return anything
 
 ***
