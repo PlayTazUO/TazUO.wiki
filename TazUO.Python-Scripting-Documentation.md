@@ -1,4 +1,4 @@
-[API.zip](https://github.com/user-attachments/files/19257713/API.zip) 👈 You can put this API.py into the same directory as your legion `.py` script, add `import API` to the top of your `.py` script and it will give you some intellisense help.
+[API.zip](https://github.com/user-attachments/files/19278278/API.zip) 👈 You can put this API.py into the same directory as your legion `.py` script, add `import API` to the top of your `.py` script and it will give you some intelli-sense help.
 
 # API  
 This was automatically generated on version `v3.28.0.0`.  
@@ -11,20 +11,7 @@ This class represents the **API** type.
 - **Player** (*PlayerMobile*)
 
 ## Enums
-### Direction
-| Name | Value |
-| --- | --- |
-| North | 0 |
-| Right | 1 |
-| East | 2 |
-| Down | 3 |
-| South | 4 |
-| Left | 5 |
-| West | 6 |
-| Up | 7 |
-| Running | 128 |
-| NONE | 237 |
-
+_No enums found._
 
 ## Methods
 
@@ -211,6 +198,158 @@ This class represents the **API** type.
 
 
 ### ClearIgnoreList()
+#### Does not return anything
+
+***
+
+
+### Pathfind(x, y, z, *distance*)
+**Parameters**  
+| Name | Type | Optional |
+| --- | --- | --- |
+| x | Int32 | No |
+| y | Int32 | No |
+| z | Int32 | No |
+| *distance* | *Int32* | YES |
+#### Does not return anything
+
+***
+
+
+### Pathfind(entity, *distance*)
+**Parameters**  
+| Name | Type | Optional |
+| --- | --- | --- |
+| entity | UInt32 | No |
+| *distance* | *Int32* | YES |
+#### Does not return anything
+
+***
+
+
+### Pathfinding()
+#### Return Type: *Boolean*
+
+***
+
+
+### AutoFollow(mobile)
+**Parameters**  
+| Name | Type | Optional |
+| --- | --- | --- |
+| mobile | UInt32 | No |
+#### Does not return anything
+
+***
+
+
+### CancelPathfinding()
+#### Does not return anything
+
+***
+
+
+### CancelAutoFollow()
+#### Does not return anything
+
+***
+
+
+### Rename(serial, name)
+**Parameters**  
+| Name | Type | Optional |
+| --- | --- | --- |
+| serial | UInt32 | No |
+| name | String | No |
+#### Does not return anything
+
+***
+
+
+### Dismount()
+#### Return Type: *UInt32*
+
+***
+
+
+### Mount(serial)
+**Parameters**  
+| Name | Type | Optional |
+| --- | --- | --- |
+| serial | UInt32 | No |
+#### Does not return anything
+
+***
+
+
+### UseType(graphic, *hue*, *container*, *skipQueue*)
+**Parameters**  
+| Name | Type | Optional |
+| --- | --- | --- |
+| graphic | UInt32 | No |
+| *hue* | *UInt16* | YES |
+| *container* | *UInt32* | YES |
+| *skipQueue* | *Boolean* | YES |
+#### Does not return anything
+
+***
+
+
+### WaitForTarget(*targetType*, *timeout*)
+**Parameters**  
+| Name | Type | Optional |
+| --- | --- | --- |
+| *targetType* | *String* | YES |
+| *timeout* | *Double* | YES |
+#### Return Type: *Boolean*
+
+***
+
+
+### Target(serial)
+**Parameters**  
+| Name | Type | Optional |
+| --- | --- | --- |
+| serial | UInt32 | No |
+#### Does not return anything
+
+***
+
+
+### TargetSelf()
+#### Does not return anything
+
+***
+
+
+### Stop()
+#### Does not return anything
+
+***
+
+
+### SetSkillLock(skill, up_down_locked)
+**Parameters**  
+| Name | Type | Optional |
+| --- | --- | --- |
+| skill | String | No |
+| up_down_locked | String | No |
+#### Does not return anything
+
+***
+
+
+### Logout()
+#### Does not return anything
+
+***
+
+
+### Turn(direction)
+**Parameters**  
+| Name | Type | Optional |
+| --- | --- | --- |
+| direction | String | No |
 #### Does not return anything
 
 ***
