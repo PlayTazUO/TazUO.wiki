@@ -1,4 +1,4 @@
-[API.zip](https://github.com/user-attachments/files/19278278/API.zip) 👈 You can put this API.py into the same directory as your legion `.py` script, add `import API` to the top of your `.py` script and it will give you some intelli-sense help.
+[API.zip](https://github.com/user-attachments/files/19279448/API.zip) 👈 You can put this API.py into the same directory as your legion `.py` script, add `import API` to the top of your `.py` script and it will give you some intelli-sense help.
 
 # API  
 This was automatically generated on version `v3.28.0.0`.  
@@ -316,7 +316,28 @@ _No enums found._
 ***
 
 
+### RequestTarget(*timeout*)
+**Parameters**  
+| Name | Type | Optional |
+| --- | --- | --- |
+| *timeout* | *Double* | YES |
+#### Return Type: *UInt32*
+
+***
+
+
 ### TargetSelf()
+#### Does not return anything
+
+***
+
+
+### TargetLandRel(xOffset, yOffset)
+**Parameters**  
+| Name | Type | Optional |
+| --- | --- | --- |
+| xOffset | Int32 | No |
+| yOffset | Int32 | No |
 #### Does not return anything
 
 ***
@@ -351,6 +372,47 @@ _No enums found._
 | --- | --- | --- |
 | direction | String | No |
 #### Does not return anything
+
+***
+
+
+### ItemsInContainer(container)
+**Parameters**  
+| Name | Type | Optional |
+| --- | --- | --- |
+| container | UInt32 | No |
+#### Return Type: *Item[]*
+
+***
+
+
+### ItemNameAndProps(serial)
+**Parameters**  
+| Name | Type | Optional |
+| --- | --- | --- |
+| serial | UInt32 | No |
+#### Return Type: *String*
+
+***
+
+
+### HasGump(*ID*)
+**Parameters**  
+| Name | Type | Optional |
+| --- | --- | --- |
+| *ID* | *UInt32* | YES |
+#### Return Type: *UInt32*
+
+***
+
+
+### ReplyGump(button, *gump*)
+**Parameters**  
+| Name | Type | Optional |
+| --- | --- | --- |
+| button | Int32 | No |
+| *gump* | *UInt32* | YES |
+#### Return Type: *Boolean*
 
 ***
 
