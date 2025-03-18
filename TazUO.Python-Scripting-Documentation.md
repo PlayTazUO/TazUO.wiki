@@ -12,7 +12,9 @@
 
 ## Methods
 
-### Attack(serial)
+<details>
+<summary><h3>Attack(serial)</h3></summary>
+
 *Attack a mobile*
 
 **Parameters**  
@@ -21,34 +23,50 @@
 | serial | uint | No |  |
 #### Does not return anything
 
+</details>
+
 ***
 
 
-### BandageSelf()
+<details>
+<summary><h3>BandageSelf()</h3></summary>
+
 *Attempt to bandage yourself. Older clients this will not work, you will need to find a bandage, use it, and target yourself.*
 
 #### Return Type: *bool*
 
+</details>
+
 ***
 
 
-### ClearLeftHand()
+<details>
+<summary><h3>ClearLeftHand()</h3></summary>
+
 *If you have an item in your left hand, move it to your backpack*
 
 #### Return Type: *Item*
 
+</details>
+
 ***
 
 
-### ClearRightHand()
+<details>
+<summary><h3>ClearRightHand()</h3></summary>
+
 *If you have an item in your right hand, move it to your backpack*
 
 #### Return Type: *Item*
 
+</details>
+
 ***
 
 
-### ClickObject(serial)
+<details>
+<summary><h3>ClickObject(serial)</h3></summary>
+
 *Single click an object*
 
 **Parameters**  
@@ -57,10 +75,14 @@
 | serial | uint | No |  |
 #### Does not return anything
 
+</details>
+
 ***
 
 
-### Contents(serial)
+<details>
+<summary><h3>Contents(serial)</h3></summary>
+
 *Get an item count for the contents of a container*
 
 **Parameters**  
@@ -69,10 +91,14 @@
 | serial | uint | No |  |
 #### Return Type: *int*
 
+</details>
+
 ***
 
 
-### ContextMenu(serial, entry)
+<details>
+<summary><h3>ContextMenu(serial, entry)</h3></summary>
+
 *Send a context menu(right click menu) response.*
 
 **Parameters**  
@@ -82,10 +108,14 @@
 | entry | ushort | No |  |
 #### Does not return anything
 
+</details>
+
 ***
 
 
-### EquipItem(serial)
+<details>
+<summary><h3>EquipItem(serial)</h3></summary>
+
 *Attempt to equip an item. Layer is automatically detected.*
 
 **Parameters**  
@@ -94,10 +124,14 @@
 | serial | uint | No |  |
 #### Does not return anything
 
+</details>
+
 ***
 
 
-### MoveItem(serial, destination, amt, x, y)
+<details>
+<summary><h3>MoveItem(serial, destination, amt, x, y)</h3></summary>
+
 *Move an item to another container*
 
 **Parameters**  
@@ -110,10 +144,14 @@
 | y | int | Yes | Y coordinate inside a container |
 #### Does not return anything
 
+</details>
+
 ***
 
 
-### MoveItemOffset(serial, amt, x, y, z)
+<details>
+<summary><h3>MoveItemOffset(serial, amt, x, y, z)</h3></summary>
+
 *Move an item to the ground near you*
 
 **Parameters**  
@@ -126,10 +164,14 @@
 | z | int | Yes | Offset from your location |
 #### Does not return anything
 
+</details>
+
 ***
 
 
-### UseSkill(skillName)
+<details>
+<summary><h3>UseSkill(skillName)</h3></summary>
+
 *Use a skill*
 
 **Parameters**  
@@ -138,10 +180,14 @@
 | skillName | string | No |  |
 #### Does not return anything
 
+</details>
+
 ***
 
 
-### BuffExists(buffName)
+<details>
+<summary><h3>BuffExists(buffName)</h3></summary>
+
 *Check if a buff is active*
 
 **Parameters**  
@@ -150,10 +196,14 @@
 | buffName | string | No | The name/title of the buff |
 #### Return Type: *bool*
 
+</details>
+
 ***
 
 
-### SysMsg(message, hue)
+<details>
+<summary><h3>SysMsg(message, hue)</h3></summary>
+
 *Show a system message(Left side of screen)*
 
 **Parameters**  
@@ -163,10 +213,14 @@
 | hue | ushort | Yes | Color of the message |
 #### Does not return anything
 
+</details>
+
 ***
 
 
-### FindItem(serial)
+<details>
+<summary><h3>FindItem(serial)</h3></summary>
+
 *Try to get an item by its serial*
 
 **Parameters**  
@@ -175,10 +229,14 @@
 | serial | uint | No | The serial |
 #### Return Type: *Item*
 
+</details>
+
 ***
 
 
-### FindType(graphic, container, range, hue, minamount)
+<details>
+<summary><h3>FindType(graphic, container, range, hue, minamount)</h3></summary>
+
 *Attempt to find an item by type(graphic)*
 
 **Parameters**  
@@ -191,10 +249,14 @@
 | minamount | ushort | Yes | Only match if item stack is at lease this much |
 #### Return Type: *Item*
 
+</details>
+
 ***
 
 
-### FindLayer(layer, serial)
+<details>
+<summary><h3>FindLayer(layer, serial)</h3></summary>
+
 *Attempt to find an item on a layer*
 
 **Parameters**  
@@ -204,10 +266,14 @@
 | serial | uint | Yes | Optional, if not set it will check yourself, otherwise it will check the mobile requested |
 #### Return Type: *Item*
 
+</details>
+
 ***
 
 
-### UseObject(serial, skipQueue)
+<details>
+<summary><h3>UseObject(serial, skipQueue)</h3></summary>
+
 *Attempt to use(double click) an object.*
 
 **Parameters**  
@@ -217,10 +283,14 @@
 | skipQueue | bool | Yes | Defaults true, set to false to use a double click queue |
 #### Does not return anything
 
+</details>
+
 ***
 
 
-### CreateCooldownBar(seconds, text, hue)
+<details>
+<summary><h3>CreateCooldownBar(seconds, text, hue)</h3></summary>
+
 *Create a cooldown bar*
 
 **Parameters**  
@@ -231,10 +301,14 @@
 | hue | ushort | No | Hue to color the cooldown bar |
 #### Does not return anything
 
+</details>
+
 ***
 
 
-### IgnoreObject(serial)
+<details>
+<summary><h3>IgnoreObject(serial)</h3></summary>
+
 *Adds an item or mobile to your ignore list.*
 
 **Parameters**  
@@ -243,18 +317,26 @@
 | serial | uint | No | The item/mobile serial |
 #### Does not return anything
 
+</details>
+
 ***
 
 
-### ClearIgnoreList()
+<details>
+<summary><h3>ClearIgnoreList()</h3></summary>
+
 *Clears the ignore list*
 
 #### Does not return anything
 
+</details>
+
 ***
 
 
-### Pathfind(x, y, z, distance)
+<details>
+<summary><h3>Pathfind(x, y, z, distance)</h3></summary>
+
 *Attempt to pathfind to a location*
 
 **Parameters**  
@@ -266,10 +348,14 @@
 | distance | int | Yes | Distance away from goal to stop. |
 #### Does not return anything
 
+</details>
+
 ***
 
 
-### Pathfind(entity, distance)
+<details>
+<summary><h3>Pathfind(entity, distance)</h3></summary>
+
 *Attempt to pathfind to a mobile or item*
 
 **Parameters**  
@@ -279,18 +365,26 @@
 | distance | int | Yes | Distance to stop from goal |
 #### Does not return anything
 
+</details>
+
 ***
 
 
-### Pathfinding()
+<details>
+<summary><h3>Pathfinding()</h3></summary>
+
 *Check if you are already pathfinding.*
 
 #### Return Type: *bool*
 
+</details>
+
 ***
 
 
-### AutoFollow(mobile)
+<details>
+<summary><h3>AutoFollow(mobile)</h3></summary>
+
 *Automatically follow a mobile*
 
 **Parameters**  
@@ -299,26 +393,38 @@
 | mobile | uint | No | The mobile |
 #### Does not return anything
 
+</details>
+
 ***
 
 
-### CancelPathfinding()
+<details>
+<summary><h3>CancelPathfinding()</h3></summary>
+
 *Cancel pathfinding.*
 
 #### Does not return anything
 
+</details>
+
 ***
 
 
-### CancelAutoFollow()
+<details>
+<summary><h3>CancelAutoFollow()</h3></summary>
+
 *Cancel auto follow mode*
 
 #### Does not return anything
 
+</details>
+
 ***
 
 
-### Rename(serial, name)
+<details>
+<summary><h3>Rename(serial, name)</h3></summary>
+
 *Attempt to rename something like a pet*
 
 **Parameters**  
@@ -328,18 +434,26 @@
 | name | string | No | The new name |
 #### Does not return anything
 
+</details>
+
 ***
 
 
-### Dismount()
+<details>
+<summary><h3>Dismount()</h3></summary>
+
 *Attempt to dismount if mounted*
 
 #### Return Type: *uint*
 
+</details>
+
 ***
 
 
-### Mount(serial)
+<details>
+<summary><h3>Mount(serial)</h3></summary>
+
 *Attempt to mount(double click)*
 
 **Parameters**  
@@ -348,10 +462,14 @@
 | serial | uint | No |  |
 #### Does not return anything
 
+</details>
+
 ***
 
 
-### UseType(graphic, hue, container, skipQueue)
+<details>
+<summary><h3>UseType(graphic, hue, container, skipQueue)</h3></summary>
+
 *Attempt to use the first item found by graphic(type)*
 
 **Parameters**  
@@ -363,10 +481,14 @@
 | skipQueue | bool | Yes | Defaults to true, set to false to queue the double click |
 #### Does not return anything
 
+</details>
+
 ***
 
 
-### WaitForTarget(targetType, timeout)
+<details>
+<summary><h3>WaitForTarget(targetType, timeout)</h3></summary>
+
 *Wait for a target cursor*
 
 **Parameters**  
@@ -376,10 +498,14 @@
 | timeout | double | Yes | Duration in seconds to wait |
 #### Return Type: *bool*
 
+</details>
+
 ***
 
 
-### Target(serial)
+<details>
+<summary><h3>Target(serial)</h3></summary>
+
 *Target an item or mobile*
 
 **Parameters**  
@@ -388,10 +514,14 @@
 | serial | uint | No | Serial of the item/mobile to target |
 #### Does not return anything
 
+</details>
+
 ***
 
 
-### RequestTarget(timeout)
+<details>
+<summary><h3>RequestTarget(timeout)</h3></summary>
+
 *Request the player to target something*
 
 **Parameters**  
@@ -400,18 +530,26 @@
 | timeout | double | Yes |  |
 #### Return Type: *uint*
 
+</details>
+
 ***
 
 
-### TargetSelf()
+<details>
+<summary><h3>TargetSelf()</h3></summary>
+
 *Target yourself*
 
 #### Does not return anything
 
+</details>
+
 ***
 
 
-### TargetLandRel(xOffset, yOffset)
+<details>
+<summary><h3>TargetLandRel(xOffset, yOffset)</h3></summary>
+
 *Target a land tile*
 
 **Parameters**  
@@ -421,10 +559,14 @@
 | yOffset | int | No | Y from your position |
 #### Does not return anything
 
+</details>
+
 ***
 
 
-### TargetTileRel(xOffset, yOffset, graphic)
+<details>
+<summary><h3>TargetTileRel(xOffset, yOffset, graphic)</h3></summary>
+
 *Target a tile relative to your location*
 
 **Parameters**  
@@ -435,26 +577,38 @@
 | graphic | uint | Yes | Optional graphic, will only target if tile matches this |
 #### Does not return anything
 
+</details>
+
 ***
 
 
-### CancelTarget()
+<details>
+<summary><h3>CancelTarget()</h3></summary>
+
 *Cancel targeting*
 
 #### Does not return anything
 
+</details>
+
 ***
 
 
-### Stop()
+<details>
+<summary><h3>Stop()</h3></summary>
+
 *Stops the current script*
 
 #### Does not return anything
 
+</details>
+
 ***
 
 
-### SetSkillLock(skill, up_down_locked)
+<details>
+<summary><h3>SetSkillLock(skill, up_down_locked)</h3></summary>
+
 *Set a skills lock status*
 
 **Parameters**  
@@ -464,18 +618,26 @@
 | up_down_locked | string | No | up/down/locked |
 #### Does not return anything
 
+</details>
+
 ***
 
 
-### Logout()
+<details>
+<summary><h3>Logout()</h3></summary>
+
 *Logout of the game*
 
 #### Does not return anything
 
+</details>
+
 ***
 
 
-### Turn(direction)
+<details>
+<summary><h3>Turn(direction)</h3></summary>
+
 *Turn your character a specific direction*
 
 **Parameters**  
@@ -484,10 +646,14 @@
 | direction | string | No | north, northeast, etc |
 #### Does not return anything
 
+</details>
+
 ***
 
 
-### ItemsInContainer(container)
+<details>
+<summary><h3>ItemsInContainer(container)</h3></summary>
+
 *Get all items in a container*
 
 **Parameters**  
@@ -496,10 +662,14 @@
 | container | uint | No |  |
 #### Return Type: *Item[]*
 
+</details>
+
 ***
 
 
-### ItemNameAndProps(serial)
+<details>
+<summary><h3>ItemNameAndProps(serial)</h3></summary>
+
 *Gets item name and properties*
 
 **Parameters**  
@@ -508,10 +678,14 @@
 | serial | uint | No |  |
 #### Return Type: *string*
 
+</details>
+
 ***
 
 
-### HasGump(ID)
+<details>
+<summary><h3>HasGump(ID)</h3></summary>
+
 *Check if a player has a server gump*
 
 **Parameters**  
@@ -520,10 +694,14 @@
 | ID | uint | Yes | Skip to check if player has any gump from server. |
 #### Return Type: *uint*
 
+</details>
+
 ***
 
 
-### ReplyGump(button, gump)
+<details>
+<summary><h3>ReplyGump(button, gump)</h3></summary>
+
 *Reply to a gump*
 
 **Parameters**  
@@ -533,10 +711,14 @@
 | gump | uint | Yes | Gump ID, leave blank to reply to last gump |
 #### Return Type: *bool*
 
+</details>
+
 ***
 
 
-### CloseGump(ID)
+<details>
+<summary><h3>CloseGump(ID)</h3></summary>
+
 *Close the last gump open, or a specific gump*
 
 **Parameters**  
@@ -545,18 +727,26 @@
 | ID | uint | Yes |  |
 #### Does not return anything
 
+</details>
+
 ***
 
 
-### ToggleFly()
+<details>
+<summary><h3>ToggleFly()</h3></summary>
+
 *Toggle flying if you are a gargoyle*
 
 #### Does not return anything
 
+</details>
+
 ***
 
 
-### ToggleAbility(ability)
+<details>
+<summary><h3>ToggleAbility(ability)</h3></summary>
+
 *Toggle an ability*
 
 **Parameters**  
@@ -565,26 +755,38 @@
 | ability | string | No | primary/secondary/stun/disarm |
 #### Does not return anything
 
+</details>
+
 ***
 
 
-### PrimaryAbilityActive()
+<details>
+<summary><h3>PrimaryAbilityActive()</h3></summary>
+
 *Check if your primary ability is active*
 
 #### Return Type: *bool*
 
+</details>
+
 ***
 
 
-### SecondaryAbilityActive()
+<details>
+<summary><h3>SecondaryAbilityActive()</h3></summary>
+
 *Check if your secondary ability is active*
 
 #### Return Type: *bool*
 
+</details>
+
 ***
 
 
-### InJournal(msg)
+<details>
+<summary><h3>InJournal(msg)</h3></summary>
+
 *Check if your journal contains a message*
 
 **Parameters**  
@@ -593,18 +795,26 @@
 | msg | string | No | The message to check for |
 #### Return Type: *bool*
 
+</details>
+
 ***
 
 
-### ClearJournal()
+<details>
+<summary><h3>ClearJournal()</h3></summary>
+
 *Clear your journal(This is specific for each script)*
 
 #### Does not return anything
 
+</details>
+
 ***
 
 
-### CastSpell(spellName)
+<details>
+<summary><h3>CastSpell(spellName)</h3></summary>
+
 *Attempt to cast a spell by its name*
 
 **Parameters**  
@@ -613,10 +823,14 @@
 | spellName | string | No | This can be a partial match. Fireba will cast Fireball. |
 #### Does not return anything
 
+</details>
+
 ***
 
 
-### Run(direction)
+<details>
+<summary><h3>Run(direction)</h3></summary>
+
 *Run in a direction*
 
 **Parameters**  
@@ -625,10 +839,14 @@
 | direction | string | No | north/northeast/south/west/etc |
 #### Does not return anything
 
+</details>
+
 ***
 
 
-### Walk(direction)
+<details>
+<summary><h3>Walk(direction)</h3></summary>
+
 *Walk in a direction*
 
 **Parameters**  
@@ -637,10 +855,14 @@
 | direction | string | No | north/northeast/south/west/etc |
 #### Does not return anything
 
+</details>
+
 ***
 
 
-### Pause(seconds)
+<details>
+<summary><h3>Pause(seconds)</h3></summary>
+
 *Pause the script*
 
 **Parameters**  
@@ -649,18 +871,26 @@
 | seconds | double | No |  |
 #### Does not return anything
 
+</details>
+
 ***
 
 
-### ToggleAutoLoot()
+<details>
+<summary><h3>ToggleAutoLoot()</h3></summary>
+
 *Toggle autolooting on or off*
 
 #### Does not return anything
 
+</details>
+
 ***
 
 
-### Virtue(virtue)
+<details>
+<summary><h3>Virtue(virtue)</h3></summary>
+
 *Use a virtue*
 
 **Parameters**  
@@ -668,6 +898,8 @@
 | --- | --- | --- | --- |
 | virtue | string | No | honor/sacrifice/valor |
 #### Does not return anything
+
+</details>
 
 ***
 
