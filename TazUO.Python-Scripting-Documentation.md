@@ -1,6 +1,6 @@
-[API.zip](https://github.com/user-attachments/files/19304664/API.zip) 👈 You can put this API.py into the same directory as your legion `.py` script, add `import API` to the top of your `.py` script and it will give you some intelli-sense help.
+[API.zip](https://github.com/user-attachments/files/19327336/API.zip) 👈 You can put this API.py into the same directory as your legion `.py` script, add `import API` to the top of your `.py` script and it will give you some intelli-sense help.
 
-This was generated on `3/17/2025`.
+This was generated on `3/18/2025`.
 # API  
 
 ## Class Description
@@ -10,6 +10,17 @@ This was generated on `3/17/2025`.
 - **Backpack** (*Item*)
   - *Get the players backpack*
 - **Player** (*PlayerMobile*)
+
+## Enums
+### ScanType
+
+**Values:**
+- Hostile
+- Party
+- Followers
+- Objects
+- Mobiles
+
 
 ## Methods
 
@@ -196,6 +207,22 @@ This was generated on `3/17/2025`.
 | Name | Type | Optional | Description |
 | --- | --- | --- | --- |
 | skillName | string | No |  |
+#### Does not return anything
+
+</details>
+
+***
+
+
+<details>
+<summary><h3>CastSpell(spellName)</h3></summary>
+
+*Attempt to cast a spell by its name*
+
+**Parameters**  
+| Name | Type | Optional | Description |
+| --- | --- | --- | --- |
+| spellName | string | No | This can be a partial match. Fireba will cast Fireball. |
 #### Does not return anything
 
 </details>
@@ -419,6 +446,22 @@ This was generated on `3/17/2025`.
 
 
 <details>
+<summary><h3>ItemsInContainer(container)</h3></summary>
+
+*Get all items in a container*
+
+**Parameters**  
+| Name | Type | Optional | Description |
+| --- | --- | --- | --- |
+| container | uint | No |  |
+#### Return Type: *Item[]*
+
+</details>
+
+***
+
+
+<details>
 <summary><h3>UseType(graphic, hue, container, skipQueue)</h3></summary>
 
 *Attempt to use the first item found by graphic(type)*
@@ -477,6 +520,22 @@ This was generated on `3/17/2025`.
 *Clears the ignore list*
 
 #### Does not return anything
+
+</details>
+
+***
+
+
+<details>
+<summary><h3>OnIgnoreList(serial)</h3></summary>
+
+*Check if a serial is on the ignore list*
+
+**Parameters**  
+| Name | Type | Optional | Description |
+| --- | --- | --- | --- |
+| serial | uint | No |  |
+#### Return Type: *bool*
 
 </details>
 
@@ -596,6 +655,22 @@ This was generated on `3/17/2025`.
 | Name | Type | Optional | Description |
 | --- | --- | --- | --- |
 | direction | string | No | north/northeast/south/west/etc |
+#### Does not return anything
+
+</details>
+
+***
+
+
+<details>
+<summary><h3>Turn(direction)</h3></summary>
+
+*Turn your character a specific direction*
+
+**Parameters**  
+| Name | Type | Optional | Description |
+| --- | --- | --- | --- |
+| direction | string | No | north, northeast, etc |
 #### Does not return anything
 
 </details>
@@ -786,38 +861,6 @@ This was generated on `3/17/2025`.
 
 
 <details>
-<summary><h3>Turn(direction)</h3></summary>
-
-*Turn your character a specific direction*
-
-**Parameters**  
-| Name | Type | Optional | Description |
-| --- | --- | --- | --- |
-| direction | string | No | north, northeast, etc |
-#### Does not return anything
-
-</details>
-
-***
-
-
-<details>
-<summary><h3>ItemsInContainer(container)</h3></summary>
-
-*Get all items in a container*
-
-**Parameters**  
-| Name | Type | Optional | Description |
-| --- | --- | --- | --- |
-| container | uint | No |  |
-#### Return Type: *Item[]*
-
-</details>
-
-***
-
-
-<details>
 <summary><h3>ItemNameAndProps(serial)</h3></summary>
 
 *Gets item name and properties*
@@ -963,22 +1006,6 @@ This was generated on `3/17/2025`.
 
 
 <details>
-<summary><h3>CastSpell(spellName)</h3></summary>
-
-*Attempt to cast a spell by its name*
-
-**Parameters**  
-| Name | Type | Optional | Description |
-| --- | --- | --- | --- |
-| spellName | string | No | This can be a partial match. Fireba will cast Fireball. |
-#### Does not return anything
-
-</details>
-
-***
-
-
-<details>
 <summary><h3>Pause(seconds)</h3></summary>
 
 *Pause the script*
@@ -1028,6 +1055,23 @@ This was generated on `3/17/2025`.
 | --- | --- | --- | --- |
 | virtue | string | No | honor/sacrifice/valor |
 #### Does not return anything
+
+</details>
+
+***
+
+
+<details>
+<summary><h3>NearestEntity(scanType, maxDistance)</h3></summary>
+
+*Find the nearest item/mobile based on scan type*
+
+**Parameters**  
+| Name | Type | Optional | Description |
+| --- | --- | --- | --- |
+| scanType | ScanType | No |  |
+| maxDistance | int | Yes |  |
+#### Return Type: *Entity*
 
 </details>
 
