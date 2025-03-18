@@ -1,5 +1,6 @@
-[API.zip](https://github.com/user-attachments/files/19303817/API.zip) 👈 You can put this API.py into the same directory as your legion `.py` script, add `import API` to the top of your `.py` script and it will give you some intelli-sense help.
+[API.zip](https://github.com/user-attachments/files/19304664/API.zip) 👈 You can put this API.py into the same directory as your legion `.py` script, add `import API` to the top of your `.py` script and it will give you some intelli-sense help.
 
+This was generated on `3/17/2025`.
 # API  
 
 ## Class Description
@@ -73,6 +74,23 @@
 | Name | Type | Optional | Description |
 | --- | --- | --- | --- |
 | serial | uint | No |  |
+#### Does not return anything
+
+</details>
+
+***
+
+
+<details>
+<summary><h3>UseObject(serial, skipQueue)</h3></summary>
+
+*Attempt to use(double click) an object.*
+
+**Parameters**  
+| Name | Type | Optional | Description |
+| --- | --- | --- | --- |
+| serial | uint | No | The serial |
+| skipQueue | bool | Yes | Defaults true, set to false to use a double click queue |
 #### Does not return anything
 
 </details>
@@ -219,6 +237,135 @@
 
 
 <details>
+<summary><h3>Msg(message)</h3></summary>
+
+*Say a message.*
+
+**Parameters**  
+| Name | Type | Optional | Description |
+| --- | --- | --- | --- |
+| message | string | No | The message to say |
+#### Does not return anything
+
+</details>
+
+***
+
+
+<details>
+<summary><h3>HeadMsg(message, serial)</h3></summary>
+
+*Show a message above a mobile or item, this is only visible to you*
+
+**Parameters**  
+| Name | Type | Optional | Description |
+| --- | --- | --- | --- |
+| message | string | No | The message |
+| serial | uint | No | The item or mobile |
+#### Does not return anything
+
+</details>
+
+***
+
+
+<details>
+<summary><h3>PartyMsg(message)</h3></summary>
+
+*Send a message to your party*
+
+**Parameters**  
+| Name | Type | Optional | Description |
+| --- | --- | --- | --- |
+| message | string | No | The message |
+#### Does not return anything
+
+</details>
+
+***
+
+
+<details>
+<summary><h3>GuildMsg(message)</h3></summary>
+
+*Send your guild a message*
+
+**Parameters**  
+| Name | Type | Optional | Description |
+| --- | --- | --- | --- |
+| message | string | No |  |
+#### Does not return anything
+
+</details>
+
+***
+
+
+<details>
+<summary><h3>AllyMsg(message)</h3></summary>
+
+*Send a message to your alliance*
+
+**Parameters**  
+| Name | Type | Optional | Description |
+| --- | --- | --- | --- |
+| message | string | No |  |
+#### Does not return anything
+
+</details>
+
+***
+
+
+<details>
+<summary><h3>WhisperMsg(message)</h3></summary>
+
+*Whisper a message*
+
+**Parameters**  
+| Name | Type | Optional | Description |
+| --- | --- | --- | --- |
+| message | string | No |  |
+#### Does not return anything
+
+</details>
+
+***
+
+
+<details>
+<summary><h3>YellMsg(message)</h3></summary>
+
+*Yell a message*
+
+**Parameters**  
+| Name | Type | Optional | Description |
+| --- | --- | --- | --- |
+| message | string | No |  |
+#### Does not return anything
+
+</details>
+
+***
+
+
+<details>
+<summary><h3>EmoteMsg(message)</h3></summary>
+
+*Emote a message*
+
+**Parameters**  
+| Name | Type | Optional | Description |
+| --- | --- | --- | --- |
+| message | string | No |  |
+#### Does not return anything
+
+</details>
+
+***
+
+
+<details>
 <summary><h3>FindItem(serial)</h3></summary>
 
 *Try to get an item by its serial*
@@ -272,15 +419,17 @@
 
 
 <details>
-<summary><h3>UseObject(serial, skipQueue)</h3></summary>
+<summary><h3>UseType(graphic, hue, container, skipQueue)</h3></summary>
 
-*Attempt to use(double click) an object.*
+*Attempt to use the first item found by graphic(type)*
 
 **Parameters**  
 | Name | Type | Optional | Description |
 | --- | --- | --- | --- |
-| serial | uint | No | The serial |
-| skipQueue | bool | Yes | Defaults true, set to false to use a double click queue |
+| graphic | uint | No | Graphic/Type |
+| hue | ushort | Yes | Hue of item |
+| container | uint | Yes | Parent container |
+| skipQueue | bool | Yes | Defaults to true, set to false to queue the double click |
 #### Does not return anything
 
 </details>
@@ -344,7 +493,7 @@
 | --- | --- | --- | --- |
 | x | int | No |  |
 | y | int | No |  |
-| z | int | No |  |
+| z | int | Yes |  |
 | distance | int | Yes | Distance away from goal to stop. |
 #### Does not return anything
 
@@ -383,6 +532,18 @@
 
 
 <details>
+<summary><h3>CancelPathfinding()</h3></summary>
+
+*Cancel pathfinding.*
+
+#### Does not return anything
+
+</details>
+
+***
+
+
+<details>
 <summary><h3>AutoFollow(mobile)</h3></summary>
 
 *Automatically follow a mobile*
@@ -399,9 +560,9 @@
 
 
 <details>
-<summary><h3>CancelPathfinding()</h3></summary>
+<summary><h3>CancelAutoFollow()</h3></summary>
 
-*Cancel pathfinding.*
+*Cancel auto follow mode*
 
 #### Does not return anything
 
@@ -411,10 +572,30 @@
 
 
 <details>
-<summary><h3>CancelAutoFollow()</h3></summary>
+<summary><h3>Run(direction)</h3></summary>
 
-*Cancel auto follow mode*
+*Run in a direction*
 
+**Parameters**  
+| Name | Type | Optional | Description |
+| --- | --- | --- | --- |
+| direction | string | No | north/northeast/south/west/etc |
+#### Does not return anything
+
+</details>
+
+***
+
+
+<details>
+<summary><h3>Walk(direction)</h3></summary>
+
+*Walk in a direction*
+
+**Parameters**  
+| Name | Type | Optional | Description |
+| --- | --- | --- | --- |
+| direction | string | No | north/northeast/south/west/etc |
 #### Does not return anything
 
 </details>
@@ -460,25 +641,6 @@
 | Name | Type | Optional | Description |
 | --- | --- | --- | --- |
 | serial | uint | No |  |
-#### Does not return anything
-
-</details>
-
-***
-
-
-<details>
-<summary><h3>UseType(graphic, hue, container, skipQueue)</h3></summary>
-
-*Attempt to use the first item found by graphic(type)*
-
-**Parameters**  
-| Name | Type | Optional | Description |
-| --- | --- | --- | --- |
-| graphic | uint | No | Graphic/Type |
-| hue | ushort | Yes | Hue of item |
-| container | uint | Yes | Parent container |
-| skipQueue | bool | Yes | Defaults to true, set to false to queue the double click |
 #### Does not return anything
 
 </details>
@@ -586,18 +748,6 @@
 <summary><h3>CancelTarget()</h3></summary>
 
 *Cancel targeting*
-
-#### Does not return anything
-
-</details>
-
-***
-
-
-<details>
-<summary><h3>Stop()</h3></summary>
-
-*Stops the current script*
 
 #### Does not return anything
 
@@ -724,7 +874,7 @@
 **Parameters**  
 | Name | Type | Optional | Description |
 | --- | --- | --- | --- |
-| ID | uint | Yes |  |
+| ID | uint | Yes | Gump ID |
 #### Does not return anything
 
 </details>
@@ -829,38 +979,6 @@
 
 
 <details>
-<summary><h3>Run(direction)</h3></summary>
-
-*Run in a direction*
-
-**Parameters**  
-| Name | Type | Optional | Description |
-| --- | --- | --- | --- |
-| direction | string | No | north/northeast/south/west/etc |
-#### Does not return anything
-
-</details>
-
-***
-
-
-<details>
-<summary><h3>Walk(direction)</h3></summary>
-
-*Walk in a direction*
-
-**Parameters**  
-| Name | Type | Optional | Description |
-| --- | --- | --- | --- |
-| direction | string | No | north/northeast/south/west/etc |
-#### Does not return anything
-
-</details>
-
-***
-
-
-<details>
 <summary><h3>Pause(seconds)</h3></summary>
 
 *Pause the script*
@@ -869,6 +987,18 @@
 | Name | Type | Optional | Description |
 | --- | --- | --- | --- |
 | seconds | double | No |  |
+#### Does not return anything
+
+</details>
+
+***
+
+
+<details>
+<summary><h3>Stop()</h3></summary>
+
+*Stops the current script*
+
 #### Does not return anything
 
 </details>
