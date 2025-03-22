@@ -1,6 +1,6 @@
-[API.zip](https://github.com/user-attachments/files/19327336/API.zip) 👈 You can put this API.py into the same directory as your legion `.py` script, add `import API` to the top of your `.py` script and it will give you some intelli-sense help.
+[API.zip](https://github.com/user-attachments/files/19402090/API.zip) 👈 You can put this API.py into the same directory as your legion `.py` script, add `import API` to the top of your `.py` script and it will give you some intelli-sense help.
 
-This was generated on `3/18/2025`.
+This was generated on `3/22/2025`.
 # API  
 
 ## Class Description
@@ -1072,6 +1072,144 @@ This was generated on `3/18/2025`.
 | scanType | ScanType | No |  |
 | maxDistance | int | Yes |  |
 #### Return Type: *Entity*
+
+</details>
+
+***
+
+
+<details>
+<summary><h3>FindMobile(serial)</h3></summary>
+
+*Get a mobile from its serial*
+
+**Parameters**  
+| Name | Type | Optional | Description |
+| --- | --- | --- | --- |
+| serial | uint | No |  |
+#### Return Type: *Mobile*
+
+</details>
+
+***
+
+
+<details>
+<summary><h3>CreateGump(acceptMouseInput, canMove)</h3></summary>
+
+*Get a blank gump*
+
+**Parameters**  
+| Name | Type | Optional | Description |
+| --- | --- | --- | --- |
+| acceptMouseInput | bool | Yes | Allow clicking the gump |
+| canMove | bool | Yes | Allow the play to move this gump |
+#### Return Type: *Gump*
+
+</details>
+
+***
+
+
+<details>
+<summary><h3>AddGump(g)</h3></summary>
+
+*Add a gump to the players screen*
+
+**Parameters**  
+| Name | Type | Optional | Description |
+| --- | --- | --- | --- |
+| g | Gump | No | The gump to add |
+#### Does not return anything
+
+</details>
+
+***
+
+
+<details>
+<summary><h3>CreateGumpCheckbox(text, hue)</h3></summary>
+
+*Create a checkbox for gumps*
+
+**Parameters**  
+| Name | Type | Optional | Description |
+| --- | --- | --- | --- |
+| text | string | Yes | Optional text label |
+| hue | ushort | Yes | Optional hue |
+#### Return Type: *Checkbox*
+
+</details>
+
+***
+
+
+<details>
+<summary><h3>CreateGumpLabel(text, hue)</h3></summary>
+
+*Create a label for a gump*
+
+**Parameters**  
+| Name | Type | Optional | Description |
+| --- | --- | --- | --- |
+| text | string | No | The text |
+| hue | ushort | Yes | The hue of the text |
+#### Return Type: *Label*
+
+</details>
+
+***
+
+
+<details>
+<summary><h3>CreateGumpColorBox(opacity, color)</h3></summary>
+
+*Get a transparent color box for gumps*
+
+**Parameters**  
+| Name | Type | Optional | Description |
+| --- | --- | --- | --- |
+| opacity | float | Yes | 0.5 = 50% |
+| color | string | Yes | Html color code like #000000 |
+#### Return Type: *AlphaBlendControl*
+
+</details>
+
+***
+
+
+<details>
+<summary><h3>CreateGumpItemPic(graphic, width, height)</h3></summary>
+
+*Create a picture of an item*
+
+**Parameters**  
+| Name | Type | Optional | Description |
+| --- | --- | --- | --- |
+| graphic | uint | No |  |
+| width | int | No |  |
+| height | int | No |  |
+#### Return Type: *ResizableStaticPic*
+
+</details>
+
+***
+
+
+<details>
+<summary><h3>CreateGumpButton(text, hue, normal, pressed, hover)</h3></summary>
+
+*Create a button for gumps*
+
+**Parameters**  
+| Name | Type | Optional | Description |
+| --- | --- | --- | --- |
+| text | string | Yes |  |
+| hue | ushort | Yes |  |
+| normal | ushort | Yes | Graphic when not clicked or hovering |
+| pressed | ushort | Yes |  |
+| hover | ushort | Yes |  |
+#### Return Type: *Button*
 
 </details>
 
