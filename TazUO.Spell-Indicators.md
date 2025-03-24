@@ -9,19 +9,18 @@ We've added a customizable spell indicator system with the following options, co
 
 ## Features
 ### Range indicator
-![Animation](https://github.com/bittiez/TazUO/assets/3859393/181684e7-76ca-4ca7-bc3f-78d5139a11d5)  
+![image](https://github.com/user-attachments/assets/1ab8ef9d-a612-4911-a1f8-548d15522187)  
 Color and size can be configured via `CastRange` and `Hue` properties  
 
 ### Spell size indicator
-![Animation1](https://github.com/bittiez/TazUO/assets/3859393/91d5dc7b-e1a4-44a8-9c6e-5fafbd1d22c3)  
+![image](https://github.com/user-attachments/assets/638f558b-29ac-4a0b-b332-82d4bf7f67d3)  
 Color and size can be configured via `CursorSize`, `CursorHue`, and `IsLinear` properties  
 
 ### Casting time indicator  
-![Animation](https://github.com/bittiez/TazUO/assets/3859393/2b99717c-ee0d-4e22-ba96-5ed5c6189499)  
+![image](https://github.com/user-attachments/assets/c4b69ccb-cf34-4f17-93ce-50abf4eaff57)  
 Casting time can be configured via `CastTime` property in seconds
 
 ## Options
-![image](https://github.com/bittiez/TazUO/assets/3859393/930f5fe1-1508-4bac-b1fb-417d4659bd3c)  
 From `Options->TazUO->Misc` you can enable to disable this system, and download external configs(provided by friends or your server, or our shared one over [here](https://gist.github.com/bittiez/c70ddcb58fc59f74a0c4d2c5b4fc6478/raw/5b10d928c53d0cc02c61b639896ef69a9ef376d0/SpellVisualRange.json)  
 ⚠️ Make sure when using the download option you **1.** Fully trust the source of your file and **2.** Use a link that only returns the pure json text
 
