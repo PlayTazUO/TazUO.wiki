@@ -1,5 +1,5 @@
 # This guide should work on most/all Unix systems
-ℹ️ Every change made to TazUO is automatically built on Mac, Ubuntu and Windows. [See here](https://github.com/jsebold666/TazUO/actions)
+ℹ️ Every change made to TazUO is automatically built on Mac, Ubuntu and Windows. [See here](https://github.com/bittiez/TazUO/actions)
 
 
 
@@ -8,7 +8,7 @@ Download and install Mono 6.12 from [mono-project.com](https://download.mono-pro
 
 Clone TazUO:  
 `git config --global url."https://".insteadOf git://`  
-`git clone https://github.com/jsebold666/TazUO.git --recursive`  
+`git clone https://github.com/bittiez/TazUO.git --recursive`  
 
 `cd TazUO/`  
 
@@ -33,7 +33,7 @@ This will create an empty `settings.json` file to edit with your uo and server i
 For the next step you may have issues if you don't run this first: `git config --global url.https://.insteadOf git://`, but you can try without it if you'd like.  
 
 
-`git clone https://github.com/jsebold666/TazUO.git . --recursive` <-- Clone TazUO into current folder  
+`git clone https://github.com/bittiez/TazUO.git . --recursive` <-- Clone TazUO into current folder  
 
 
 `sudo apt install dotnet-sdk-8.0` <-- Install dotnet  
@@ -46,7 +46,7 @@ For the next step you may have issues if you don't run this first: `git config -
 
 <details><summary>Download prebuilt</summary>
 
-Download the latest zip [here](https://github.com/jsebold666/TazUO/releases/latest).
+Download the latest zip [here](https://github.com/bittiez/TazUO/releases/latest).
 
 Extract wherever you'd like.
 
