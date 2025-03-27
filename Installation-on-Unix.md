@@ -2,9 +2,10 @@
 ℹ️ Every change made to TazUO is automatically built on Mac, Ubuntu and Windows. [See here](https://github.com/bittiez/TazUO/actions)
 
 
+## Use our launcher.
+Check it out [here](https://github.com/bittiez/TUO-Launcher/releases/latest)
 
-## For Mac OS, courtesy of Pretzl  
-Download and install Mono 6.12 from [mono-project.com](https://download.mono-project.com/archive/6.12.0/macos-10-universal/MonoFramework-MDK-6.12.0.199.macos10.xamarin.universal.pkg). Additional information can be found [here](https://www.mono-project.com/docs/getting-started/install/mac/).  
+## For Mac OS, courtesy of Pretzl   
 
 Clone TazUO:  
 `git config --global url."https://".insteadOf git://`  
@@ -14,11 +15,13 @@ Clone TazUO:
 
 `nuget restore`  
 
-`dotnet build -c Release`  
+`dotnet publish -c Release`  
 
-`DYLD_LIBRARY_PATH=./bin/Release/osx/ mono ./bin/Release/ClassicUO.exe`  
+Navigate to `TazUO/bin/Release`
 
-This will create an empty `settings.json` file to edit with your uo and server info.  
+`chmod +x ClassicUO`
+
+`./ClassicUO`
 
 ## This guide was done using Ubuntu, you may need to change a few commands depending on your OS
 
@@ -52,7 +55,7 @@ Extract wherever you'd like.
 
 </details>
 
-Make the `ClassicUO.bin.x86_x64` file executable.  
+Make the `ClassicUO` file executable.  (`chmod +x ./Classicuo`
 
 Run that file via double clicking or terminal.  
 
