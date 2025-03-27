@@ -1,7 +1,7 @@
 # TazUO Installation
 
 ## Using our launcher/updater
-We have a simple updater/launcher that will keep your game up to date with TazUO, if you'd like to use this visit [TazUO.Updater-Launcher](https://github.com/bittiez/ClassicUO/wiki/TazUO.Updater-Launcher).
+We have a simple updater/launcher that will keep your game up to date with TazUO, if you'd like to use this visit [[Launcher Wiki|TazUO.Updater-Launcher]].
 
 > [!TIP]
 > TazUO recommends using the above launcher. It is easier to install, easier to manage profiles, and easier to stay up to date.
@@ -16,9 +16,9 @@ We have a simple updater/launcher that will keep your game up to date with TazUO
 
 ℹ️ If you used the updater to install TUO, skip to **step 3**
 
-1. Downloaded the [latest release](https://github.com/bittiez/ClassicUO/releases/latest)  
+1. Downloaded the [latest release](https://github.com/bittiez/TazUO/releases/latest)  
 
-       You need the ClassicUO.zip file from that release.
+       You need the TazUO.zip file from that release.
 
 2. Create a folder where you want TUO installed, for example `Documents/TazUO`
 
