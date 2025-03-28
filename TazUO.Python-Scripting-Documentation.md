@@ -1,15 +1,23 @@
-[API.zip](https://github.com/user-attachments/files/19402090/API.zip) 👈 You can put this API.py into the same directory as your legion `.py` script, add `import API` to the top of your `.py` script and it will give you some intelli-sense help.
+[API.zip](https://github.com/user-attachments/files/19498137/API.zip)
 
-This was generated on `3/22/2025`.
+☝️ You can put this API.py into the same directory as your legion `.py` script, add `import API` to the top of your `.py` script and it will give you some intelli-sense help.
+
+This was generated on `3/27/2025`.
 # API  
 
 ## Class Description
 *Python scripting access point*
 
 ## Properties
+- **JournalEntries** (*ConcurrentQueue<JournalEntry>*)
 - **Backpack** (*Item*)
   - *Get the players backpack*
 - **Player** (*PlayerMobile*)
+  - *Returns the player character*
+- **Random** (*Random*)
+  - *Can be used for random numbers.
+         `API.Random.Next(1, 100)` will return a number between 1 and 100.
+         `API.Random.Next(100)` will return a number between 0 and 100.*
 
 ## Enums
 ### ScanType
@@ -926,6 +934,23 @@ This was generated on `3/22/2025`.
 
 
 <details>
+<summary><h3>GumpContains(text, ID)</h3></summary>
+
+*Check if a gump contains a specific text.*
+
+**Parameters**  
+| Name | Type | Optional | Description |
+| --- | --- | --- | --- |
+| text | string | No | Can be regex if you start with $, otherwise it's just regular search. Case Sensitive. |
+| ID | uint | Yes | Gump ID, blank to use the last gump. |
+#### Return Type: *bool*
+
+</details>
+
+***
+
+
+<details>
 <summary><h3>ToggleFly()</h3></summary>
 
 *Toggle flying if you are a gargoyle*
@@ -1207,9 +1232,29 @@ This was generated on `3/22/2025`.
 | text | string | Yes |  |
 | hue | ushort | Yes |  |
 | normal | ushort | Yes | Graphic when not clicked or hovering |
-| pressed | ushort | Yes |  |
-| hover | ushort | Yes |  |
+| pressed | ushort | Yes | Graphic when pressed |
+| hover | ushort | Yes | Graphic on hover |
 #### Return Type: *Button*
+
+</details>
+
+***
+
+
+<details>
+<summary><h3>CreateGumpRadioButton(text, group, inactive, active, hue)</h3></summary>
+
+*Create a radio button for gumps, use group numbers to only allow one item to be checked at a time*
+
+**Parameters**  
+| Name | Type | Optional | Description |
+| --- | --- | --- | --- |
+| text | string | Yes | Optional text |
+| group | int | Yes | Group ID |
+| inactive | ushort | Yes | Unchecked graphic |
+| active | ushort | Yes | Checked graphic |
+| hue | ushort | Yes | Text color |
+#### Return Type: *RadioButton*
 
 </details>
 
