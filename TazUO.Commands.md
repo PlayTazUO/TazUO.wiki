@@ -48,3 +48,9 @@ The standard map index numbers are:
 
 ## `-colorpicker`  
 Bring up a gump to browse all hues available in your uo install.
+
+## `-artbrowser`
+Pull up a gump to browse art in your UO install.  
+
+## `-animbrowser`
+Pull up a gump to browse animations in your UO install.  
