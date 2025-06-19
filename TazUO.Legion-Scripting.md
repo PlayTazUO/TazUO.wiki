@@ -1,15 +1,14 @@
-# Legion Scripting
+# Legion Scripting  
 TazUO has implemented a scripting engine directly into the client.  
 
 ## Important links  
-I have a [Public Script Library](https://github.com/bittiez/PublicLegionScripts) set up here for people to contribute to.  
-
 [Python scripting documentation](https://github.com/bittiez/TazUO/blob/dev/src/ClassicUO.Client/LegionScripting/doc.md).  
 
 [Lscript documentation here](https://github.com/bittiez/TazUO/blob/main/src/ClassicUO.Client/LegionScripting/LScript.md).  
 
+I have a [Public Script Library](https://github.com/bittiez/PublicLegionScripts) set up here for people to contribute to.  
 
-I have also created a [Visual Studio Code Extension](https://marketplace.visualstudio.com/items?itemName=TazmanianTad.legionscript) for lscript for easier script writing.  
+I have also created a [Visual Studio Code Extension](https://marketplace.visualstudio.com/items?itemName=TazmanianTad.legionscript) for legion script for easier script writing.  
 
 ## Screenshots
 ![image](https://github.com/user-attachments/assets/f6953dac-41ac-4ab9-9157-e75ddce267ee)
@@ -21,7 +20,7 @@ I have also created a [Visual Studio Code Extension](https://marketplace.visuals
 ![image](https://github.com/user-attachments/assets/57a49bf6-879b-43ad-a24b-c3f9bfef0c4d)
 
 # Bonus, Github Copilot can create scripts for you
-1. Head over to the [Documentation here](https://github.com/bittiez/TazUO/blob/main/src/ClassicUO.Client/LegionScripting/LScript.md)  
+1. Head over to the documentation you want to use(Links above)
 
 2. Login to Github  
 
