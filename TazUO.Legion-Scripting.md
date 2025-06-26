@@ -2,13 +2,15 @@
 TazUO has implemented a scripting engine directly into the client.  
 
 ## Important links  
+[Scripting setup guide](https://github.com/bittiez/TazUO/wiki/Legion-Scripting-Setup)
+
 [Python scripting documentation](https://github.com/bittiez/TazUO/blob/dev/src/ClassicUO.Client/LegionScripting/doc.md).  
 
 [Lscript documentation here](https://github.com/bittiez/TazUO/blob/main/src/ClassicUO.Client/LegionScripting/LScript.md).  
 
-I have a [Public Script Library](https://github.com/bittiez/PublicLegionScripts) set up here for people to contribute to.  
+[Public Script Library](https://github.com/bittiez/PublicLegionScripts) set up here for people to contribute to.  
 
-I have also created a [Visual Studio Code Extension](https://marketplace.visualstudio.com/items?itemName=TazmanianTad.legionscript) for legion script for easier script writing.  
+[Visual Studio Code Extension](https://marketplace.visualstudio.com/items?itemName=TazmanianTad.legionscript) for legion script for easier script writing.  
 
 ## Screenshots
 ![image](https://github.com/user-attachments/assets/f6953dac-41ac-4ab9-9157-e75ddce267ee)
