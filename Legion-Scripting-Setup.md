@@ -14,7 +14,8 @@ This is a guide to get set up for easy scripting in legion scripting!
 
 ## Step 3
 - Get coding!
-- For Python Scripting ass `import API` to the top of your .py files for auto complete:  
+- Type `-updateapi` in game ***or***:
+- - For Python Scripting add `import API` to the top of your .py files for auto complete:  
 ![image](https://github.com/user-attachments/assets/ef6b0d47-a75e-4bf1-be73-8302c5613ce3)
 
 # Tips
