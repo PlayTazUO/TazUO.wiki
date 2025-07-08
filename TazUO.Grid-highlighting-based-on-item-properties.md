@@ -148,7 +148,7 @@ Matching Engine Logic
 
         Must contain all required properties, others allowed.
 
-## Example Use Case: PvP Shield Filter
+## Example Use Case:
 ```json
 [
     {
