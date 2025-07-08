@@ -49,15 +49,6 @@ The Allow Extra Properties toggle determines whether the item is allowed to have
 
     ❌ Off: Item must exactly match only the listed properties.
 
-### Allow Partial Match
-
-Used only if extra properties are disallowed.
-This determines whether an item can match only part of the required list.
-
-    ✅ On: Any subset match is allowed.
-
-    ❌ Off: All listed properties must be present.
-
 ## Exclude Negatives
 
 You can add disqualifying properties that invalidate an item match if present.
@@ -158,23 +149,64 @@ Matching Engine Logic
         Must contain all required properties, others allowed.
 
 ## Example Use Case: PvP Shield Filter
-
-{
-  "Name": "PvP Shield",
-  "Hue": 122,
-  "Properties": [
-    "Spell Channeling",
-    "Reactive Paralyze",
-    "Defense Chance Increase",
-    "Swing Speed Increase"
-  ],
-  "PropMinVal": [-1, -1, 15, 10],
-  "ExcludeNegatives": ["Brittle", "Cursed"],
-  "RequiredRarities": ["Legendary Artifact"],
-  "AcceptExtraProperties": false,
-  "AllowPartialMatch": false
-}
-
+```json
+[
+    {
+      "name": "Weapon",
+      "hue": 180,
+      "properties": [
+        {
+          "name": "Hit Mana Leech",
+          "min_value": 75,
+          "is_optional": false
+        },
+        {
+          "name": "Hit Stamina Leech",
+          "min_value": 50,
+          "is_optional": false
+        },
+        {
+          "name": "Hit Lower Defense",
+          "min_value": 50,
+          "is_optional": false
+        },
+        {
+          "name": "Damage Increase",
+          "min_value": 40,
+          "is_optional": false
+        }
+      ],
+      "accept_extra_properties": true,
+      "minimum_property": 0,
+      "exclude_negatives": [
+        "Antique",
+        "Brittle",
+        "Cursed"
+      ],
+      "required_rarities": [],
+      "grid_highlight_slot": {
+        "talisman": false,
+        "right_hand": true,
+        "left_hand": true,
+        "head": false,
+        "earring": false,
+        "neck": false,
+        "chest": false,
+        "shirt": false,
+        "back": false,
+        "robe": false,
+        "arms": false,
+        "hands": false,
+        "bracelet": false,
+        "ring": false,
+        "belt": false,
+        "skirt": false,
+        "legs": false,
+        "footwear": false
+      }
+    }
+]
+```
 ## Tips
 
     Use high-contrast hues like 27 (orange), 82 (green), or 40 (blue) for easy spotting.
