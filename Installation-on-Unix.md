@@ -27,21 +27,21 @@ Navigate to `TazUO/bin/Release`
 
 <details><summary>Build from source</summary>
 
-`sudo apt install git` <-- Install git  
+`sudo apt install git` - Install git  
 
 
-`mkdir TazUO && cd TazUO` <-- Create and enter TazUO folder  
+`mkdir TazUO && cd TazUO` - Create and enter TazUO folder  
 
 
 For the next step you may have issues if you don't run this first: `git config --global url.https://.insteadOf git://`, but you can try without it if you'd like.  
 
 
-`git clone https://github.com/bittiez/TazUO.git . --recursive` <-- Clone TazUO into current folder  
+`git clone https://github.com/bittiez/TazUO.git . --recursive` - Clone TazUO into current folder  
 
 
-`sudo apt install dotnet-sdk-8.0` <-- Install dotnet  
+`sudo apt install dotnet-sdk-8.0` - Install dotnet  
 
-`sudo apt install zlib1g-dev` <-- Install Zlib  
+`sudo apt install zlib1g-dev` - Install Zlib  
 
 `dotnet publish src/ClassicUO.Client/ClassicUO.Client.csproj -c Release -o ../../bin/dist`  
 
@@ -59,4 +59,4 @@ Make the `ClassicUO` file executable.  (`chmod +x ./Classicuo`
 
 Run that file via double clicking or terminal.  
 
-Error about libsdl? -> `sudo apt install libsdl2-2.0-0`
+Error about libsdl? `sudo apt install libsdl2-2.0-0`
