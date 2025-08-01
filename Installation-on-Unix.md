@@ -25,7 +25,7 @@ Navigate to `TazUO/bin/Release`
 
 ## This guide was done using Ubuntu, you may need to change a few commands depending on your OS
 
-<details><summary>Build from source</summary>
+### Build from source
 
 `sudo apt install git` - Install git  
 
@@ -45,17 +45,16 @@ For the next step you may have issues if you don't run this first: `git config -
 
 `dotnet publish src/ClassicUO.Client/ClassicUO.Client.csproj -c Release -o ../../bin/dist`  
 
-</details>
 
-<details><summary>Download prebuilt</summary>
+### Download prebuilt
 
 Download the latest zip [here](https://github.com/bittiez/TazUO/releases/latest).
 
 Extract wherever you'd like.
 
-</details>
+## Finally
 
-Make the `ClassicUO` file executable.  (`chmod +x ./Classicuo`
+Make the `ClassicUO` file executable.  (`chmod +x ./Classicuo`)
 
 Run that file via double clicking or terminal.  
 
