@@ -27,7 +27,7 @@ For auto opening specific gumps, `ctrl + click` them in the Xml Gump Menu that w
 ```
 
 # Options
-## Root <gump> tag
+## Root `<gump>` tag
 `x` `y`  
 `locked` true/**false** if the gump can be moved/closed. (There will be no way to close it if this is true other than logging out)  
 `saveposition` true/**false** if the x/y should be updated when you move the gump in game automatically  
