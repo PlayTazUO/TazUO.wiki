@@ -14,7 +14,6 @@ This is a guide to get set up for easy scripting in legion scripting!
 
 ## Step 3
 - Get coding!
-- Type `-updateapi` in game ***or***:
 - - For Python Scripting add `import API` to the top of your .py files for auto complete:  
 ![image](https://github.com/user-attachments/assets/ef6b0d47-a75e-4bf1-be73-8302c5613ce3)
 
@@ -26,4 +25,4 @@ This is a guide to get set up for easy scripting in legion scripting!
 
 # Public Scripts
 We have a public script library available for you to post your scripts, download other scripts or see examples of how to script stuff!  
-## https://github.com/bittiez/PublicLegionScripts
+## https://github.com/PlayTazUO/PublicLegionScripts
