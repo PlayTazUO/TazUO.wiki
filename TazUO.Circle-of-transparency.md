@@ -1,6 +1,8 @@
 # Circle of transparency
+
 TazUO has added a new type of circle of transparency and increased the max radius from 200 -> 1000  
-![image](https://user-images.githubusercontent.com/3859393/227377998-25f47b94-b77a-4906-8594-9da689a07b2e.png)
+
+<img width="899" height="261" alt="image" src="https://github.com/user-attachments/assets/c81e35c3-5d75-4ae7-97d5-61a5bf43363f" />
 
 ## Types
 ### Modern (TazUO's)
