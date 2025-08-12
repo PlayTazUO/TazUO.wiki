@@ -10,4 +10,5 @@ Join our [Discord](https://discord.gg/QvqzkB95G4) to get active, give input and 
 
 You can also check TazUO newly added [Website / documentation](https://TazUO.org)
 
-<img width="1023" height="512" alt="image" src="https://github.com/user-attachments/assets/58bd1c34-cef1-44e0-aa96-48b8769c2307" />
+<img width="811" height="445" alt="image" src="https://github.com/user-attachments/assets/6b87bd7f-299f-4c00-88eb-9bcb53898087" />
+
