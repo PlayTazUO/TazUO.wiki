@@ -1,6 +1,6 @@
 # What is [TazUO](https://TazUO.org)?
 
-This is aa improved version of the ClassicUO client.
+This is an improved version of the ClassicUO client.
 
 ClassicUO tries their best to emulate the original client.
 
