@@ -1,4 +1,4 @@
-# Friend List - WIP
+# Friends List - WIP
 
 📦4.3.16
 
