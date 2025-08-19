@@ -2,7 +2,7 @@
 
 📦4.3.16
 
-To open your dress agent simply go to Top bar, Assistant > Dress Agent:
+To open your dress agent go to Top bar, Assistant > Dress Agent:
 <img width="971" height="33" alt="image" src="https://github.com/user-attachments/assets/d2ff31f3-c5d5-4fbf-9737-b1f3af81fe03" />
 
 ## Select your character from list:
