@@ -1,7 +1,5 @@
 # Complete Map File Creation Guide
 
-:warning: This guide was written by AI, if you find mistakes please report in our discord
-
 This comprehensive guide explains how to create map marker files for the ClassicUO world map system. The system supports multiple file formats and provides extensive customization options for markers, icons, and zones.
 
 ## Supported File Formats
@@ -19,13 +17,13 @@ The system searches for files in multiple directories in this specific order:
 
 ### Map Files Search Paths
 1. `Data/Client/` (relative to executable)
-2. `{UltimaOnlineDirectory}` (configured in settings)
-3. `Data/{ServerName}/` (server-specific directory)
+2. `{UltimaOnlineDirectory}/MapMarkers/` (configured in settings)
+3. `Data/{ServerName}/MapMarkers/` (server-specific directory)
 
 ### Icon Files Search Paths
 1. `Data/Client/MapIcons/`
-2. `{UltimaOnlineDirectory}/`
-3. `Data/{ServerName}/`
+2. `{UltimaOnlineDirectory}/MapIcons/`
+3. `Data/{ServerName}/MapIcons/`
 
 ### Special Files
 - **User Markers**: `Data/Client/userMarkers.usr` (fixed location)
@@ -33,7 +31,7 @@ The system searches for files in multiple directories in this specific order:
 ### Complete Directory Structure
 ```
 /Data/Client/
-├── userMarkers.usr           # User-created markers (auto-generated)
+├── userMarkers.usr           # User-created markers
 ├── MapIcons/                 # Icon files
 │   ├── bank.ico
 │   ├── mine.png
@@ -41,12 +39,12 @@ The system searches for files in multiple directories in this specific order:
 └── (map files: *.csv, *.xml, *.map)
 
 /{UltimaOnlineDirectory}/
-├── MapIcons/                 # Additional icon files
-└── (additional map files)
+├── MapMarkers/               # Additional map files
+└── MapIcons/                 # Additional icon files
 
 /Data/{ServerName}/
-├── MapIcons/                 # Server-specific icons
-└── (server-specific map files)
+├── MapMarkers/               # Server-specific map files
+└── MapIcons/                 # Server-specific icons
 ```
 
 ## CSV Format (Recommended)
@@ -185,15 +183,14 @@ Icons are loaded from all MapIcons directories, with later directories potential
 
 ## User Markers (USR Format)
 
-The `userMarkers.usr` file is automatically managed by the system and uses CSV format internally.
+The `userMarkers.usr` file is managed by the system and uses CSV format internally.
 
 ### User Marker Features
 - Created through the in-game interface
-- Automatically saved to `Data/Client/userMarkers.usr`
+- Saved to `Data/Client/userMarkers.usr`
 - Editable like any CSV file
-- Reloaded automatically when modified
 
-### Adding User Markers Programmatically
+### Adding User Markers Manually
 You can add markers to the user file by appending CSV lines:
 ```csv
 1234,5678,0,My Custom Marker,,blue,3
@@ -286,7 +283,7 @@ The system provides console output for:
 ## Advanced Features
 
 ### Hidden Files
-- Files can be hidden via the context menu
+- Files can be hidden via the right-click menu
 - Hidden status is saved in user preferences
 - Use for temporarily disabling marker sets
 
