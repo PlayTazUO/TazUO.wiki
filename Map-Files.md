@@ -1,6 +1,6 @@
 # Complete Map File Creation Guide
 
-This comprehensive guide explains how to create map marker files for the ClassicUO world map system. The system supports multiple file formats and provides extensive customization options for markers, icons, and zones.
+This comprehensive guide explains how to create map marker files for the TazUO world map system. The system supports multiple file formats and provides extensive customization options for markers, icons, and zones.
 
 ## Supported File Formats
 
@@ -335,4 +335,4 @@ The system uses standard UO coordinates:
 +cave: 2499 916 0 Wrong Entrance
 ```
 
-This comprehensive guide covers all aspects of creating and managing map files for the ClassicUO world map system. Start with CSV format for simplicity, then explore XML and MAP formats as your needs become more complex.
+This comprehensive guide covers all aspects of creating and managing map files for the TazUO world map system. Start with CSV format for simplicity, then explore XML and MAP formats as your needs become more complex.
