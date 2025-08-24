@@ -1,12 +1,16 @@
 # Tooltip Overrides
+
+📦4.3.16
+
 This feature allows you to customize your tooltips exactly how you'd like to see them.  
 
-![image](https://github.com/user-attachments/assets/b7bc64dc-c85d-477d-a1c0-f755f3d8ee23)
-
 # Tooltip menu
-Accessed via `Options -> TazUO -> Tooltips -> Tooltip override settings`
+Accessed via `Options -> TazUO Specific -> Tooltips -> Open Tooltip Config`
+
+<img width="894" height="693" alt="image" src="https://github.com/user-attachments/assets/25747633-4c29-4136-871b-dedbe882f9d0" />
 
 ### A little explanation of the menu:  
+<img width="599" height="498" alt="image" src="https://github.com/user-attachments/assets/99675416-f4c5-45b7-8a04-b91f29718a9a" />
 
 The first text box is the search text, properties containing this text will be replace with the second text box  
 ℹ️ You can optionally use regex by prefacing your search text with $: `$(Bless\b)` for example.  
@@ -29,6 +33,7 @@ The final drop down box is to match specific item layers (If you wanted to set u
 
 ## Value difference comparisons
 ![image](https://github.com/user-attachments/assets/b6adf647-0fbb-427c-b895-9eda5058b10a) 
+
 In this screenshot you can see there are numerical differences on the item in my inventory compared to the item equipped, this is done using the following formatting in tooltip overrides: `{0} /c[orange]{1}{4} /cd- /c[red]{2}{5}`  
 Take special note of the `{4}` and `{5}`, which in this example are `-4` and `-3` (each value compared to the equipped item)
 
