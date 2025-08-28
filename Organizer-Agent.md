@@ -4,6 +4,9 @@
 ### Details
 This agent acts as an organizer and can be also used as restock manager.
 
+### Note:
+ **This agent profiles are saved per character**
+
 To open your Organizer agent go to Top bar, Assistant > Organizer:
 <img width="971" height="33" alt="image" src="https://github.com/user-attachments/assets/d2ff31f3-c5d5-4fbf-9737-b1f3af81fe03" />
 
