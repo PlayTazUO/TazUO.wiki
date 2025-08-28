@@ -10,7 +10,7 @@ You can access Legion Scripting by going to `Top menu -> Legion Script`
 ## Important links  
 [Scripting setup guide](https://github.com/bittiez/TazUO/wiki/Legion-Scripting-Setup)
 
-[Python scripting documentation](https://github.com/bittiez/TazUO/blob/dev/src/ClassicUO.Client/LegionScripting/docs/API.md).  
+[Python scripting documentation](https://tazuo.org/legion/api/).  
 
 [Lscript documentation here](https://github.com/bittiez/TazUO/blob/main/src/ClassicUO.Client/LegionScripting/LScript.md).  
 
