@@ -1,5 +1,4 @@
 # Legion Scripting  
-📦4.3.29
 
 TazUO has implemented a scripting engine directly into the client.
  
