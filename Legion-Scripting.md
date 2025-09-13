@@ -229,7 +229,7 @@ Example: `cast 'greater he'`
 
 Wait for text to appear in journal  
 `waitforjournal` 'the text' 'duration in ms'  
-Example: `waitforjournal 'you begin' '15000'` <- this waits for up to 15 seconds
+Example: `waitforjournal 'you begin' '15000'` `<- this waits for up to 15 seconds`
 
 
 ## `settimer`
@@ -603,7 +603,7 @@ Example: `if timerexpired '123bandage'`
 
 Find an object by type  
 `findtype 'graphic' 'source' [color] [range]`  
-Example: `if findtype '0x1bf1' 'any' 'anycolor' '2' > 0` <- Find items in containers or ground within 2 tiles  
+Example: `if findtype '0x1bf1' 'any' 'anycolor' '2' > 0` `<- Find items in containers or ground within 2 tiles`
 If an object is found, you can use `found` alias to reference it.
 
 
@@ -812,7 +812,7 @@ Example: `if nearestcorpse`
 ## Values
 
 - `name` 
-- `hits`, `maxhits`, `diffhits` <-- These support a 'serial' parameter
+- `hits`, `maxhits`, `diffhits` `<-- These support a 'serial' parameter`
 - `stam`, `maxstam`, `diffstam`  
 - `mana`, `maxmana`, `diffmana`  
 - `x`, `y`, `z`  
@@ -822,8 +822,8 @@ Example: `if nearestcorpse`
 - `weight`, `maxweight`
 - `mounted`
 - `true`, `false`
-- `found` <- Available when using commands like findtype  
-- `count` <- Available when using commands like findtype
+- `found` `<- Available when using commands like findtype`
+- `count` `<- Available when using commands like findtype`
 
 
 ## Objects
@@ -837,8 +837,8 @@ Example: `if nearestcorpse`
 - `mount`
 - `self`
 - `bandage`
-- `any` <- Can be used in place of containers
-- `anycolor` <- Match any hue
+- `any` `<- Can be used in place of containers`
+- `anycolor` `<- Match any hue`
 
 
 
@@ -867,8 +867,8 @@ Example: `if nearestcorpse`
 `break`, `continue`  
 
 
-`stop` <- Stop the script  
-`replay` <- Start the script over   
+`stop` `<- Stop the script`
+`replay` `<- Start the script over`
 
 `goto 'line'` and `return`  
 These should work together, if you don't have an equal amount of goto and returns it will end up causing you issues with your script.  
