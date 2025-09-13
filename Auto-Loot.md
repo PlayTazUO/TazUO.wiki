@@ -6,6 +6,7 @@ With our renowed Legion Assistant you will be able to choose the way you loot si
 ## Features:
  - Easily add items to your loot list by `Shift + Clicking` the item in a grid container.  
  - Easy to Export/Import JSON file if desired.  
+ - **Grid Highlight settings** marked with **"Auto loot"** will be also considered. See more at: [Grid Highlighting](https://tazuo.org/wiki/tazuogrid-highlighting-based-on-item-properties/)
 
 ## Options:
  - Enable/Disable `Toggle to enable or disable autoloot`
