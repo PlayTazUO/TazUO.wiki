@@ -12,6 +12,6 @@ You can select/deselect and queue up as many items to easily move from/to betwee
 - To favorite bag: Move selected items to favorite bag.
 - Move to: Target your destination bag.
 
-Just alt click/drag on items in any grid container.
+Just alt click/drag on items in any grid container. (While holding alt, double click an item to add all matching items of that graphic)
 
 <img width="229" height="149" alt="image" src="https://github.com/user-attachments/assets/294fb585-08e2-480b-8ef1-423aafc51d6d" />
