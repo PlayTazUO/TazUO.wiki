@@ -39,7 +39,7 @@ For the next step you may have issues if you don't run this first: `git config -
 `git clone https://github.com/bittiez/TazUO.git . --recursive` - Clone TazUO into current folder  
 
 
-`sudo apt install dotnet-sdk-8.0` - Install dotnet  
+`sudo apt install dotnet-sdk-9.0` - Install dotnet  
 
 `sudo apt install zlib1g-dev` - Install Zlib  
 
@@ -57,5 +57,3 @@ Extract wherever you'd like.
 Make the `ClassicUO` file executable.  (`chmod +x ./Classicuo`)
 
 Run that file via double clicking or terminal.  
-
-Error about libsdl? `sudo apt install libsdl2-2.0-0`
