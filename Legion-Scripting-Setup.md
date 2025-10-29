@@ -6,13 +6,8 @@ This is a guide to get set up for easy scripting in legion scripting!
 - Install VSCode from [code.visualstudio.com](https://code.visualstudio.com/)
 - This is a Microsoft product, it is not required to use this, you can use another code editor like [Zed](https://zed.dev/)
 
-## Step 2 for -Python Scripting-
-- Open TazUO and type `-updateapi` in-game. This will download a python file enabling some auto-complete features in VScode.
-
-## Step 2 for -LScripting-
-- Download the Legion Scripting extension for VSCode from https://marketplace.visualstudio.com/items?itemName=TazmanianTad.legionscript
-
-## Step 3
+## Step 2
+- (Open the TazUO/LegionScripts/ folder in vs code)
 - Get coding!
 - - For Python Scripting add `import API` to the top of your .py files for auto complete:  
 ![image](https://github.com/user-attachments/assets/ef6b0d47-a75e-4bf1-be73-8302c5613ce3)
@@ -20,7 +15,7 @@ This is a guide to get set up for easy scripting in legion scripting!
 # Tips
 - You can click on the **Edit Externally** button on a script in game  
 ![image](https://github.com/user-attachments/assets/6f15deb7-3c6e-4cfa-a718-ace245356ae3)  
-- Make sure to set .py and .lscript files to open with VScode as default if your OS asks you too.
+- Make sure to set .py files to open with VScode as default if your OS asks you too.
 - All **Python Scripting** methods begin with `API.`
 
 # Public Scripts
