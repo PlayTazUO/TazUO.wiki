@@ -1,7 +1,9 @@
 # FAQ
-## You must install .NET
-![image](https://github.com/bittiez/TazUO/assets/3859393/a9cb7bcb-0ba0-40fe-8491-170a5fd5e53c)  
-You will need to install dotnet from Microsoft over [here](https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-desktop-3.1.32-windows-x64-installer)
+## Assistant not showing up?
+You are likely on an older linux distro, you will need to either build TazUO from source, or upgrade to a newer distro.
+
+## You must install .NET 9+
+You will need to install dotnet from Microsoft over [here](https://dotnet.microsoft.com/)
 
 ## Editing settings.json
 You will need to edit `settings.json` located in `TazUO/settings.json`. We recommend using a json editor like https://jsoneditoronline.org to avoid accidentally messing the formatting up.  
