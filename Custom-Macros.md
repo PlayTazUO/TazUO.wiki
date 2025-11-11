@@ -17,3 +17,9 @@ Configurable in our assistant options in the top bar, you can use a macro to tog
 
 ## Toggle gumps
 - Many gumps can be toggles open/closed easily
+
+## UseType
+- Will look through your backpack and use an object if it finds it. Format is:  
+`GRAPHIC`  
+**or**  
+`GRAPHIC HUE`
