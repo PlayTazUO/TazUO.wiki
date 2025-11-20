@@ -14,10 +14,13 @@ This is a guide to get set up for easy scripting in legion scripting!
 
 # Tips
 - You can click on the **Edit Externally** button on a script in game  
-![image](https://github.com/user-attachments/assets/6f15deb7-3c6e-4cfa-a718-ace245356ae3)  
+<img width="317" height="361" alt="image" src="https://github.com/user-attachments/assets/8fc9ac5b-5074-4bc3-a98f-a6db867d8774" />  
+
 - Make sure to set .py files to open with VScode as default if your OS asks you too.
 - All **Python Scripting** methods begin with `API.`
 
 # Public Scripts
 We have a public script library available for you to post your scripts, download other scripts or see examples of how to script stuff!  
 ## https://github.com/PlayTazUO/PublicLegionScripts
+
+<img width="385" height="397" alt="image" src="https://github.com/user-attachments/assets/bc8b7a64-24bf-4c1e-9815-6c08e97c1e4a" />
