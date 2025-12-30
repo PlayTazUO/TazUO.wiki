@@ -441,9 +441,6 @@ These files contain static game data definitions that rarely change:
 ```
 Data/
 ├── settings.db              # Global settings database
-├── settings.db.1            # Auto-backup 1
-├── settings.db.2            # Auto-backup 2
-├── settings.db.3            # Auto-backup 3
 ├── items.db                 # Item database cache
 ├── legionvars.db           # Script persistent variables
 ├── Language.json            # UI text/localization
@@ -458,23 +455,19 @@ Data/
 │       └── [server]/
 │           └── [character]/
 │               ├── friends.json
-│               └── poi/
-│                   ├── profile.json         # CRITICAL
-│                   ├── profile.json.bak1
-│                   ├── profile.json.bak2
-│                   ├── profile.json.bak3
-│                   ├── gumps.xml
-│                   ├── macros.xml
-│                   ├── infobar.xml
-│                   ├── nameoverhead.xml
-│                   ├── skillsgroups.xml
-│                   ├── AutoLoot.json
-│                   ├── grid_containers.json
-│                   ├── OrganizerConfig.json
-│                   ├── journal_filters.json
-│                   ├── SpellBar.json
-│                   ├── SpellBarSettings.json
-│                   └── TileMarkers.json
+│               ├── profile.json         # CRITICAL
+│               ├── gumps.xml
+│               ├── macros.xml
+│               ├── infobar.xml
+│               ├── nameoverhead.xml
+│               ├── skillsgroups.xml
+│               ├── AutoLoot.json
+│               ├── grid_containers.json
+│               ├── OrganizerConfig.json
+│               ├── journal_filters.json
+│               ├── SpellBar.json
+│               ├── SpellBarSettings.json
+│               └── TileMarkers.json
 │
 ├── Client/
 │   ├── cave.txt
@@ -512,14 +505,14 @@ Data/
 
 ### Sharing Configuration with Friend
 **For same settings across characters**:
-- `Data/Profiles/[account]/[server]/[character]/poi/profile.json`
+- `Data/Profiles/[account]/[server]/[character]/profile.json`
 - Adjust paths as needed, some settings are server/character specific
 
 **For sharing macros only**:
-- `Data/Profiles/[account]/[server]/[character]/poi/macros.xml`
+- `Data/Profiles/[account]/[server]/[character]/macros.xml`
 
 **For sharing auto-loot rules**:
-- `Data/Profiles/[account]/[server]/[character]/poi/AutoLoot.json`
+- `Data/Profiles/[account]/[server]/[character]/AutoLoot.json`
 
 ### Recovering from Corruption
 1. Check for automatic backups (`.bak1`, `.bak2`, `.bak3`, `.backup1`, etc.)
