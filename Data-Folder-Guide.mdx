@@ -206,13 +206,12 @@ Data/Profiles/
 └── [account-name]/
     └── [server-name]/
         └── [character-name]/
-            └── poi/             # "Profile of Interest" - character settings
-                ├── profile.json
-                ├── gumps.xml
-                ├── macros.xml
-                ├── AutoLoot.json
-                ├── grid_containers.json
-                └── ...
+              ├── profile.json
+              ├── gumps.xml
+              ├── macros.xml
+              ├── AutoLoot.json
+              ├── grid_containers.json
+              └── ...
 ```
 
 ### `Profiles/lastcharacter.json`
@@ -233,12 +232,12 @@ Data/Profiles/
 
 ---
 
-### `Profiles/[account]/[server]/[character]/poi/`
+### `Profiles/[account]/[server]/[character]/`
 **Purpose**: Character-specific settings and configurations
 
 **Backup Priority**: **CRITICAL** - This contains all your character customizations
 
-#### Files in `poi/` Folder:
+#### Files in `character/` Folder:
 
 ##### `profile.json`
 **Contains**:
@@ -380,7 +379,7 @@ Data/Profiles/
 
 ### Character-Specific Data Folders
 
-#### `[character-name]/` (alongside `poi/` folder)
+#### `[character-name]/`
 
 ##### `friends.json`
 **Contains**:
@@ -534,7 +533,7 @@ Data/
 
 3. **Version Control**: Advanced users can use Git to track changes to configuration files
 
-4. **Multiple Characters**: Each character has separate settings, but you can copy `poi/` folders between characters to duplicate configurations
+4. **Multiple Characters**: Each character has separate settings, but you can copy settings files inside character folders to copy settings over
 
 5. **Automatic Backups**: TazUO creates automatic backups for most critical files (look for `.bak1`, `.bak2`, `.bak3`, `.backup1`, `.backup2`, `.backup3`)
 
@@ -562,7 +561,7 @@ Data/
 - For `legionvars.db`: Restore from backup if you have script data
 
 ### Profile Not Loading
-- Verify folder structure matches: `Profiles/[account]/[server]/[character]/poi/`
+- Verify folder structure matches: `Profiles/[account]/[server]/[character]/`
 - Check that `profile.json` is valid JSON (use JSON validator)
 - Try using automatic backup: `profile.json.bak1`
 
