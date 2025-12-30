@@ -1,8 +1,3 @@
----
-title: Data Folder Guide
-description: A general outline/guide for the many usages of the Data folder.
----
-
 # TazUO Data Folder Guide
 :warning: This was generated with AI and mildly proof read by a real human.
 
