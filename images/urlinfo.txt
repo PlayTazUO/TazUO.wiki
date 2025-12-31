@@ -1,0 +1,3 @@
+Images in here can be linked with:
+
+https://raw.githubusercontent.com/wiki/PlayTazUO/TazUO/images/grid-highlight1.png
