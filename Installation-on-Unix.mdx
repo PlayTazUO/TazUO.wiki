@@ -1,3 +1,8 @@
+---
+title: Unix build from source
+description: A guide for building from source on MacOS and Linux systems.
+---
+
 # This guide should work on most/all Unix systems
 ℹ️ Every change made to TazUO is automatically built on Mac, Ubuntu and Windows. [See here](https://github.com/bittiez/TazUO/actions)
 
@@ -8,7 +13,6 @@ Check it out [here](https://github.com/bittiez/TUO-Launcher/releases/latest)
 ## For Mac OS, courtesy of Pretzl   
 
 Clone TazUO:  
-`git config --global url."https://".insteadOf git://`  
 `git clone https://github.com/bittiez/TazUO.git --recursive`  
 
 `cd TazUO/`  
@@ -17,7 +21,7 @@ Clone TazUO:
 
 `dotnet publish -c Release`  
 
-Navigate to `TazUO/bin/Release`
+Navigate to `TazUO/bin/Release/netx.x/osx-xxx/`
 
 `chmod +x ClassicUO`
 
@@ -32,14 +36,9 @@ Navigate to `TazUO/bin/Release`
 
 `mkdir TazUO && cd TazUO` - Create and enter TazUO folder  
 
-
-For the next step you may have issues if you don't run this first: `git config --global url.https://.insteadOf git://`, but you can try without it if you'd like.  
-
-
 `git clone https://github.com/bittiez/TazUO.git . --recursive` - Clone TazUO into current folder  
 
-
-`sudo apt install dotnet-sdk-9.0` - Install dotnet  
+`sudo apt install dotnet-sdk-10.0` - Install dotnet  
 
 `sudo apt install zlib1g-dev` - Install Zlib  
 
