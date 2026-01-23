@@ -28,6 +28,9 @@ The World Map can be opened through the top menu bar.
 - Unlocks the map from your character
 - Pan anywhere on the map
 - Can switch to different maps while in-game
+- **Accessed from**:
+  - _World Map_ -> _Right Click_ -> _Free View_
+  - Mouse-over _World Map_ -> Middle Mouse button
 - **Navigation**:
   - Hold `Alt` + Left Click to pan
   - Hold Middle Mouse Button to pan
@@ -153,6 +156,7 @@ Supported colors: `red`, `blue`, `green`, `yellow`, `purple`, `orange`, `cyan`, 
 - Enter X,Y coordinates to center the map at that location
 - Automatically enables Free View mode
 - Creates a temporary cyan marker at the target location
+- To remove an existing marker, open the "Go-To" gump, clear the input and accept
 
 ## Web Map Integration
 
