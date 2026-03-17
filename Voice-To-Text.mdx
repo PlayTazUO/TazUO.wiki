@@ -1,0 +1,16 @@
+---
+title: Voice to text
+description: An implementation of Vosk to enable voice to text in-game.
+---
+
+# Voice to text
+We've added the option to enable Vosk voice to text (in-game, offline no cloud services used).
+
+This is expirimental as we don't have control over the quality of text output, you can try switching models(generally the larger models provide better input).
+
+## Setup
+1. To enable it, head to your `Options -> Sound` page, at the bottom you will find an option to enter `Vosk model path`, this is a manual download you need to choose for yourself from [here](https://alphacephei.com/vosk/models).
+1. After downloading, you can either enter the zip, or manually extract it yourself.
+1. Then click Apply model path.
+
+Note: The checkbox to enable voice recognition will turn it on immediately(after initialization), this is mostly intended for testing. The ideal way for this to be used currently is creating a macro for `Toggle Voice Recognition`, then you can toggle it on/off as desired.
