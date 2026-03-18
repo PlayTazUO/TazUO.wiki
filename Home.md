@@ -10,5 +10,7 @@ Join our [Discord](https://discord.gg/QvqzkB95G4) to get active, give input and 
 
 You can also check out our new [Website / documentation](https://TazUO.org)
 
-<img width="811" height="445" alt="image" src="https://github.com/user-attachments/assets/6b87bd7f-299f-4c00-88eb-9bcb53898087" />
+# Note
+**A large portion of our wiki is now in .mdx format, which github does not support, so there is more documentation available on our [Website](https://TazUO.org).**  
 
+<img width="811" height="445" alt="image" src="https://github.com/user-attachments/assets/6b87bd7f-299f-4c00-88eb-9bcb53898087" />
