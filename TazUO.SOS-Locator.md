@@ -1,6 +1,8 @@
 # SOS Locator
 We've added the ability to decode SOS coords (If you are on the correct facet)
 
-![GIF](https://github.com/bittiez/ClassicUO/assets/3859393/42a693a1-5224-4afc-9788-20934c859a18)
+# Notes
+* You must have the correct gump id entered in `Options->TazUO->Misc`. If the sos decoder is not working for you, you likely have the incorrect gump id entered.
+* To find the gump id, type `-debug` in game, then open your sos bottle, you will see the gump id in the system messages/journal.
 
-![image](https://github.com/bittiez/ClassicUO/assets/3859393/f18c9e94-2db3-4b72-a609-afcf95b8839c)
+<img src="https://raw.githubusercontent.com/wiki/PlayTazUO/TazUO/images/sosexample.png"/>
