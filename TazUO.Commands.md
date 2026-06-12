@@ -54,6 +54,3 @@ Pull up a gump to browse art in your UO install.
 
 ## `-animbrowser`
 Pull up a gump to browse animations in your UO install.  
-
-## `-updateapi`
-Used for the Python Scripting API, this will download a dummy api.py file that you can use to help with auto-completion.
