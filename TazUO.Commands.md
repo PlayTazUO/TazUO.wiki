@@ -47,10 +47,7 @@ The standard map index numbers are:
 ### `-radius distance hue` will set the distance and hue of the indicator
 
 ## `-colorpicker`  
-Bring up a gump to browse all hues available in your uo install.
-
-## `-artbrowser`
-Pull up a gump to browse art in your UO install.  
+Bring up a gump to browse all hues available in your uo install. 
 
 ## `-animbrowser`
 Pull up a gump to browse animations in your UO install.  
