@@ -19,3 +19,9 @@ To open your Organizer agent go to Top bar, Assistant > Organizer:
 - Set Source / Destination
 - Add Item
 
+## Macros
+- **Set Organizer Source** — a macro that lets you set an organizer's source container by targeting it. Enter the organizer's name/index, then target the container. Handy for hot-swapping which container an organizer pulls from. See [Custom Macros](https://github.com/PlayTazUO/TazUO/wiki/Custom-Macros).
+
+## Move-to destinations
+When using the multi-item **Move to** flow, the destination can now be a **mobile**. Click a mobile in the world (or its name plate) while the move target is active to drop the selected items onto that mobile.
+

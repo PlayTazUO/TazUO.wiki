@@ -1,0 +1,40 @@
+---
+title: Trade Gump
+description: Enhancements to the player-to-player trade window - scrollable item lists, scaling, tooltips and more.
+---
+
+# Trade Gump
+
+The **Trade Gump** is the player-to-player trading window. TazUO adds several
+readability and usability improvements on top of the classic trade window.
+
+> Not to be confused with the vendor buy/sell window — see
+> [Advanced Shop Gump](https://github.com/PlayTazUO/TazUO/wiki/Advanced-Shop-Gump).
+
+## Scrollable item lists
+
+Beneath each side of the trade, TazUO shows a compact, scrollable **list of every item**
+on that trade side, so items that overlap or are hard to see in the drag area are easy to
+read. Each row shows:
+
+- the item graphic on the left,
+- the item name to the right, and
+- the stack amount underneath the name when the amount is greater than 1.
+
+The list scrolls when it has more items than fit.
+
+## Tooltips (OPL) and HTML labels
+
+Item tooltip (OPL) data is requested when an item is added to the trade, so hovering
+items in the trade shows their properties, and the item-list labels support HTML
+formatting.
+
+## Scaling
+
+The trade gump can be scaled to your preference with the **Trade Gump Scale** setting.
+See [Global Scaling](https://github.com/PlayTazUO/TazUO/wiki/TazUO.Global-Scaling).
+
+## Appearance
+
+An alpha-blended backing panel sits behind the trade contents for better contrast, and
+the item lists scale along with the gump.

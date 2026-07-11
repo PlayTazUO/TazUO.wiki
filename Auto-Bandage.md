@@ -9,3 +9,8 @@ To open your Bandage agent go to Top bar, Assistant > Auto Bandage:
 
 <img width="896" height="523" alt="image" src="https://github.com/user-attachments/assets/d9f9d8ea-714c-4e53-b178-e6b3aa658e0f" />
 
+## Recent additions
+- **Bandage pets** toggle — bandage your pets in addition to yourself.
+- **Journal tracking trigger** — configure journal messages that reset the bandage timer, so a bandage is re-applied when those messages appear.
+- **Toggle Bandage Agent** macro — enable/disable the agent from a hotkey.
+

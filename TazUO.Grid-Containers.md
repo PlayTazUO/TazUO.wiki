@@ -6,11 +6,14 @@ The main reason for this version of ClassicUO!
 * [Searchable](#Searchable)
 * [Anchorable](#Anchorable)
 * [Visual Customization](#Visual-Customization)
+* [Grid or List view](#grid-or-list-view)
 * [Item Comparisons](#Item-Comparisons)
 * [Quick move](#Quick-move)
 * [Easy sorting](#easy-sorting)
 * Can toggle off if you like the old containers more (Options -> Containers)
 * Target the background of the gump to target the corpse or container
+* Drop an item onto a **minimized** container's background to drop it inside (the label shows the item count)
+* Reopening an already-open but minimized container **restores it and brings it to the front**
 * More small QOL features not listed here
 
 ### Resizable
@@ -59,6 +62,26 @@ All via the options `Options>Containers>Grid Containers`
 
 ![image](https://user-images.githubusercontent.com/3859393/227368228-c0462207-6e26-420e-985f-aa3bc171ddd1.png)  
 You can scale the size of the grids and/or items if you want them smaller or larger in `Options>Containers>Grid Containers`
+
+### Grid or List view
+
+***
+
+Containers can be shown as a traditional **Grid** or as a **List**. Set the global
+default view (Grid/List) in `Options>Containers>Grid Containers`, and override it per
+container from the container's right-click context menu (Default / Grid / List).
+
+List rows show the item icon and name, and keep all the grid features: search
+highlighting, lock/auto-loot highlighting, tooltips, drag & drop, targeting, quick-loot,
+and multi-item move.
+
+### Highlight low-contrast items
+
+***
+
+An optional setting highlights items that are hard to see against the grid background
+(low contrast). You can choose the highlight style — **Border** or **Spotlight** — in
+`Options>Containers>Grid Containers`.
 
 ### Item Comparisons
 

@@ -14,5 +14,18 @@
 
 ![image](https://github.com/bittiez/ClassicUO/assets/3859393/c2c4ee71-6701-4ca6-b9f2-03b87f66dfe9)
 
+## Selectable text
+You can select and copy text out of the journal:
+* **Drag** to highlight text.
+* **Ctrl + C** copies the selection.
+* **Ctrl + A** selects all visible entries.
+* **Esc** clears the selection.
+
+Selection respects your active filters, auto-scrolls, and preserves timestamps.
+
 ## Settings
 You can adjust the journal opacity, background color, and choice of gump style under `Options->TazUO->Journal`
+
+Additional options:
+* **Journal transparency** — make the journal transparent when it isn't the active/idle window.
+* **Disable system chat while Resizable Journal is open** — suppresses incoming system chat whenever the Resizable Journal is open (separate from the general "Disable System Chat" toggle).

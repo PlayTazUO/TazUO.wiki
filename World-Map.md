@@ -60,7 +60,7 @@ The World Map can be opened through the top menu bar.
 - Note: May not work on servers with new movement system or encryption
 
 ### Entity Display
-- **Show Mobiles**: Display nearby NPCs and creatures
+- **Show Mobiles**: Display nearby NPCs and creatures. Non-ally mobile dots are tinted by **notoriety** (innocent, criminal, enemy, murderer, etc.), matching the radar minimap, instead of all showing as red.
 - **Show my Corpse**: Display your corpse location when dead
 - **Show Houses/Boats**: Display multi-tile structures (houses and boats)
 
@@ -75,7 +75,8 @@ The World Map can be opened through the top menu bar.
 - **Show All Markers**: Toggle visibility of all map markers
 - **Show Marker Names**: Toggle marker text labels
 - **Show Marker Icons**: Toggle marker icons (if available)
-- **Font Style**: Choose from 6 different font styles for marker text
+- **Font Style**: The Font Style selector lives on the **main context menu** (not just the marker submenu) and applies to marker text **and** mobile/entity/group names.
+- **TTF Fonts**: A **TTF Fonts** submenu lets you use any installed TrueType font for map text (with a "None" option to fall back to the built-in fonts) and increase/decrease the font size. Your choice is saved in the World Map font settings.
 
 #### Marker Files
 - Markers are loaded from CSV files in specific directories:
@@ -91,7 +92,7 @@ The World Map can be opened through the top menu bar.
 - User markers are saved to `Data/Client/userMarkers.usr`
 - Default color: Blue
 - Default zoom level: 3
-- **Markers Manager**: Open dedicated UI for managing all markers
+- **Markers Manager**: Open the dedicated UI for managing all markers. It can edit both `.usr` and **`.csv`** marker files, and supports per-row checkboxes, **bulk delete**, and **bulk move** of markers between files.
 - **Scripting API**: Add/remove markers programmatically
   ```
   AddUserMarker(name, x, y, mapId, color)
@@ -132,11 +133,12 @@ Supported colors: `red`, `blue`, `green`, `yellow`, `purple`, `orange`, `cyan`, 
 - **Middle Mouse Button + Drag**: Pan map
 - **Mouse Wheel Up**: Zoom in
 - **Mouse Wheel Down**: Zoom out
-- **Double Click**: Toggle Top Most mode
+- **Double Click**: Toggle Top Most mode. There is also an option to make double-click **toggle a fullscreen world map** instead — enable *Toggle fullscreen world map on double click* if you prefer that behavior.
 
 ### Advanced Functions
-- **Ctrl + Left Click**: Set target marker (creates temporary "Go To" marker)
+- **Ctrl + Left Click**: Open the **Add User Marker** dialog to create a persistent, named marker at the clicked location
 - **Ctrl + Right Click**: Auto-walk to clicked location (pathfinding)
+- **Shift + Ctrl + Right Click**: **Extend** the active auto-walk route with another segment. If you have already started walking from A to B, Shift+Ctrl right-clicking C appends B→C so you travel A→B→C instead of restarting the route. If no path to the new point is found, the existing route is kept.
 - **Right Click**: Open context menu (when not holding Ctrl)
 
 ### Positional Targeting
@@ -157,6 +159,7 @@ Supported colors: `red`, `blue`, `green`, `yellow`, `purple`, `orange`, `cyan`, 
 - Automatically enables Free View mode
 - Creates a temporary cyan marker at the target location
 - To remove an existing marker, open the "Go-To" gump, clear the input and accept
+- The Go to Location window shows a **Clear** button and **decodes coordinates live** as you type — the resolved map location is shown in green (or "Invalid coordinates" in red), including sextant (N/S, E/W) conversion.
 
 ## Web Map Integration
 
@@ -305,7 +308,8 @@ All World Map settings are saved per-character profile:
 ## Tips
 
 1. **Quick Navigation**: Use Ctrl + Right Click to walk to any location on the map
-2. **Temporary Markers**: Use Ctrl + Left Click to set quick navigation markers
+2. **Multi-stop Routes**: Chain Shift + Ctrl + Right Click to build a multi-segment walk route
+3. **Quick Markers**: Use Ctrl + Left Click to open the Add User Marker dialog at that spot
 3. **Clean UI**: Enable Top Most mode for an overlay-style map without borders
 4. **Performance**: Disable mobile/multi display in crowded areas
 5. **Party Coordination**: Use party member following to keep track of your group

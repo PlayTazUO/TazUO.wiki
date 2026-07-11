@@ -8,6 +8,8 @@ Enable this under `Options->General->Mobiles` where you can also adjust the opac
 If you only want to show health bars below 100% while in warmode, there is now a toggle for that 
 ![image](https://user-images.githubusercontent.com/3859393/227722943-4278f68d-7a3c-470a-aac2-90352c79bd62.png)
 
+There is also an option to **disable party-specific health bars**, which makes party members use the standard (non-party) health bar layout instead. The health bars rebuild automatically when you toggle it.
+
 
 ***
 

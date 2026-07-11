@@ -1,0 +1,45 @@
+---
+title: Login & Character Select
+description: TazUO's reorganized login screen, skip-server-select option, in-login options access, and the campfire character selection style.
+---
+
+# Login & Character Select
+
+TazUO reworks the login flow with a cleaner layout and a few quality-of-life options.
+For the right-click account history on the login page, see
+[Account Selector](https://github.com/PlayTazUO/TazUO/wiki/Account-Selector).
+
+## Reorganized login gump
+
+The login screen has been reorganized and now includes an **Options** button that gives
+you centralized access to client settings and community links right from the login
+screen — no need to log in first to change settings. This opens the same reusable
+options/settings window used in-game (**Edit settings**).
+
+## Skip server select
+
+Enable **Skip Server Selection** to automatically select the server when only a single
+server is available, so you go straight from login to character select. This can also be
+enabled with the `-skipserverselect`
+[command-line argument](https://github.com/PlayTazUO/TazUO/wiki/Commandline-Arguments).
+
+## Character selection styles
+
+TazUO offers two character-selection screens, and you can switch between them live with
+a toggle button on the selection screen. Your choice is remembered (stored in the global
+`UseCampfireCharacterSelect` setting).
+
+### Classic
+
+The standard vertical list of characters.
+
+### Campfire (Diablo-style)
+
+An alternative screen where your characters' rendered paperdolls are arranged in an arc
+around a central campfire (up to 7 characters, with adaptive sizing).
+
+- **Click** a character to select it.
+- **Double-click** a character to log in.
+- **Arrow keys** cycle the selection; **Enter** logs into the selected character
+  (defaults to your last-played character).
+- Keyboard and controller navigation are supported on both styles.
