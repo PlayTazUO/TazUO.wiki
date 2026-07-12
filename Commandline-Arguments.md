@@ -22,7 +22,7 @@ The following options can be provided to override values present in `settings.js
 
 Instructs the client to load a specific configuration file.
 
-For more information, please see [this page](Using-different-setting-files-with-one-TUO-install)
+For more information, please see [this page](https://tazuo.org/?q=using+different+setting+files+with+one+tuo+install)
 
 ---
 

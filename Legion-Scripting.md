@@ -8,22 +8,22 @@ You can access Legion Scripting by going to `Top menu -> Legion Script`
 
 ## Introduction  
 
-[LegionPy Scripting setup guide](https://github.com/bittiez/TazUO/wiki/Legion-Scripting-Setup)
+[LegionPy Scripting setup guide](https://tazuo.org/?q=legion+scripting+setup)
 
 [LegionPy API](https://tazuo.org/legion/api/)  
 
-[Legion Script Recording](https://github.com/PlayTazUO/TazUO/wiki/Legion-Scripting/#script-recording)
+[Legion Script Recording](https://tazuo.org/?q=legion+scripting)
 
-[Legion Script Documentation](https://github.com/PlayTazUO/TazUO/wiki/Legion-Scripting/#documentation).  
+[Legion Script Documentation](https://tazuo.org/?q=legion+scripting).  
 
 [Public Script Library](https://github.com/bittiez/PublicLegionScripts) set up here for people to contribute to.  
 
-[ZIP Script Packages](https://github.com/PlayTazUO/TazUO/wiki/Legion-Scripting-Zip-Packages) — bundle a script and its assets into a single `.zip`.
+[ZIP Script Packages](https://tazuo.org/?q=legion+scripting+zip+packages) — bundle a script and its assets into a single `.zip`.
 
 ## Running scripts from a hotkey
-You can bind a Legion script directly to a hotkey. Right-click the script and choose **Set Hotkey**, then press the key combination you want. The binding is saved per script path and persists globally (across characters), and pressing the key **toggles** that script on and off. See [Hotkeys](https://github.com/PlayTazUO/TazUO/wiki/TazUO.Hotkeys).
+You can bind a Legion script directly to a hotkey. Right-click the script and choose **Set Hotkey**, then press the key combination you want. The binding is saved per script path and persists globally (across characters), and pressing the key **toggles** that script on and off. See [Hotkeys](https://tazuo.org/?q=tazuo.hotkeys).
 
-You can also drive a script from a [Spell Bar](https://github.com/PlayTazUO/TazUO/wiki/TazUO.SpellBar) **Script** slot, which toggles the script and highlights green while it runs.
+You can also drive a script from a [Spell Bar](https://tazuo.org/?q=tazuo.spellbar) **Script** slot, which toggles the script and highlights green while it runs.
 
 ## Screenshots
 <img width="449" height="422" alt="image" src="https://github.com/user-attachments/assets/5210a81a-6e15-4c18-bda8-6eebc6c5844c" />

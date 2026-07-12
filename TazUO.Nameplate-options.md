@@ -17,4 +17,4 @@ Nameplates have a full customization system. You can:
 The nameplate search field has a **clear (X) button** to wipe the text and reset the filter.
 
 ## Follow from a nameplate
-You can start [following](https://github.com/PlayTazUO/TazUO/wiki/TazUO.Follow-mode) a mobile by clicking its name plate while holding the follow modifier (the same binding as world-map/entity alt-click follow).
+You can start [following](https://tazuo.org/?q=tazuo.follow+mode) a mobile by clicking its name plate while holding the follow modifier (the same binding as world-map/entity alt-click follow).

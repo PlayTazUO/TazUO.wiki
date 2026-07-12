@@ -1,6 +1,6 @@
 # Wiki updates (staging copy)
 
-These Markdown files are updates for the [TazUO GitHub wiki](https://github.com/PlayTazUO/TazUO/wiki)
+These Markdown files are updates for the [TazUO GitHub wiki](https://tazuo.org)
 (the separate `TazUO.wiki.git` repo, mirrored to https://tazuo.org).
 
 They were staged here because the wiki repo could not be pushed to directly from the

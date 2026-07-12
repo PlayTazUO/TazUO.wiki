@@ -10,7 +10,7 @@ Each slot can hold more than just a spell. Right-click a slot to set what it doe
 - **Macro** — run one of your macros (`Set Macro`).
 - **Ability** — use your weapon's Primary or Secondary ability (`Set Ability`). The slot tracks your currently equipped weapon's icon and shows the active-ability highlight.
 - **Skill** — use a skill (`Set skill`). Lists usable skills (those that have an action) and invokes them like a skill button.
-- **Script** — toggle a [Legion script](https://github.com/PlayTazUO/TazUO/wiki/Legion-Scripting) on/off (`Set script`). Clicking the slot or pressing its hotkey toggles the script, and the slot shows a **green highlight while the script is running**. (This replaces the old `togglelscript` macro workaround.)
+- **Script** — toggle a [Legion script](https://tazuo.org/?q=legion+scripting) on/off (`Set script`). Clicking the slot or pressing its hotkey toggles the script, and the slot shows a **green highlight while the script is running**. (This replaces the old `togglelscript` macro workaround.)
 
 ## Options
 ![image](https://github.com/user-attachments/assets/a00497fa-84db-4a13-ba5d-91d0ba4a06ef)  

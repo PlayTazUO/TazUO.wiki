@@ -14,4 +14,4 @@ windows without scaling everything:
 - **Status gump scale** — scale the status (health/mana/stamina) gump.
 - **Server gump scale** — scale server-sent gumps.
 - **Trade gump scale** — `TradeGumpScale`, scales the player-to-player
-  [Trade Gump](https://github.com/PlayTazUO/TazUO/wiki/Trade-Gump).
+  [Trade Gump](https://tazuo.org/?q=trade+gump).
