@@ -23,6 +23,14 @@ description: TazUO has a build in, powerful auto loot option.
  - Corpse retry delay `How long (in ms, 0-300000) to wait before retrying a recently-looted corpse. Previously a fixed 5000ms.`
  - Disable corpse retry `Turn off retrying corpses entirely if you don't want auto loot to re-check corpses`
 
+## Auto Skinning
+Auto Skinning is configured alongside Auto Loot in the Auto Loot agent tab. When a corpse is opened, TazUO automatically uses a configured knife/dagger on it (double-clicks the knife and targets the corpse) through the action queue.
+
+ - Enable Auto Skinning `Turn the feature on/off`
+ - Skin Human Corpses `Also auto skin human/humanoid corpses`
+ - Target Skinning Weapon `Target a weapon in-game to add its graphic to the knife list`
+ - Knife graphic IDs `Graphic IDs of knives/daggers used to skin corpses, separated by ';'. The first one found in your backpack is used. Accepts hex (0x0F52) or decimal.`
+
 ## Macros:
  - **Loot Hovered Item** — a macro that loots whatever item your mouse is currently hovering over. It works over grid containers, regular containers, item nameplates, ground items, and the paperdoll. See [Custom Macros](https://tazuo.org/?q=custom+macros).
 

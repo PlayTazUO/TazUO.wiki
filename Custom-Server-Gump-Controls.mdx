@@ -8,6 +8,10 @@ TazUO has added for now one additional html gump control that you can use, we ar
 
 Most of these are intended for ServUO, if you use another server software you will need to create your own. The main thing is sending ascii text in the proper order with supported values.
 
+## htmlgump border support
+The standard `htmlgump` command now accepts an optional 9th parameter — set it to `1` to
+render the text with a black border/outline style: `{ htmlgump x y width height textid hasboundbox hasscrollbar 1 }`.
+
 ## Map Area
 Packet text: `maparea x y w h mapindex mapx mapy mapendingx mapendingy` (For a class you can use in your server see below)
 

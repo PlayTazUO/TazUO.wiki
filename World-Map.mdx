@@ -1,3 +1,8 @@
+---
+title: World Map
+description: A comprehensive in-game mapping system with real-time party, marker, and entity visualization.
+---
+
 # World Map
 
 :information_source: :warning: This documentation was generated using AI.
@@ -68,6 +73,7 @@ The World Map can be opened through the top menu bar.
 - **Show Your Coordinates**: Display your character's X,Y coordinates
 - **Show Sextant Coordinates**: Display coordinates in sextant format (N/S, E/W)
 - **Show Mouse Coordinates**: Display world coordinates at mouse cursor position
+- **Set sextant base coordinates**: Opens a small window to set the base map X,Y (representing 0° 0'N 0° 0'E) used to convert sextant coordinates. Useful on shards whose sextant origin differs from the default.
 
 ### Markers
 
@@ -86,6 +92,7 @@ The World Map can be opened through the top menu bar.
 - Multiple marker files can be loaded simultaneously
 - Individual marker files can be shown/hidden via context menu
 - **Reload Markers**: Refresh marker files without restarting
+- **Import Map File**: In Map Marker Options, copies a selected `.map`/`.csv`/`.xml` file into the current server's marker directory and reloads markers
 
 #### User Markers
 - **Add Marker on Player**: Create a custom marker at your current position
@@ -161,6 +168,11 @@ Supported colors: `red`, `blue`, `green`, `yellow`, `purple`, `orange`, `cyan`, 
 - To remove an existing marker, open the "Go-To" gump, clear the input and accept
 - The Go to Location window shows a **Clear** button and **decodes coordinates live** as you type — the resolved map location is shown in green (or "Invalid coordinates" in red), including sextant (N/S, E/W) conversion.
 
+## Pathfind To Location
+
+- Context Menu → "Pathfind to location" (below "Go to location")
+- Enter map or sextant coordinates the same way as Go to Location, but instead of just centering the map, this walks your character to that location using the pathfinder.
+
 ## Web Map Integration
 
 - **Open Web Map (Browser)**: Launch a web-based version of the map in your browser
@@ -199,6 +211,7 @@ Access the context menu by right-clicking on the World Map (without holding Ctrl
 
 ### Map Options
 - Go to Location
+- Pathfind to Location
 - Flip Map
 - Top Most
 - Free View
@@ -214,6 +227,7 @@ Access the context menu by right-clicking on the World Map (without holding Ctrl
 - Show Sextant Coordinates
 - Show Mouse Coordinates
 - Allow Positional Targeting
+- Set sextant base coordinates
 
 ### Markers
 - Markers Manager

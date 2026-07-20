@@ -1,3 +1,8 @@
+---
+title: Cool Down Bars
+description: Create customizable cool down bars that trigger from any text/message.
+---
+
 # Cool Down Bars
 ![image](https://user-images.githubusercontent.com/3859393/226915670-87d08717-70af-4902-91f4-608e0b344ce0.png)  
 You can now create customizable cool down bars for any text!
@@ -20,3 +25,7 @@ It should be fairly self-explanatory how this works but I will cover it in detai
 * You have the option to of `All, Other, Self` to choose, this is who the message is coming from
 * The preview button will create a cool down with your color and label so you can see it
 * The save button will save any changes you've made to that cool down condition. **:warning:This is the only way to save a cool down condition:warning:**
+* **Replace Existing** replaces a running cooldown bar with a new one when the same rule triggers again.
+* **Keep Existing** does the opposite — if a cooldown bar with the same name is already running, it keeps the existing countdown instead of adding a new one. Keep Existing takes precedence over Replace Existing when both are set.
+
+Cooldown bar rules are stored in `cooldownbars.json` in the profile folder (existing profiles are migrated automatically).

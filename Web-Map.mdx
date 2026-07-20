@@ -1,3 +1,8 @@
+---
+title: Web Map
+description: A built-in web map server for viewing your in-game map in a web browser.
+---
+
 # TazUO Web Map
 TazUO has a built-in web map server that allows you to see your map in a web browser!
 
@@ -7,6 +12,7 @@ Right click your **World Map**, scroll down and select Open Web Map. (You can al
 ## Features
 - **Marker search**: A search box filters the displayed markers by name — markers that don't match are hidden, and clearing the search restores them all.
 - **Marker icons**: The web map renders the actual marker **icon images** (served from disk), not just colored circles. Use the **Icons** toggle to switch between showing icons and plain circles.
+- **Go to location**: A text input (accepting raw map coordinates like `1639, 1532` or sextant coordinates like `100o25'S, 40o04'E`) sets your in-game Go-To location remotely from the browser, the same as the World Map's "Go to location" option.
 
 ## Limitations
 - Currently the web map opens on port 8088, this will be configurable later.

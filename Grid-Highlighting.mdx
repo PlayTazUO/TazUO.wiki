@@ -14,6 +14,9 @@ From any grid container, click the top-right button to open highlight settings:
 
 Here you can add configs and open their properties menu.  
 
+Each configuration has its own **enabled toggle** — unchecking it disables that config's highlighting and auto-loot matching without deleting it.
+
+The highlight menu, per-rule property editor, and shared property-list config are now Myra windows.
 
 ℹ️ If different configurations have the same properties, the lowest one on the list will be the final highlight color.  
 ℹ️ Matching properties are shown on the item toolips in case you're unsure why something is matching.  
@@ -115,7 +118,7 @@ Includes:
 
 ## Saving & Exporting
 
-    Rules are stored in your Profile JSON (profile.json) for each character.
+    Rules are stored in grid_highlights.json in your profile folder for each character (moved out of profile.json; existing profiles are migrated automatically).
 
     You can export all highlights as a .json file.
 
