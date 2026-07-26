@@ -82,10 +82,10 @@ uoversion=UO Version {0}.
 
 ## Keeping your translation up to date
 
-There's a `version=` number near the top of the file. When a new TazUO update
-adds new text, your translation file is automatically updated on the next launch:
-any new strings are added with their English defaults, and the version number is
-bumped — **without overwriting the text you've already translated**.
+Your translation file is checked for correctness on **every launch** (there is no
+longer a `_version=` number to track): any new strings are added with their English
+defaults, and any keys that no longer exist upstream are removed — all **without
+overwriting the text you've already translated** for keys that still exist.
 
 So after an update, just reopen your `language.{CODE}.ini` and translate any new
 English lines that appeared.

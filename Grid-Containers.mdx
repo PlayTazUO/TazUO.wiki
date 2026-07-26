@@ -88,13 +88,36 @@ An optional setting highlights items that are hard to see against the grid backg
 (low contrast). You can choose the highlight style — **Border** or **Spotlight** — in
 `Options>Containers>Grid Containers`.
 
-### Corpse container style
+### Container style
 
 ***
 
-Corpses can be given their own container style — **Follow global setting**, **Grid**, or
-**Original** — independently of the global "Open new containers in the original view"
-option, in `Options>Containers>Grid Containers`.
+Container options were reworked into a new **General** tab (`Options>Containers>General`,
+the first sub-tab). It has two dropdowns:
+- **Container Style** — **Grid** or **Original**. Replaces the old "Enable grid
+  containers" checkbox.
+- **Corpse Container Style** — **Grid**, **Original**, **Old Grid Loot**, or **Old Grid
+  Loot + Container** — independent of the general Container Style above. "Old Grid Loot"
+  opens the older, simpler grid-loot gump instead of a full grid container; "Old Grid
+  Loot + Container" shows that gump alongside the normal container.
+
+Existing "Enable grid containers" / "Original Style Grid Loot" preferences are migrated
+into these dropdowns automatically. The **Default container view** (Grid/List) setting
+now lives on the `Options>Containers>Grid` tab.
+
+### Sort by Layer
+
+***
+
+The grid container sort menu has a **Sort by Layer** option, ordering items by their
+equipment layer (using graphic and hue as tiebreakers when layers match).
+
+### Target the container itself
+
+***
+
+The grid container's top/label section now accepts target cursors to select the
+container (bag) itself — matching how clicking an empty grid slot already worked.
 
 ### Item Comparisons
 

@@ -7,6 +7,17 @@ This feature allows you to customize your tooltips exactly how you'd like to see
 # Tooltip menu
 Accessed via `Options -> TazUO Specific -> Tooltips -> Open Tooltip Config`
 
+The config gump was rebuilt as a Myra window. Alongside search/replace text, min/max
+values, and layer matching, each rule can also set a **custom border color** — when the
+rule matches, the tooltip is drawn with a thick border in that hue instead of the normal
+tooltip border. Click the border color swatch on a rule to set/change it, or clear it to
+go back to the normal tooltip border.
+
+## Ignore tooltip overrides for mobiles
+`Options -> TazUO Specific -> Tooltips -> Ignore tooltip overrides for mobiles`  
+Enabled by default. When on, mobiles (players/NPCs/pets) show their raw tooltip text
+instead of override-formatted text, while items are unaffected.
+
 <img width="894" height="693" alt="image" src="https://github.com/user-attachments/assets/25747633-4c29-4136-871b-dedbe882f9d0" />
 
 ### A little explanation of the menu:  
@@ -45,4 +56,6 @@ Take special note of the `{4}` and `{5}`, which in this example are `-4` and `-3
 
 ℹ️ If you want to edit properties outside of the game, using the **Export** button and then using a semi-visual editor such as https://jsoneditoronline.org/ works well.
 
-ℹ️ Certain gumps like Vendor Search do not give the client item serials/data, the only tell the client what images to show and what tooltips to show, so only your overrides with the `ANY` layer will be applied to them because we don't know what layer the item is.
+ℹ️ Certain gumps like Vendor Search do not give the client item serials/data, they only tell the client what images to show and what tooltips to show. For these, overrides are applied directly to that raw tooltip text instead of being looked up by item/layer, so an override with a specific layer set may not match — the `ANY` layer is the safest choice for these gumps.
+
+ℹ️ Your saved override rules live in their own `tooltip_overrides.json` file inside your profile folder (previously they were stored in `profile.json`). Existing overrides are migrated automatically the first time you load a profile after updating.

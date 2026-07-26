@@ -41,10 +41,12 @@ The World Map can be opened through the top menu bar.
   - Hold Middle Mouse Button to pan
   - Left Click + Drag to pan (when Free View is enabled)
 
-#### Top Most Mode
-- Pins the map above all other windows
-- Removes the window border
-- Double-click the map to toggle Top Most mode
+#### Locked Mode
+- Double-click the map (default action) to toggle its **lock** state
+- Locked: the window border is hidden and the map can't be accidentally moved/closed
+- Unlocked: the border is shown again
+- (The previous separate "Top Most" always-on-top/layer-order toggle has been removed —
+  border visibility now simply follows the lock state described above)
 
 ### Following System
 - **Follow Yourself**: Default behavior, map centers on your character
@@ -140,7 +142,7 @@ Supported colors: `red`, `blue`, `green`, `yellow`, `purple`, `orange`, `cyan`, 
 - **Middle Mouse Button + Drag**: Pan map
 - **Mouse Wheel Up**: Zoom in
 - **Mouse Wheel Down**: Zoom out
-- **Double Click**: Toggle Top Most mode. There is also an option to make double-click **toggle a fullscreen world map** instead — enable *Toggle fullscreen world map on double click* if you prefer that behavior.
+- **Double Click**: Toggle the map's lock state (hides/shows the border). There is also an option to make double-click **toggle a fullscreen world map** instead — enable *Toggle fullscreen world map on double click* if you prefer that behavior.
 
 ### Advanced Functions
 - **Ctrl + Left Click**: Open the **Add User Marker** dialog to create a persistent, named marker at the clicked location
@@ -213,7 +215,6 @@ Access the context menu by right-clicking on the World Map (without holding Ctrl
 - Go to Location
 - Pathfind to Location
 - Flip Map
-- Top Most
 - Free View
   - Enable/Disable Free View
   - Change Map (0-5)
@@ -290,7 +291,7 @@ All World Map settings are saved per-character profile:
 - Zoom level
 - Display options (coordinates, names, healthbars, etc.)
 - Hidden marker/zone files
-- Top Most state
+- Lock state
 - Free View state
 - Font selection
 
@@ -324,7 +325,7 @@ All World Map settings are saved per-character profile:
 1. **Quick Navigation**: Use Ctrl + Right Click to walk to any location on the map
 2. **Multi-stop Routes**: Chain Shift + Ctrl + Right Click to build a multi-segment walk route
 3. **Quick Markers**: Use Ctrl + Left Click to open the Add User Marker dialog at that spot
-3. **Clean UI**: Enable Top Most mode for an overlay-style map without borders
+3. **Clean UI**: Lock the map for an overlay-style map without a border
 4. **Performance**: Disable mobile/multi display in crowded areas
 5. **Party Coordination**: Use party member following to keep track of your group
 6. **Exploration**: Use Free View + zoom to scout areas before traveling

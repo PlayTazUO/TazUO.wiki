@@ -443,7 +443,7 @@ Available options are:
 
 **Number of arguments:** _1_
 
-**Expected format:**`-force_driver 0|1|2`
+**Expected format:**`-force_driver 0|1|2|3`
 
 **Example:** `-force_driver 1`
 
@@ -452,7 +452,13 @@ Available options are:
 Instructs the client to use a specific graphics driver.
 * `1` -> `OpenGL`
 * `2` -> `Vulkan`
+* `3` -> `SDL/FNA auto-select`
 * Any other value -> Default driver
+
+This is also suggested as a workaround if the client crashes on startup with
+`No supported FNA3D driver found!` (FNA3D failed to initialize Direct3D 11, Vulkan, or
+OpenGL) — try each value, update your graphics drivers, and be aware that remote
+desktop/VM sessions can limit GPU access.
 
 ---
 

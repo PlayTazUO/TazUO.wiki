@@ -35,7 +35,7 @@ description: These are some of the more notable options you may want to consider
 
 **Keep Existing (cooldown bars)**: When a cooldown bar's trigger fires again while it's still counting down, this keeps the running bar instead of adding a new one. Takes precedence over Replace Existing. See [Cool Down Bars](https://tazuo.org/?q=tazuo.cooldown+bars).
 
-**Corpse container style**: Grid Containers now has its own corpse-specific style setting (Follow global setting / Grid / Original), independent of the general "Open new containers in the original view" option.
+**Container Style / Corpse Container Style**: Containers have a new `Options>Containers>General` tab with a Container Style dropdown (Grid/Original) and a separate Corpse Container Style dropdown (Grid/Original/Old Grid Loot/Old Grid Loot + Container). See [Grid Containers](https://tazuo.org/?q=grid+containers).
 
 **Grid highlighting per-config enable toggle**: Each grid highlight configuration can be individually enabled or disabled without deleting it; a disabled config stops highlighting and auto-looting.
 
@@ -48,3 +48,15 @@ description: These are some of the more notable options you may want to consider
 **Sextant base coordinates**: World Map context menu → set the base map X,Y used to convert sextant coordinates, for shards whose sextant origin differs from the default.
 
 **Log History**: `Top bar -> More -> Developer -> Log History` opens a window showing the client's recent log output (filterable by severity) without needing to check a log file.
+
+**Strip ID from chat usernames**: Chat > Speech tab. Strips a leading `<id>` prefix from chat usernames (e.g. `<36475858>username` -> `username`). Off by default.
+
+**Scale overheads with zoom**: Video > Zoom tab. When disabled, names, health bars, and overhead text are drawn at a constant size regardless of camera zoom instead of scaling with it.
+
+**Ignore tooltip overrides for mobiles**: TazUO Specific > Tooltips. On by default — shows mobiles' raw tooltip text instead of override-formatted text (items are unaffected). See [Tooltip Overrides](https://tazuo.org/?q=tooltip+overrides).
+
+**Gump Position Manager**: `Top bar -> More -> Tools -> Gump Positions` (or the `gumppositions` command) permanently pins server gump positions to a database so they reopen in the same spot across restarts, with per-gump save/center/identify actions and an option to save every gump automatically.
+
+**Named Auto Loot lists**: The Auto Loot agent has a "Loot Lists" selector (New/Rename/Delete) so you can keep multiple loot configurations and quickly swap between them. See [Auto Loot](https://tazuo.org/?q=auto+loot).
+
+**Journal macro triggers**: Macros can now fire automatically when a journal message contains configured trigger text. See [Custom Macros](https://tazuo.org/?q=custom+macros).

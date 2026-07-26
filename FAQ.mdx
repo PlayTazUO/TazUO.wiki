@@ -21,3 +21,15 @@ The main settings you need to change are highlighted in yellow:
 
 ## "It's telling me my UO directory is invalid"  
 Make sure you either copied your `settings.json` and `/data/` folder over to the new directory ***or*** you have edited your `settings.json` with the correct information.
+
+## A config or database file got corrupted — did I lose my settings?
+TazUO recovers from corrupt data files instead of crashing:
+- A corrupt JSON file (`settings.json`, a profile, etc.) is backed up to a `.corrupt`
+  copy next to the original and default settings are used instead; you're notified
+  in-game which file was affected. Check the `.corrupt` file if you want to try to
+  recover anything from it manually.
+- A corrupt SQLite database is quarantined and an empty database is recreated
+  automatically instead of blocking login.
+- If a database file is stuck read-only (common with OneDrive/cloud-sync, antivirus, or
+  restoring the `Data` folder from a backup), the read-only flag is cleared automatically
+  before opening it.
