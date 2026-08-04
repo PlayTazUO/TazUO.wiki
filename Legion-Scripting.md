@@ -8,9 +8,9 @@ You can access Legion Scripting by going to `Top menu -> Legion Script`
 
 ## Introduction  
 
-[LegionPy Scripting setup guide](https://tazuo.org/?q=legion+scripting+setup)
+[Legion Scripting setup guide](https://tazuo.org/?q=legion+scripting+setup)
 
-[LegionPy API](https://tazuo.org/legion/api/)  
+[Legion API](https://tazuo.org/legion/legionapi/)  
 
 [Legion Script Recording](https://tazuo.org/?q=legion+scripting)
 
