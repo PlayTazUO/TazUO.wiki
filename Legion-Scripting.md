@@ -25,6 +25,25 @@ You can bind a Legion script directly to a hotkey. Right-click the script and ch
 
 You can also drive a script from a [Spell Bar](https://tazuo.org/?q=tazuo.spellbar) **Script** slot, which toggles the script and highlights green while it runs.
 
+The **Script Manager window** remembers its size and position and restores them when reopened.
+
+## Recent API additions
+
+- `API.ActiveSpells()`, `API.ActiveSpellNames()` and `API.IsSpellActive(spell)` — see
+  which toggle spells/moves are currently active (the same ones the spell bar highlights).
+- `API.ListRunningScripts()` and `API.IsScriptRunning(path)`. `API.PlayScript`,
+  `API.StopScript` and `API.ToggleScript` now match scripts by their path relative to the
+  `LegionScripts` folder, so scripts that share a file name are no longer ambiguous.
+- `API.ContextMenu(serial, entry)` — a string-based overload that selects a context menu
+  entry by its text.
+- `SetTooltip(text)`, `SetEntityTooltip(serial)` and `ClearTooltip()` on the base UI
+  control, so scripts can attach plain-text or entity-property tooltips to any control.
+  Setting a tooltip enables mouse input automatically, and a dedicated
+  `SetAcceptMouseInput(enabled)` is also available.
+- `Highlight(hue)` on game objects and mobiles — sets a highlight hue (remembering the
+  original so it can be restored with `Highlight(None)`); on mobiles it also recolors all
+  equipped items.
+
 ## Screenshots
 <img width="449" height="422" alt="image" src="https://github.com/user-attachments/assets/5210a81a-6e15-4c18-bda8-6eebc6c5844c" />
 

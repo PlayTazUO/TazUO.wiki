@@ -90,6 +90,17 @@ overwriting the text you've already translated** for keys that still exist.
 So after an update, just reopen your `language.{CODE}.ini` and translate any new
 English lines that appeared.
 
+## Server-provided (cliloc) text
+
+Not everything is translatable through `language.ini`. **Spell names, reagent names, and
+magic circle names** now come from the server's cliloc strings whenever the server
+provides them, falling back to the built-in English strings otherwise — so those names
+match what the server itself displays and are not controlled by `language.ini`.
+
+Previously separate resources were also folded into the TazLang system: the old
+`ResGump`, `ResGeneral`, and `ResErrorMessages` string sets now live in
+`language.ini` alongside everything else, so they are translated in the same file.
+
 ## Quick checklist
 
 - [ ] Copied `language.EN.ini` and renamed it `language.{CODE}.ini`

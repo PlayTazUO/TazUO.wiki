@@ -85,8 +85,8 @@ and multi-item move.
 ***
 
 An optional setting highlights items that are hard to see against the grid background
-(low contrast). You can choose the highlight style — **Border** or **Spotlight** — in
-`Options>Containers>Grid Containers`.
+(low contrast). You can choose the highlight style — **Border**, **Spotlight**, or
+**Full** (a full-cell color wash) — in `Options>Containers>Grid Containers`.
 
 ### Container style
 
@@ -104,6 +104,30 @@ the first sub-tab). It has two dropdowns:
 Existing "Enable grid containers" / "Original Style Grid Loot" preferences are migrated
 into these dropdowns automatically. The **Default container view** (Grid/List) setting
 now lives on the `Options>Containers>Grid` tab.
+
+### Grid bands
+
+***
+
+Bands group the items in a grid container into configurable, color-coded **sections**,
+so you can visually separate things like armor, weapons, reagents, and misc loot at a
+glance.
+
+Open the editor from a grid container's right-click context menu → **Edit Grid Bands**.
+Each band is a set of filters — item **layers** and/or item **graphics** (with optional
+hue) — plus an optional background color. The first band whose filters match an item
+wins; unmatched items are shown last. You can reorder, rename, and delete bands, and
+adjust the vertical gap between them (`Band padding`).
+
+There are **three independent band configurations**, one per tab in the editor:
+
+- **Corpses** — bands applied to corpse containers.
+- **Backpack** — bands applied to your backpack.
+- **Other** — bands applied to every other container.
+
+Each tab has an **Enabled by default** toggle, and any individual container can opt out
+via its right-click context menu → **Disable Bands for This Container**. Configurations
+are saved per character in `grid_container_bands.json` (first matching band wins).
 
 ### Sort by Layer
 

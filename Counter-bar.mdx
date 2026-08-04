@@ -1,0 +1,55 @@
+---
+title: Counter Bar
+description: Customizable counter bars that can count items, cast spells, run macros, use abilities, and trigger scripts or dress agents — with per-cell hotkeys.
+---
+
+# Counter bar
+ℹ️ v3.27.0  
+
+Counter bars in TazUO have the following features:  
+- Highlight items on use
+- Show tooltips
+- Assign spells(via right-click)  
+
+![image](https://github.com/user-attachments/assets/404d796b-f631-418e-91d7-e8d6c175a137)
+
+## Action slots
+
+In addition to plain item counters, each counter bar cell can hold any **spell bar
+action**, just like a [Spell Bar](https://tazuo.org/?q=tazuo.spellbar) slot.
+Right-click a cell to set what it does:
+
+- **Spell** — cast a spell.
+- **Macro** — run one of your macros (`Set Macro`).
+- **Ability** — use your weapon's Primary or Secondary ability (`Set Ability`).
+- **Skill** — use a skill (`Set Skill`).
+- **Script** — toggle a [Legion script](https://tazuo.org/?q=legion+scripting) on/off
+  (`Set Script`).
+- **Dress agent** — trigger **Dress** or **Undress** for any dress-agent configuration
+  belonging to the current character (`Set dress agent`).
+
+Cells without an icon (scripts, skills, and graphic-less macros) show an abbreviated
+text label instead (e.g. `PvP` for a dress action), and running script cells are tinted
+green like the spell bar.
+
+## Hotkeys & active highlighting
+
+Action cells support per-cell hotkeys, assigned through the shared hotkey **Set** popup
+(right-click a cell → **Set hotkey**). Cell bindings participate in the centralized
+[Hotkeys](https://tazuo.org/?q=hotkeys) system. Additionally:
+
+- **Keybind labels** — optionally show each cell's bound hotkey as a small label
+  (`Options > Counters > Display hotkeys on counters`, off by default).
+- **Active-action highlight** — spell/ability cells tint red while the ability/toggle
+  spell is active, matching the spell bar.
+- **Hotkey flash** — pressing a cell's hotkey briefly flashes the cell background before
+  performing the action.
+
+## Item/icon scaling
+
+By default counter bar cells scale their graphics to fill the cell. You can disable that
+and draw them at native size under `Options > Counters`:
+
+- **Disable item scaling** — draw item-counter graphics at their native art size.
+- **Disable spell/ability icon scaling** — draw spell/ability gump icons at their native size.
+

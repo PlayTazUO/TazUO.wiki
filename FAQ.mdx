@@ -33,3 +33,12 @@ TazUO recovers from corrupt data files instead of crashing:
 - If a database file is stuck read-only (common with OneDrive/cloud-sync, antivirus, or
   restoring the `Data` folder from a backup), the read-only flag is cleared automatically
   before opening it.
+
+## "Bad uop file" error
+A `.uop` data file is corrupt, truncated, or was interrupted mid-patch. Reinstall or
+restore the game data files (or re-patch) so the affected `.uop` file is complete.
+
+## Missing TazUO assembly on startup
+If the client fails to start because the TazUO assembly is missing, the install/copy is
+incomplete — re-run the installer or re-copy the client files so `TazUO` (and its
+dependencies) are present next to the executable.

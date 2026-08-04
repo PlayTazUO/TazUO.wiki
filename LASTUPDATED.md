@@ -3,39 +3,43 @@
 This records how far the wiki documentation has been brought up to date, so the next
 review can start exactly where this one stopped.
 
-- **Last updated:** 2026-07-26
+- **Last updated:** 2026-08-04
 - **Repository:** PlayTazUO/TazUO
 - **Branch reviewed:** `dev` (where PRs merge)
-- **Latest commit reviewed:** `75a9f4c3973bf7a846692b96cff8a2de17673594`
-  - `Add private say macro option` — 2026-07-26 (#803)
-- **Highest PR number included:** #803 (note: PR numbers aren't strictly chronological —
-  e.g. #802, a cooldown-bar bugfix, merged before #801, a feature commit; both are
-  included since both are ancestors of the commit above)
+- **Latest commit reviewed:** `e0619c3fbbbbe6e2257829e4f274e73a49b8e583`
+  - `Update some documentation (#890)` — 2026-08-04
+- **Highest PR number included:** #890
 
 ## How to resume next time
 
 Tell the assistant to review everything merged **after** the commit above, e.g.:
 
-> "Update the wiki for PRs merged after `75a9f4c3` (the commit in wiki/LASTUPDATED.md)."
+> "Update the wiki for PRs merged after `e0619c3f` (the commit in wiki/LASTUPDATED.md)."
 
-The assistant should look at commits on `dev` newer than `75a9f4c3` (or PRs merged after
-2026-07-26), decide which introduce user-facing features/options, and update or create
+The assistant should look at commits on `dev` newer than `e0619c3f` (or PRs merged after
+2026-08-04), decide which introduce user-facing features/options, and update or create
 the matching wiki pages. **After finishing, update this file** with the new latest
 commit SHA, date, and highest PR number.
 
-## Notes from the 2026-07-26 pass
+## Notes from the 2026-08-04 pass
 
-Pages touched this round: Tooltip-Override.md, Grid-Containers.mdx, Notable-Options.mdx,
-Auto-Loot.mdx, Custom-Macros.mdx, Circle-of-transparency.mdx, TazUO.PNG-Replacer.md,
-Language-Translations.mdx, Commandline-Arguments.md, TazUO.TTF-Fonts.md, FAQ.mdx,
-World-Map.mdx, TazUO.Hotkeys.mdx.
+Pages touched this round: Post-Processing.mdx, Counter-bar.mdx, Grid-Containers.mdx,
+Grid-Highlighting.mdx, Custom-Macros.mdx, Notable-Options.mdx, Alternate-Paperdoll.mdx,
+Language-Translations.mdx, Login-And-Character-Select.mdx, DressAgent.mdx,
+Legion-Scripting.md, FAQ.mdx, TTF-Fonts.mdx, Auto-Loot.mdx.
 
-PR #803 (Private Say macro option, landed after the rest of this pass) was folded into
-Custom-Macros.mdx directly by hand rather than via the research pass above.
+Notable features covered: FSR 1.0 post-processing shader (#821), counter bar spell-bar
+action parity + per-cell hotkeys + keybind labels + dress-agent actions + scaling toggles
+(#812, #844), grid container band system (#795), "Full" low-contrast highlight style
+(#850), clipboard grid-highlight import/export (#806), Friend option for Select Nearest
+macros (#883), searchable comboboxes/font selectors (#823, #847), screenshot-on-death
+(#857), candle flicker lighting (#824), character-creation randomizer (#856), paperdoll
+layer tooltips (#882), cliloc-based spell/reagent/circle names (#885), new Legion API
+methods (#808-#811, #881), and the Camera Smoothing option removal (#830).
 
 Skipped as pure bugfixes/internal refactors with no user-facing behavior change (still
 worth a glance next time in case a fix's description reveals a related option worth
-documenting): Ninjitsu spell-bar highlight fix, cooldown bar border flash fix, mouse
-hotkey binding fix for the Assistant Macro tab, SQL/JSON settings migrations, pathfinding
-house-avoidance tweak, new Myra window reskin (774), MAX_ACTIONS revert, and the various
-crash-only fixes already summarized in FAQ.mdx's corruption-recovery note.
+documenting): the many JsonSave/SqliteDatabase save-system conversions, FNA update, plugin
+packet drain fix (#887), journal scroll fix (#858), screenshot opacity fix (#870), bandage
+agent queue/retry reworks (#826-829), crash-only fixes for chunk/party/undo/etc., and the
+ResGump/ResGeneral TazLang conversions (folded into Language-Translations.mdx).
