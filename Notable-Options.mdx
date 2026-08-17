@@ -41,7 +41,7 @@ description: These are some of the more notable options you may want to consider
 
 **Always show name/title above mobiles**: In the Health Bars options tab, always renders a mobile's name/title overhead instead of only on mouse-over or nameplate toggle.
 
-**Heal/cure buttons on more health bars**: Options to show the heal/cure buttons on all non-invulnerable health bars, and separately on friends list health bars.
+**Heal/cure buttons on more health bars**: Options to show the heal/cure buttons on all non-invulnerable health bars, separately on friends list health bars, and separately on **pet health bars** (Health Bars tab).
 
 **Skills gump scaling**: The standard and advanced skill gumps now share a UI scale setting under Video > Gump Scaling, alongside the other per-gump scale sliders.
 
@@ -65,6 +65,35 @@ description: These are some of the more notable options you may want to consider
 
 **Candle flicker**: Video > Lighting. On by default — makes in-game lights gently ebb and flow like a candle flame instead of burning at a constant intensity.
 
+**Visual Effects & Overlays**: Video > Visual Effects. A new system of dynamic full-screen effects (poison, bleed, fog, drunk, concussion, tunnel vision, death, earthquake rumble) plus screen shake, all driven by triggers/rules and fully opt-in. See [Visual Effects](https://tazuo.org/?q=visual+effects).
+
+**Auto-close doors**: Movement options. When enabled, the auto-open door system also **closes** doors you walk past (toggling them instead of only opening). 
+
+**Block walking into closed doors**: Movement options. Prevents walk requests that the server would reject and bounce back, so you don't get "bounced back" when trying to walk through a closed door.
+
+**Use modern color picker**: Interface > Gumps. When enabled, hue pickers (e.g. dye tubs) use the modern color picker gump instead of the legacy one.
+
+**Bandage agent**: The Bandage Agent tab was redesigned and gained a configurable **bandage distance** (1-15 tiles, default 3), a configurable **auto-target type** (Neutral/Harmful/Beneficial), and an option to heal yourself via a **server command** (e.g. `.bandage`) instead of double-clicking bandages. See [Auto Bandage](https://tazuo.org/?q=auto+bandage).
+
+**Corpse opening settings**: The corpse opening settings (auto open corpses, corpse open distance, corpse open options) moved from the Misc tab into a **Corpse Opening** container under `Gameplay -> Mobiles -> Misc`. The old **Skip empty corpses** option was removed entirely, and looting now takes priority over opening corpses (except your own corpse and manually opened corpses).
+
 **Post-processing effect type — FSR**: Video > Post-processing effects. A new **FSR** option (AMD FidelityFX Super Resolution 1.0) joins point/linear/anisotropic/xBR as a selectable upscaling shader. See [Post Processing](https://tazuo.org/?q=post+processing).
 
 **Removed: Camera Smoothing**: The old Camera Smoothing option was removed; the camera now always stays locked on the player (the smoothing effect caused the camera to lag behind the player).
+
+## Global / server / account scoped settings
+
+TazUO now stores some settings outside the per-character profile so they apply more
+broadly:
+
+- **Global settings** (`global_settings.json` in `Data/`) apply to every character on
+  the machine — currently **WASD movement**, **single click to cast spell**, the
+  **circle of transparency** options, and the **sound/music** settings (master sound and
+  music volume, footsteps, rain, combat music, background audio). These were migrated
+  from per-character profiles.
+- **Server settings** (`server_settings.json` in `Data/<Server>`) apply per server —
+  currently the **turn delay** (migrated from profiles, default 80).
+- **Account settings** (`account_settings.json` in `Data/<Server>/<Account>`) apply
+  per account — currently the **bandage agent distance**.
+
+On upgrade your existing values are carried over automatically.

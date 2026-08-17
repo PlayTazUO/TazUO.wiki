@@ -38,6 +38,11 @@ Auto Skinning is configured alongside Auto Loot in the Auto Loot agent tab. When
  - Target Skinning Weapon `Target a weapon in-game to add its graphic to the knife list`
  - Knife graphic IDs `Graphic IDs of knives/daggers used to skin corpses, separated by ';'. The first one found in your backpack is used. Accepts hex (0x0F52) or decimal.`
 
+The default knife graphic presets were **removed** — the knife list now starts empty, so
+you must add your own knife graphic(s) (via **Target Skinning Weapon** or by typing the
+IDs) before auto skinning can fire. This prevents the client from trying to use the
+wrong item on servers where the preset graphics don't match a real knife.
+
 Auto skinning responds to **any target cursor type**, not just the neutral cursor — so it
 works even on servers that send a different target cursor for the skinning knife.
 

@@ -7,4 +7,6 @@ Note: The right click must be done within Account Name box bounds
 
 <img width="228" height="58" alt="image" src="https://github.com/user-attachments/assets/728e6121-4571-4d17-93b0-212c5a6521a3" />
 
-ℹ️ This does not save passwords.
+ℹ️ Selecting an account from the list also fills in its **saved password** when one has
+been stored (passwords are saved per account/server to `%APPDATA%/TazUO/<server>/<account>/account.password`,
+keyed by the last server used).

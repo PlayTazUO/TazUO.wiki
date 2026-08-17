@@ -29,6 +29,20 @@ The **Script Manager window** remembers its size and position and restores them 
 
 ## Recent API additions
 
+- `API.Virtue("justice")` — the virtue API now supports **justice** in addition to
+  honor, sacrifice, and valor.
+- `API.OpenQuestLog()` — opens the quest log gump.
+- `API.OpenHelp()` — opens the help menu.
+- `API.Pathfind(x, y, z, distance, wait, timeout, run)` and
+  `API.PathfindEntity(entity, distance, wait, timeout, run)` — a new **run** parameter
+  controls whether the character runs (default true) or walks along the path.
+- `.IsParalyzed` — a boolean property on mobile objects.
+- `API.UpdateCooldown(name, maxValue, currentValue)`, `API.RestartCooldown(name)`,
+  `API.DeleteCooldown(name)` and `API.CooldownExists(name)` — manage cooldown bars
+  created with `API.CreateCooldownBar`.
+- `API.Gumps.CreateGumpTextBox(text, width, height, multiline, fontSize)` — a new
+  **fontSize** parameter (default 20) sizes the TTF font of the text input field, and
+  `ApiUiTtfTextInputField.FontSize` exposes it as a property.
 - `API.ActiveSpells()`, `API.ActiveSpellNames()` and `API.IsSpellActive(spell)` — see
   which toggle spells/moves are currently active (the same ones the spell bar highlights).
 - `API.ListRunningScripts()` and `API.IsScriptRunning(path)`. `API.PlayScript`,

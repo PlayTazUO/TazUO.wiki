@@ -13,3 +13,9 @@ This will show you where the map should be, and if you are within pathfinding di
 ## SOS message features
 
 We've added the same functionality (Minus the pathfinding) for SOS messages, simply open the message and if it's decoded properly you'll get a message with the coords and a right-click option to show you the location on the map.
+
+## Map gump pins
+
+When you place a pin on a server-sent map gump (the kind opened from treasure maps, SOS
+bottles, or custom server gumps), the client prints a message with the deciphered
+coordinates: `I can't be certain but I believe this is somewhere near {x} and {y}.`

@@ -440,12 +440,18 @@ These files contain static game data definitions that rarely change:
 ```
 Data/
 ├── settings.db              # Global settings database
+├── global_settings.json     # Machine-wide settings (WASD movement, circle of transparency, sound/music, etc.)
 ├── items.db                 # Item database cache
 ├── legionvars.db           # Script persistent variables
 ├── Language.json            # UI text/localization
 ├── GridHighlightSettings.json  # Grid highlight properties
 ├── DiscordSettings.json     # Discord integration
 ├── lscript.json            # Script configuration
+│
+├── [ServerName]/
+│   ├── server_settings.json     # Per-server settings (e.g. turn delay)
+│   └── [Account]/
+│       └── account_settings.json # Per-account settings (e.g. bandage distance)
 │
 ├── Profiles/
 │   ├── lastcharacter.json

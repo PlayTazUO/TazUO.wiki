@@ -42,3 +42,12 @@ restore the game data files (or re-patch) so the affected `.uop` file is complet
 If the client fails to start because the TazUO assembly is missing, the install/copy is
 incomplete — re-run the installer or re-copy the client files so `TazUO` (and its
 dependencies) are present next to the executable.
+
+## "A plugin crashed TazUO while injecting a network packet"
+If the crash message mentions a plugin crashing the client during packet injection
+(e.g. an assistant's `SendToClient` handing over a packet that doesn't fit its buffer),
+the crash is usually a **plugin bug**, not a TazUO one:
+1. Update the plugin (and any scripting add-ons) to the latest version.
+2. Temporarily disable the plugin to confirm it's the cause.
+3. Make sure the plugin points at the same UO data directory TazUO uses.
+4. If it keeps happening, report the crash log to the plugin's author.

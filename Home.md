@@ -15,6 +15,7 @@ You can also check out our new [Website / documentation](https://TazUO.org)
 
 # New & Notable
 Recently added features and tools:
+- [Visual Effects & Overlays](https://tazuo.org/?q=visual+effects)
 - [Polls](https://tazuo.org/?q=polls)
 - [Tinkerer (Developer Window)](https://tazuo.org/?q=tinkerer)
 - [Hotkeys](https://tazuo.org/?q=tazuo.hotkeys)
