@@ -68,6 +68,10 @@ trigger types are:
 - **Player attribute** — fires based on a condition over any player attribute (HP,
   mana, weight, resistances, stat locks, death-screen timer, and many more), built with
   a condition editor (field, operator, value).
+- **Buff changed** — fires when a chosen buff/debuff is **added**, **removed**, or while
+  it is **active** on you. Pick the buff by name, or type its numeric ID if the list has
+  no name for it. A `Duration (s)` field controls how long the effect runs after the
+  buff is added/removed (ignored for the "active" mode, which follows the buff itself).
 
 Each trigger is either a **Poll** (sampled a few times a second) or an **Event** (costs
 nothing until it fires).

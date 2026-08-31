@@ -12,7 +12,6 @@ description: TazUO has a build in, powerful auto loot option.
 
 ## Options:
  - Enable/Disable `Toggle to enable or disable autoloot`
- - Enable Scavenger `Scavenger loots floor items matching your autoloot list`
  - Enable Progress bar `Enables a item queue progress bar`
  - Autoloot Human corpses `Will autoloot human corpses, warning it might not check for criminal flagging`
  - Set Grab Bag `Target a container within your backpack to keep the autoloot or scavenger items inside`
@@ -20,8 +19,13 @@ description: TazUO has a build in, powerful auto loot option.
  - Import from Character `If a existing character already has an autoloot config, you will be able to choose it`
  - Add Entry `Manual add any item`
  - Target Item to add `This option will prompt a target to choose an item`
+ - Max amount per entry `A "Max" column and input on each entry — the maximum number of matching items to keep in the destination container when looting that entry. It counts items already in the destination and only moves what's needed. `0` = no limit (loot everything).`
  - Corpse retry delay `How long (in ms, 0-300000) to wait before retrying a recently-looted corpse. Previously a fixed 5000ms.`
  - Disable corpse retry `Turn off retrying corpses entirely if you don't want auto loot to re-check corpses`
+
+> **Scavenger has moved** to its own agent tab. It is no longer part of the Auto Loot
+> agent — configure it under `Top bar -> Assistant -> Scavenger`. See
+> [Scavenger](https://tazuo.org/?q=tazuo.scavenger).
 
 ## Loot Lists
 The Auto Loot agent has a **Loot Lists** selector so you can keep several loot

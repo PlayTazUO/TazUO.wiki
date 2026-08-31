@@ -12,11 +12,25 @@ This feature allows you to customize your tooltips exactly how you'd like to see
 # Tooltip menu
 Accessed via `Options -> TazUO Specific -> Tooltips -> Open Tooltip Config`
 
-The config gump was rebuilt as a Myra window. Alongside search/replace text, min/max
-values, and layer matching, each rule can also set a **custom border color** — when the
-rule matches, the tooltip is drawn with a thick border in that hue instead of the normal
-tooltip border. Click the border color swatch on a rule to set/change it, or clear it to
-go back to the normal tooltip border.
+The config window is a Myra window with an **overrides list on the left** and a **detail
+panel on the right**:
+
+- The toolbar has **Export**, **Import**, **Refresh**, and a red **Delete All** (with a
+  confirmation prompt). **Export** copies the current scope's overrides to the clipboard
+  as JSON; **Import** reads override JSON from the clipboard and appends it to the
+  current scope.
+- A **Scope** selector determines which overrides you are editing:
+  **Character** (the default), **Account**, **Server**, or **Global**. Each scope has its
+  own independent list; when tooltips are processed, rules from all scopes are combined
+  with the most-specific scope (Character) first.
+- Below the toolbar, pick an override from the list. Use **Add +** to create a new rule,
+  **Delete Selected** to remove the selected one, and the **move up/down** buttons to
+  reorder rules (order matters — rules are processed top to bottom).
+- The detail panel edits the selected rule's **matching attribute** (search text),
+  **replacement**, the **first/second value** min/max ranges, the **matching layer**, and
+  an optional **custom border color** — when the rule matches, the tooltip is drawn with a
+  thick border in that hue instead of the normal tooltip border. Click the border color
+  swatch to set/change it, or clear it to go back to the normal tooltip border.
 
 ## Ignore tooltip overrides for mobiles
 `Options -> TazUO Specific -> Tooltips -> Ignore tooltip overrides for mobiles`  
@@ -63,4 +77,4 @@ Take special note of the `{4}` and `{5}`, which in this example are `-4` and `-3
 
 ℹ️ Certain gumps like Vendor Search do not give the client item serials/data, they only tell the client what images to show and what tooltips to show. For these, overrides are applied directly to that raw tooltip text instead of being looked up by item/layer, so an override with a specific layer set may not match — the `ANY` layer is the safest choice for these gumps.
 
-ℹ️ Your saved override rules live in their own `tooltip_overrides.json` file inside your profile folder (previously they were stored in `profile.json`). Existing overrides are migrated automatically the first time you load a profile after updating.
+ℹ️ Your saved override rules live in their own `tooltip_overrides.json` file (character scope) plus scope-specific files for the Account/Server/Global scopes. Existing overrides are migrated automatically the first time you load a profile after updating.

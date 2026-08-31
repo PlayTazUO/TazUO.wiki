@@ -69,11 +69,19 @@ description: These are some of the more notable options you may want to consider
 
 **Auto-close doors**: Movement options. When enabled, the auto-open door system also **closes** doors you walk past (toggling them instead of only opening). 
 
-**Block walking into closed doors**: Movement options. Prevents walk requests that the server would reject and bounce back, so you don't get "bounced back" when trying to walk through a closed door.
+**Block walking into doors**: Movement options (renamed from "Block walking into closed doors"). Prevents walk requests that the server would reject and bounce back, so you don't get "bounced back" when trying to walk through a door. When enabled, the client blocks movement into *all* doors (open or closed) — since the client's notion of a door's state may not match the server's, blocking only closed doors could still cause walk requests to bounce. Exception: when **smooth doors** ("Open doors while pathfinding") is enabled, closed doors are still walked into, since they get opened as part of the approach.
 
 **Use modern color picker**: Interface > Gumps. When enabled, hue pickers (e.g. dye tubs) use the modern color picker gump instead of the legacy one.
 
+**Show item drop preview while dragging**: Gameplay > Misc. On by default — while dragging an item over the world, a translucent "ghost" of the item is shown on the tile where it would land if you dropped it.
+
+**Use the dead space when scaled down**: When the global scale is below 100%, the right/bottom "dead space" around the shrunken world is now usable — gumps, windows, containers, and the world viewport can be dragged into and interacted with there, and gumps/dropdowns/tooltips clamp against the full visible window instead of the shrunken world view.
+
+**Arrow keys vs WASD**: The "Disable arrow buttons" movement option now only disables the arrow keys — WASD movement (a global setting) can be left on separately, and vice versa, instead of both being tied together.
+
 **Bandage agent**: The Bandage Agent tab was redesigned and gained a configurable **bandage distance** (1-15 tiles, default 3), a configurable **auto-target type** (Neutral/Harmful/Beneficial), and an option to heal yourself via a **server command** (e.g. `.bandage`) instead of double-clicking bandages. See [Auto Bandage](https://tazuo.org/?q=auto+bandage).
+
+**Mount distance**: Options > Combat. A slider (0-10, default 1) sets how far away your saved mount can be for the Mount/ToggleMount actions to use it, replacing the previous fixed distance.
 
 **Corpse opening settings**: The corpse opening settings (auto open corpses, corpse open distance, corpse open options) moved from the Misc tab into a **Corpse Opening** container under `Gameplay -> Mobiles -> Misc`. The old **Skip empty corpses** option was removed entirely, and looting now takes priority over opening corpses (except your own corpse and manually opened corpses).
 

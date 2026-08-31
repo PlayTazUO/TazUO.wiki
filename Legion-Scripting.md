@@ -57,6 +57,16 @@ The **Script Manager window** remembers its size and position and restores them 
 - `Highlight(hue)` on game objects and mobiles — sets a highlight hue (remembering the
   original so it can be restored with `Highlight(None)`); on mobiles it also recolors all
   equipped items.
+- `API.GetAllMobiles(graphic, distance, notoriety, sortby)` — a new **sortby** parameter
+  (case-insensitive) orders the result by `"Distance"` (default), `"Hits"` (current hits,
+  lowest first), or `"MaxHits"`.
+- `API.GetSpellsInSpellbook(serial)` — returns the names of all spells in a spellbook,
+  given the spellbook's serial.
+- `API.Gumps.CreateGumpRenderedMapArea(...)` — builds a rendered area of the world map
+  inside a gump (`ApiUiRenderedMapArea`).
+- `API.Pause()` — the previous hard 30-second pause limit was removed.
+- `API.IsKeyPressed("CTRL+SHIFT+F1")` — returns whether the given key or key combination
+  (modifiers + key) is currently held down.
 
 ## Screenshots
 <img width="449" height="422" alt="image" src="https://github.com/user-attachments/assets/5210a81a-6e15-4c18-bda8-6eebc6c5844c" />
