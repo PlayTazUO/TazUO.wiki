@@ -58,9 +58,9 @@ or deletable — copy one to customize it):
 When building or editing a rule you pick a **trigger** from the catalog. The shipped
 trigger types are:
 
-- **Sound played** — fires when a chosen sound is played (pick it by name or type its
-  index; press Play to hear it). Supports min/max distance filters and distance-based
-  fade (curve).
+- **Sound played** — fires when any of the chosen sounds is played (pick them by name or
+  type their indexes; press Play to hear one). Supports min/max distance filters and
+  distance-based fade (curve).
 - **Chat message** — fires when a journal/chat line matches a pattern (plain text,
   contains, starts-with, ends-with, or regex), optionally from the player only and/or
   case-sensitive. A `Duration (s)` field decides how long the effect runs.
@@ -69,9 +69,14 @@ trigger types are:
   mana, weight, resistances, stat locks, death-screen timer, and many more), built with
   a condition editor (field, operator, value).
 - **Buff changed** — fires when a chosen buff/debuff is **added**, **removed**, or while
-  it is **active** on you. Pick the buff by name, or type its numeric ID if the list has
-  no name for it. A `Duration (s)` field controls how long the effect runs after the
-  buff is added/removed (ignored for the "active" mode, which follows the buff itself).
+  it is **active** on you. Pick one or more buffs by name, or type numeric IDs if the
+  list has no name for them (any one of them fires the rule). A `Duration (s)` field
+  controls how long the effect runs after the buff is added/removed (ignored for the
+  "active" mode, which follows the buff itself).
+- **Object used** — fires when you double-click one of the watched objects. Add
+  serials (decimal or hex) by typing them or targeting the object in the world; any one
+  of them fires the rule. A `Duration (s)` field controls how long the effect runs, and
+  using the object again restarts the clock.
 
 Each trigger is either a **Poll** (sampled a few times a second) or an **Event** (costs
 nothing until it fires).

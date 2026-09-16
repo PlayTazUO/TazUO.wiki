@@ -59,7 +59,22 @@ The **Script Manager window** remembers its size and position and restores them 
   equipped items.
 - `API.GetAllMobiles(graphic, distance, notoriety, sortby)` — a new **sortby** parameter
   (case-insensitive) orders the result by `"Distance"` (default), `"Hits"` (current hits,
-  lowest first), or `"MaxHits"`.
+  lowest first), or `"MaxHits"`. It also accepts optional filters, each ignored unless
+  supplied: `name` (case-insensitive partial match), `graphics`, `hues`, `minDistance`,
+  `isHuman`, `isFemale`, `isGhost` (dead mobiles), `isFriend` (friends list), `poisoned`,
+  `paralyzed`, and `hasLineOfSight`; the boolean ones accept `True`/`False` to include or
+  exclude.
+- `API.TargetRel(xOffset, yOffset, tilesOnly=True)` — targets the topmost visible object
+  (entity, static/multi, or land) at a tile offset from the player, resolved the same way
+  a click would. With `tilesOnly` true (the default) entities are ignored.
+- `Target()` and `TargetRel(xOffset, yOffset, tilesOnly=True)` on entity objects — target
+  the entity itself, or a tile relative to its position.
+- `API.SetLastTarget(serial=None, x=None, y=None, z=None, graphic=None)` — overrides the
+  client's last target. Pass an entity `serial`, or a location (`x`, `y`, `z`) for a land
+  tile; include `graphic` to set it as a static instead.
+- `API.TargetTileRel(xOffset, yOffset, graphic, tilesOnly=True)` — now targets the highest
+  non-land object at the location (instead of the base land tile) and accepts `tilesOnly`
+  (default true) to ignore entities.
 - `API.GetSpellsInSpellbook(serial)` — returns the names of all spells in a spellbook,
   given the spellbook's serial.
 - `API.Gumps.CreateGumpRenderedMapArea(...)` — builds a rendered area of the world map
@@ -67,6 +82,24 @@ The **Script Manager window** remembers its size and position and restores them 
 - `API.Pause()` — the previous hard 30-second pause limit was removed.
 - `API.IsKeyPressed("CTRL+SHIFT+F1")` — returns whether the given key or key combination
   (modifiers + key) is currently held down.
+
+## Script warnings
+
+TazUO prints warnings to the journal/chat when a script is likely to misbehave:
+
+- **Unbounded `while` loop** — starting a script that contains `while True`, `while (true)`
+  or `while(true)` warns you, because a pure CPU loop never blocks and cannot be
+  interrupted by `API.StopScript`. Use `while API.StopRequested:` (Python) or
+  `while (API.StopRequested)` (C#) instead.
+- **Script did not stop** — if a script ignores the stop request (e.g. it is stuck in a
+  loop), it is detached after a short grace period and keeps running in the background.
+  It is inert (its API is disposed) and exits when the client closes, but it **cannot be
+  restarted** until that background thread exits.
+- **Deprecated gump helpers** — the legacy top-level gump methods (`API.CreateGump`,
+  `API.CreateGumpButton`, `API.CreateGumpLabel`, `API.AddGump`, `API.AddControlOnClick`,
+  and the rest of the `API.Create*` family) are deprecated and will be **removed after
+  11-1-26**. Using them now prints a warning. Move to the equivalent `API.Gumps.*`
+  methods (e.g. `API.Gumps.CreateGumpButton`).
 
 ## Screenshots
 <img width="449" height="422" alt="image" src="https://github.com/user-attachments/assets/5210a81a-6e15-4c18-bda8-6eebc6c5844c" />

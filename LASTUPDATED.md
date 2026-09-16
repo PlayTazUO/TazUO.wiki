@@ -3,23 +3,61 @@
 This records how far the wiki documentation has been brought up to date, so the next
 review can start exactly where this one stopped.
 
-- **Last updated:** 2026-08-31
+- **Last updated:** 2026-09-15
 - **Repository:** PlayTazUO/TazUO
 - **Branch reviewed:** `dev` (where PRs merge)
-- **Latest commit reviewed:** `f39bf5585915f8dc9378ccc2c01875f49658696a`
-  - `Limit mouse events to Update() speed (#1039)` — 2026-08-31
-- **Highest PR number included:** #1039
+- **Latest commit reviewed:** `1f2eb80c4b811dae1cfce30ef9ce9e0aea85379d`
+  - `Fixed grid container items locked to the same slot double stacking (#1082)` — 2026-09-15
+- **Highest PR number included:** #1082
 
 ## How to resume next time
 
 Tell the assistant to review everything merged **after** the commit above, e.g.:
 
-> "Update the wiki for PRs merged after `f39bf5585` (the commit in wiki/LASTUPDATED.md)."
+> "Update the wiki for PRs merged after `1f2eb80c4` (the commit in wiki/LASTUPDATED.md)."
 
-The assistant should look at commits on `dev` newer than `f39bf5585` (or PRs merged after
-2026-08-31), decide which introduce user-facing features/options, and update or create
+The assistant should look at commits on `dev` newer than `1f2eb80c4` (or PRs merged after
+2026-09-15), decide which introduce user-facing features/options, and update or create
 the matching wiki pages. **After finishing, update this file** with the new latest
 commit SHA, date, and highest PR number.
+
+## Notes from the 2026-09-15 pass (through #1082, 39 commits in 4 batches)
+
+Pages touched: Item-Database.mdx, Journal.md, Legion-Scripting.md,
+Notable-Options.mdx, World-Map.mdx, Nameplate-options.mdx, Visual-Effects.mdx,
+Multi-Move.md, Commandline-Arguments.mdx, Scavenger.md, Anonymous-Metrics.mdx,
+Counter-bar.mdx, Health-Bar-Collector.mdx, FAQ.mdx, Managed-Zlib.md.
+
+Covered: Item Database auto-prune at startup (120 days, #1042); own messages now
+classified into Global Chat tabs (#1035); Legion warnings for unbounded `while` loops and
+scripts that fail to stop (run as inert "zombies" and can't be restarted until they exit)
+(#1041), plus deprecation warnings on the legacy top-level `API.CreateGump*`/`API.AddGump`
+family (removed after 11-1-26; use `API.Gumps.*`) (#1043); auto-close doors close flanking
+diagonal doors before stepping (#1037); a per-server **Don't reopen corpses that have
+already been opened** option (#1049); world map always-show-markers now shows name labels
+at all zooms (#1059); nameplate modifier-only profile hotkeys + keyboard-only validation
+(#1060); world map always-show, saved/built-in nameplate presets (#1062); Legion
+`API.GetAllMobiles` filters and `API.TargetRel`/entity `Target`/`TargetRel`/`TargetTileRel`
+tilesOnly (#1063, #1072); Visual Effects **Object used** trigger and multi-value Sound
+played / Buff changed triggers (#1051); grid container **Multi Move** context sub-menu
+(Select all / by layer / by graphic / by name) (#1065); mount-not-found now prompts to set
+a new mount (#1068); `ForceDriver = 4` for DirectX 11 (#1067); `API.SetLastTarget` (#1076);
+world map max zoom raised to 10x (#1077); Scavenger **Skip locked-down items** option and
+the **Send crash reports** opt-out under Options > Misc with anonymous `Data/installid`
+(#1079); counter bar hotkey shown atop cell tooltips (#1081); healthbar collector is
+resizable (width+height) and anchorable (#1080); a prompt to choose which copy to keep
+when a shared config file changes on disk (#1078); and native zlib removed entirely —
+managed zlib is always used, and the **Use a managed zLib** option + `-zlib` arg are gone
+(#1074).
+
+Skipped as internal/bugfix/perf: PR build action version handling (#1040), mouse handling
+perf (#1044), crash fixes and Legion null hardening (#1045, #1053, #1058, #1059 code),
+plugin keyup key codes (#1046), settings migrations of season filters / web map / last
+equipment / auto stat lock to JSON (#1048), launch-arg exception catching (#1050), health
+indicator threshold percent fix (#1052), cooldown message target filter (#1057),
+city-selection gump clilocs (#1061), nameplate crash fix (#1064), autoloot queue refactor
+(#1047), iscasting clearing (#1073), Legion help message wording (#1071), grid locked-slot
+double-stack fix (#1082), and the blank `-zlib`-adjacent help changes.
 
 ## Notes from the 2026-08-16 pass
 

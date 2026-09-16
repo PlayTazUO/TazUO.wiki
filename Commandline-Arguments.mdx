@@ -448,7 +448,7 @@ Available options are:
 
 **Number of arguments:** _1_
 
-**Expected format:**`-force_driver 0|1|2|3`
+**Expected format:**`-force_driver 0|1|2|3|4`
 
 **Example:** `-force_driver 1`
 
@@ -458,7 +458,13 @@ Instructs the client to use a specific graphics driver.
 * `1` -> `OpenGL`
 * `2` -> `Vulkan`
 * `3` -> `SDL/FNA auto-select`
+* `4` -> `DirectX 11`
 * Any other value -> Default driver
+
+Force Driver can also be set in the active profile's `settings.json` as
+`"ForceDriver": 4`. On some Windows machines DirectX 11 performs significantly better
+than OpenGL — **if you experience low FPS or unusually poor performance, try setting
+`ForceDriver` to `4`.**
 
 This is also suggested as a workaround if the client crashes on startup with
 `No supported FNA3D driver found!` (FNA3D failed to initialize Direct3D 11, Vulkan, or
@@ -545,24 +551,11 @@ Instruct the client to not ping the server during server selection in the login 
 
 ---
 
-### `-zlib`
+### `-zlib` (removed)
 
-**Number of arguments:** _0_
-
-**Expected format:**`-zlib`
-
-**Example:** `-zlib`
-
-**Function:**
-
-Forces usage of the managed `Zlib` implementation.
-
-See [this page](./Managed-Zlib.md) for more information.
-
-
-
-> [!IMPORTANT]
-> The managed implementation generally provides better compatability at the cost of lesser performance
+The managed `Zlib` implementation is now always used, so this argument no longer has any
+effect and native `zlib.dll` is no longer shipped. See
+[this page](./Managed-Zlib.md) for more information.
 
 ---
 

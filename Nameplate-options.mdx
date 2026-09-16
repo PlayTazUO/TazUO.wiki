@@ -25,5 +25,13 @@ There is also a second **negative search** field (with its own clear button) tha
 
 Both the search and negative search text are saved **per nameplate profile** — switching profiles, or logging out and back in, restores each profile's own filters. Both fields are also editable from the nameplate profile editor.
 
+## Presets
+Nameplates ship with selectable **presets** in the nameplate settings: **Custom**, **Orion**, several **World of Warcraft** looks (Blocky Bars, Clean Health, Blocky Cast, Red Name), and **Legacy**. Choosing a non-custom preset fills in the full nameplate look (width, height, corner radius, health-bar mode, colors, font, etc.).
+
+You can also **save your own presets**: configure the nameplates the way you like, then save the current settings under a name. Saved presets are stored as JSON files in `Data/NameplatePresets/` and are shared between characters; select one from the preset list to apply it. Names are unique (case-insensitive) and up to 60 characters.
+
+## Profile hotkeys
+A nameplate profile can be bound to a hotkey in the profile editor. Besides a regular key combination, **modifier-only** bindings (e.g. just `Ctrl`, or `Ctrl+Shift`) are supported — while held, that profile's nameplates are shown, and they hide again on release. Only keyboard bindings can be used; mouse, wheel and controller captures are rejected with an error message since they could never trigger a nameplate profile.
+
 ## Follow from a nameplate
 You can start [following](https://tazuo.org/?q=tazuo.follow+mode) a mobile by clicking its name plate while holding the follow modifier (the same binding as world-map/entity alt-click follow).

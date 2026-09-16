@@ -110,7 +110,9 @@ To remove a custom name, clear the field and save.
 
 ## Maintaining the Database
 
-The database grows over time as you encounter more items. To remove old records:
+The database grows over time as you encounter more items. It is **pruned automatically**: when the client starts, any record not updated within the last **120 days** is deleted.
+
+To manually remove old records at any time:
 
 1. Enter the number of days in the **Days** field (default: 120)
 2. Click **Clear Old Entries**

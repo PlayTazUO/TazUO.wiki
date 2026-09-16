@@ -9,6 +9,10 @@ match your configured entries and moves them to a grab bag.
 - **Enable Scavenger** — the master switch for the feature.
 - **Set Grab Bag** — target a container for items to be moved into. Each entry can also
   override this with its own **Destination**.
+- **Skip locked-down items** — on by default. Prevents the scavenger from picking up
+  locked-down or secured house decorations. An item is only skipped once its property
+  list has arrived and proves it is locked down; items without a known property list are
+  left until the server answers.
 
 ## Scavenger lists
 

@@ -18,3 +18,18 @@ We don't "use" it for anything other than a very vague idea of how many people a
 
 ## Can I opt out?
 Yes, add `-nometrics` to your launch args. (Can be in in Launcher on advanced tab in your profile).
+
+## Crash reports
+When TazUO hits an unhandled error it writes a crash log to your `Logs` folder and, by
+default, also uploads the text of that report. The report includes the exception, the
+TazUO/client version, the .NET runtime, your OS and architecture, the crashing thread's
+name, and an **anonymous install ID**.
+
+The install ID is a random value stored in `Data/installid` (no hardware, account, or
+network information) and is only used to group reports coming from the same
+installation.
+
+You can turn uploading off with the **Send crash reports** option under `Options -> Misc`
+(on by default). Crash logs are still written locally either way. A crash during the very
+earliest stages of startup may still be reported even with this off, since it can happen
+before your settings have been read.

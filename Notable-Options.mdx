@@ -67,7 +67,7 @@ description: These are some of the more notable options you may want to consider
 
 **Visual Effects & Overlays**: Video > Visual Effects. A new system of dynamic full-screen effects (poison, bleed, fog, drunk, concussion, tunnel vision, death, earthquake rumble) plus screen shake, all driven by triggers/rules and fully opt-in. See [Visual Effects](https://tazuo.org/?q=visual+effects).
 
-**Auto-close doors**: Movement options. When enabled, the auto-open door system also **closes** doors you walk past (toggling them instead of only opening). 
+**Auto-close doors**: Movement options. When enabled, the auto-open door system also **closes** doors you walk past (toggling them instead of only opening). When a door sits beside a diagonal step, it is closed just before stepping so the diagonal can pass through the now-open corner. 
 
 **Block walking into doors**: Movement options (renamed from "Block walking into closed doors"). Prevents walk requests that the server would reject and bounce back, so you don't get "bounced back" when trying to walk through a door. When enabled, the client blocks movement into *all* doors (open or closed) — since the client's notion of a door's state may not match the server's, blocking only closed doors could still cause walk requests to bounce. Exception: when **smooth doors** ("Open doors while pathfinding") is enabled, closed doors are still walked into, since they get opened as part of the approach.
 
@@ -81,9 +81,11 @@ description: These are some of the more notable options you may want to consider
 
 **Bandage agent**: The Bandage Agent tab was redesigned and gained a configurable **bandage distance** (1-15 tiles, default 3), a configurable **auto-target type** (Neutral/Harmful/Beneficial), and an option to heal yourself via a **server command** (e.g. `.bandage`) instead of double-clicking bandages. See [Auto Bandage](https://tazuo.org/?q=auto+bandage).
 
-**Mount distance**: Options > Combat. A slider (0-10, default 1) sets how far away your saved mount can be for the Mount/ToggleMount actions to use it, replacing the previous fixed distance.
+**Mount distance**: Options > Combat. A slider (0-10, default 1) sets how far away your saved mount can be for the Mount/ToggleMount actions to use it, replacing the previous fixed distance. If the saved mount can't be found, the Mount/ToggleMount action now prompts you to set a new mount (a mount that is merely too far away still reports that instead).
 
 **Corpse opening settings**: The corpse opening settings (auto open corpses, corpse open distance, corpse open options) moved from the Misc tab into a **Corpse Opening** container under `Gameplay -> Mobiles -> Misc`. The old **Skip empty corpses** option was removed entirely, and looting now takes priority over opening corpses (except your own corpse and manually opened corpses).
+
+**Don't reopen corpses that have already been opened**: `Gameplay -> Mobiles -> Misc`. A per-server option (off by default) that remembers which corpses you have opened and skips auto-reopening them for the rest of the session (used by both the Nearby Loot gump and auto-open corpses). Useful on servers where an empty corpse you already looted keeps getting opened. The tracked list is capped at 10,000 corpses.
 
 **Post-processing effect type — FSR**: Video > Post-processing effects. A new **FSR** option (AMD FidelityFX Super Resolution 1.0) joins point/linear/anisotropic/xBR as a selectable upscaling shader. See [Post Processing](https://tazuo.org/?q=post+processing).
 

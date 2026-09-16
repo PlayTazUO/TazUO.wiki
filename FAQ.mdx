@@ -34,6 +34,14 @@ TazUO recovers from corrupt data files instead of crashing:
   restoring the `Data` folder from a backup), the read-only flag is cleared automatically
   before opening it.
 
+## A shared config file was changed by another client
+If you run multiple clients that share the same config files (for example two clients
+pointed at one `Data` folder), and a file is changed on disk after this client loaded it,
+TazUO asks which version to keep instead of silently overwriting either one. The prompt
+keeps the **disk version** by default; choosing **Keep this client's version** overwrites
+the file. Nothing is written until you answer, so the on-disk version is never lost by
+accident.
+
 ## "Bad uop file" error
 A `.uop` data file is corrupt, truncated, or was interrupted mid-patch. Reinstall or
 restore the game data files (or re-patch) so the affected `.uop` file is complete.
