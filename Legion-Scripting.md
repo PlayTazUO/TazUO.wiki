@@ -23,7 +23,7 @@ You can access Legion Scripting by going to `Top menu -> Legion Script`
 ## Running scripts from a hotkey
 You can bind a Legion script directly to a hotkey. Right-click the script and choose **Set Hotkey**, then press the key combination you want. The binding is saved per script path and persists globally (across characters), and pressing the key **toggles** that script on and off. See [Hotkeys](https://tazuo.org/?q=tazuo.hotkeys).
 
-You can also drive a script from a [Spell Bar](https://tazuo.org/?q=tazuo.spellbar) **Script** slot, which toggles the script and highlights green while it runs.
+You can also drive a script from an [Action Bar](https://tazuo.org/?q=action+bars) **Script** slot, which toggles the script and highlights green while it runs.
 
 The **Script Manager window** remembers its size and position and restores them when reopened.
 
@@ -44,7 +44,7 @@ The **Script Manager window** remembers its size and position and restores them 
   **fontSize** parameter (default 20) sizes the TTF font of the text input field, and
   `ApiUiTtfTextInputField.FontSize` exposes it as a property.
 - `API.ActiveSpells()`, `API.ActiveSpellNames()` and `API.IsSpellActive(spell)` — see
-  which toggle spells/moves are currently active (the same ones the spell bar highlights).
+  which toggle spells/moves are currently active (the same ones action bars highlight).
 - `API.ListRunningScripts()` and `API.IsScriptRunning(path)`. `API.PlayScript`,
   `API.StopScript` and `API.ToggleScript` now match scripts by their path relative to the
   `LegionScripts` folder, so scripts that share a file name are no longer ambiguous.
@@ -82,6 +82,14 @@ The **Script Manager window** remembers its size and position and restores them 
 - `API.Pause()` — the previous hard 30-second pause limit was removed.
 - `API.IsKeyPressed("CTRL+SHIFT+F1")` — returns whether the given key or key combination
   (modifiers + key) is currently held down.
+- `API.RequestHotkey(prompt, timeout)` — pops up the in-game hotkey capture window and
+  returns the chosen key combination as a string (e.g. `"CTRL+SHIFT+F1"`), ready to pass
+  straight to `API.OnHotKey()` or `API.IsKeyPressed()`. Only keyboard bindings are
+  accepted, and it returns an empty string if the window is cancelled or the timeout
+  elapses.
+- `ApiItem.GetContainerGump()` — now reliably finds the container window for a **ground**
+  item whose overhead name is also showing (previously the name-overhead gump could be
+  returned instead of the container window).
 
 ## Script warnings
 

@@ -11,7 +11,8 @@ You can choose the status gump look under **Options > Gumps > Status Gump Style*
 - **Modern Horizontal** — a modern horizontal status bar.
 - **Modern with progress bars** — a modern horizontal status bar using progress bars for stats.
 - **Compact** — a compact status bar.
-- **Compact Horizontal** — a compact horizontal status bar.
+- **Compact Horizontal** — a compact horizontal status bar (rearranged with additional
+  colors to make important values easier to distinguish).
 - **Old Status Gump** — the original ClassicUO status gump.
 
 This replaces the old separate "Use old status gump" and "Use vertical status gump"

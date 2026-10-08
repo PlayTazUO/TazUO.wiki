@@ -76,9 +76,12 @@ Containers can be shown as a traditional **Grid** or as a **List**. Set the glob
 default view (Grid/List) in `Options>Containers>Grid Containers`, and override it per
 container from the container's right-click context menu (Default / Grid / List).
 
-List rows show the item icon and name, and keep all the grid features: search
-highlighting, lock/auto-loot highlighting, tooltips, drag & drop, targeting, quick-loot,
-and multi-item move.
+List rows show the item icon and full item name (the responsive row layout no longer
+truncates long names), and keep all the grid features: search highlighting, lock/auto-loot
+highlighting, tooltips, drag & drop, targeting, quick-loot, and multi-item move.
+
+The **Select by name** sub-menu in a container's right-click context menu now renders item
+names as HTML, so embedded formatting is interpreted instead of shown as plain text.
 
 ### Highlight low-contrast items
 
@@ -142,6 +145,12 @@ equipment layer (using graphic and hue as tiebreakers when layers match).
 
 The grid container's top/label section now accepts target cursors to select the
 container (bag) itself — matching how clicking an empty grid slot already worked.
+
+### Custom container names
+
+The container's right-click context menu -> **Rename container** lets you set a local
+custom name. It is shown on the container's label and now also appears in the container's
+**tooltip**.
 
 ### Corpse grid position memory
 

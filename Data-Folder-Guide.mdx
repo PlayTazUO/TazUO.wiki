@@ -341,15 +341,6 @@ Data/Profiles/
 
 ---
 
-##### `SpellBar.json` & `SpellBarSettings.json`
-**Contains**:
-- Custom spell bar configurations
-- Spell button arrangements
-
-**Backup Priority**: Medium (if you use custom spell bars)
-
----
-
 ##### `TileMarkers.json`
 **Contains**:
 - Map markers and waypoints
@@ -421,6 +412,25 @@ These files contain static game data definitions that rarely change:
 
 ---
 
+## Asset Overrides (Loose Files)
+
+TazUO can load loose game assets that add to or override the client's archives, without
+repacking `.mul`/`.uop` files. Place them in the client folder:
+
+- **Static art** — `Art/Statics/<id>.art` (referenced by the static graphic id).
+- **Land tiles** — `Art/Land/<id>.art` (referenced by the raw land id, a 2024-byte tile).
+- **Gumps** — `Gumps/<id>.gump`.
+- **Sounds** — `Sounds/<id>.wav` (22050 Hz, mono, 16-bit WAV).
+
+### `Clilocs.txt`
+**Purpose**: A plain-text cliloc override file placed in the client folder. Each line has a
+cliloc `number`, whitespace, then the text; `#` starts a comment. Use it to add or
+override cliloc strings without editing the `.cliloc` files.
+
+**Backup Priority**: Low-Medium (if you maintain custom strings)
+
+---
+
 ## XmlGumps Folder
 
 **Location**: `Data/XmlGumps/`
@@ -470,8 +480,7 @@ Data/
 │               ├── grid_containers.json
 │               ├── OrganizerConfig.json
 │               ├── journal_filters.json
-│               ├── SpellBar.json
-│               ├── SpellBarSettings.json
+│               ├── hotkeys.json
 │               └── TileMarkers.json
 │
 ├── Client/

@@ -40,14 +40,21 @@ The log directory is automatically created if it doesn't exist.
 
 ### Header Information
 Each logged packet includes:
-- **Timestamp**: Current time when packet was captured
+- **Thread**: The managed thread that processed the packet
+- **Timestamp**: UTC time when the packet was captured
 - **Direction**: Either "Client -> Server" or "Server -> Client"
-- **Packet ID**: Hexadecimal packet identifier (first byte)
+- **Packet ID**: Hexadecimal packet identifier, plus the resolved handler name for received packets
 - **Length**: Total packet size in bytes
+- **Processing time**: For received packets, how long its handler took (milliseconds)
 
 ### Hex Dump Format
 ```
-Time: 14:30:25 | Client -> Server |  ID: 02   Length: 7
+Thread: 1
+Time (UTC): 14:30:25
+Direction: Client -> Server
+ID: 02
+Length: 7
+
          0  1  2  3  4  5  6  7   8  9  A  B  C  D  E  F
          -- -- -- -- -- -- -- --  -- -- -- -- -- -- -- --
 00000000  02 00 07 00 01 00 00                              .......

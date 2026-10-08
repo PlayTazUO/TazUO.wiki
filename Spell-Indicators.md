@@ -20,6 +20,11 @@ Color and size can be configured via `CursorSize`, `CursorHue`, and `IsLinear` p
 ![image](https://github.com/user-attachments/assets/c4b69ccb-cf34-4f17-93ce-50abf4eaff57)  
 Casting time can be configured via `CastTime` property in seconds
 
+The **cursor indicator** (the `CursorSize` area, or the line for `IsLinear` spells) now
+stays visible from the moment the cast starts until the target cursor closes or the cast is
+cleared, including across the network gap before the cursor arrives. It no longer requires
+`ShowCastRangeDuringCasting` to appear.
+
 ## Options
 From `Options->TazUO->Misc` you can enable to disable this system, and download external configs(provided by friends or your server, or our shared one over [here](https://gist.github.com/bittiez/c70ddcb58fc59f74a0c4d2c5b4fc6478/raw/5b10d928c53d0cc02c61b639896ef69a9ef376d0/SpellVisualRange.json)  
 ⚠️ Make sure when using the download option you **1.** Fully trust the source of your file and **2.** Use a link that only returns the pure json text

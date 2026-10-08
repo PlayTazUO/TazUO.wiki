@@ -13,10 +13,15 @@ Counter bars in TazUO have the following features:
 
 ![image](https://github.com/user-attachments/assets/404d796b-f631-418e-91d7-e8d6c175a137)
 
+> The counter bar is the original single counter layout. [Action Bars](https://tazuo.org/?q=action+bars)
+> are the newer, more flexible replacement — you can have any number of named bars, each
+> with its own rows/columns. Convert the counter bar to an action bar at any time with
+> `Options` -> `Counters` -> **Convert to Action Bar** (layout, cells, and hotkeys carry over).
+
 ## Action slots
 
-In addition to plain item counters, each counter bar cell can hold any **spell bar
-action**, just like a [Spell Bar](https://tazuo.org/?q=tazuo.spellbar) slot.
+In addition to plain item counters, each counter bar cell can hold any **action**,
+just like an [Action Bar](https://tazuo.org/?q=action+bars) slot.
 Right-click a cell to set what it does:
 
 - **Spell** — cast a spell.
@@ -30,7 +35,7 @@ Right-click a cell to set what it does:
 
 Cells without an icon (scripts, skills, and graphic-less macros) show an abbreviated
 text label instead (e.g. `PvP` for a dress action), and running script cells are tinted
-green like the spell bar.
+green like action bars.
 
 ## Hotkeys & active highlighting
 
@@ -41,7 +46,7 @@ Action cells support per-cell hotkeys, assigned through the shared hotkey **Set*
 - **Keybind labels** — optionally show each cell's bound hotkey as a small label
   (`Options > Counters > Display hotkeys on counters`, off by default). A cell with a bound hotkey also shows `[ KEY ]` as the first line of its tooltip, for both action slots and item counters, regardless of that option.
 - **Active-action highlight** — spell/ability cells tint red while the ability/toggle
-  spell is active, matching the spell bar.
+  spell is active, matching action bars.
 - **Hotkey flash** — pressing a cell's hotkey briefly flashes the cell background before
   performing the action.
 

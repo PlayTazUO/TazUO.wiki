@@ -70,6 +70,9 @@ The World Map can be opened through the top menu bar.
 - **Show Mobiles**: Display nearby NPCs and creatures. Non-ally mobile dots are tinted by **notoriety** (innocent, criminal, enemy, murderer, etc.), matching the radar minimap, instead of all showing as red.
 - **Show my Corpse**: Display your corpse location when dead
 - **Show Houses/Boats**: Display multi-tile structures (houses and boats)
+- **Show resurrection waypoints**: Display server-sent resurrection waypoints (packet
+  0xE5) as orange square dots, with the cliloc-translated name shown on hover. They are
+  stored persistently and removed by the server (0xE6) or on world reset. On by default.
 
 ### Coordinates
 - **Show Your Coordinates**: Display your character's X,Y coordinates
@@ -228,6 +231,7 @@ Access the context menu by right-clicking on the World Map (without holding Ctrl
 - Show my Corpse
 - Show Mobiles
 - Show Houses/Boats
+- Show resurrection waypoints
 - Show Your Coordinates
 - Show Sextant Coordinates
 - Show Mouse Coordinates

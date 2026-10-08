@@ -32,5 +32,9 @@ Additional options:
 * **Hide journal timestamps** — hides timestamps in the journal. The classic/original journal gump now respects this setting too.
 * **Classify matching system messages as Global Chat** — under `Options -> Chat -> Journal`, when enabled, server-sent system messages that match the configured **Global Chat system message regex** (a .NET regular expression) are reclassified as Global Chat, so they show up in the Global Chat tab and filters. Invalid or blank patterns simply match nothing. Timestamped messages sent by your own character are also classified, so they appear in the Global Chat tabs too.
 
+Under `Options -> Chat -> Speech`:
+* **Show server prompts in a popup window** — when enabled (default), server prompts (like naming a rune) appear in a popup window; when disabled they are only handled through the chat input. This is the same checkbox that appears inside the popup itself, now also available in the options.
+* **System chat message width** — controls how wide system chat messages get before wrapping (defaults to the previous 320px).
+
 ## Original journal
 Right-click the **Journal** tab on the top bar and choose **Open original journal** to open the classic/legacy journal gump alongside the resizable one.

@@ -91,6 +91,26 @@ description: These are some of the more notable options you may want to consider
 
 **Removed: Camera Smoothing**: The old Camera Smoothing option was removed; the camera now always stays locked on the player (the smoothing effect caused the camera to lag behind the player).
 
+**Action Bars**: A new named, freely placeable bar system that replaces the spell bar and improves on the counter bar — any number of bars, each with its own rows/columns, cells (spell/macro/ability/skill/script/dress agent or item counter), and per-cell hotkeys. See [Action Bars](https://tazuo.org/?q=action+bars).
+
+**Swap equipped items on paperdoll drop**: Paperdoll options. On by default (global) — dropping a wearable onto a paperdoll slot that already holds an item now unequips the existing item and equips the dropped one instead of doing nothing. A per-server sub-option, **Use KR equip packet for swaps** (off by default), uses the KR equip macro packet (0xEC) instead of the queue-based pickup/drop sequence — faster, but only works on servers that support it.
+
+**Stack health bars**: Health Bars options. Automatically opened last-attack health bars are offset/stacked instead of opening on top of each other. Mutually exclusive with "Update one bar as last attack", and gains an **Anchor health bars** sub-option to keep the stacked bars anchored together. The last-attack health bar options now live in their own section under Options > Health Bars.
+
+**System chat message width**: Chat > Speech. Controls how wide system chat messages get before wrapping (defaults to the previous 320px).
+
+**Quick heal/cure action**: Health Bars (and the Assistant > General tab). Chooses what the health-bar quick heal/cure buttons do — Bandage, Heal, Greater Heal, Cure, Arch Cure, Remove Curse, Close Wounds, or Cleansing Winds.
+
+**Auto unequip for spells / for potions**: Assistant > General. The old combined "Auto unequip for actions" option is split into separate settings for **spells** and **potions**.
+
+**Nameplate Warmode filter**: Only show mobiles that are currently in war mode. See [Nameplate Options](https://tazuo.org/?q=nameplate+options).
+
+**Tooltips near screen edges**: Tooltips now dynamically flip their render position when close to a screen edge so they stay fully on-screen.
+
+**Show resurrection waypoints**: World Map display filter — draws server-sent healer waypoints as orange dots with their names on hover. See [World Map](https://tazuo.org/?q=world+map).
+
+**Config conflict prompt details**: When a shared config file changes on disk, the save-conflict prompt now lists exactly which settings differ (old and new values), and its buttons are shortened to fit on Windows.
+
 ## Global / server / account scoped settings
 
 TazUO now stores some settings outside the per-character profile so they apply more
@@ -98,11 +118,13 @@ broadly:
 
 - **Global settings** (`global_settings.json` in `Data/`) apply to every character on
   the machine — currently **WASD movement**, **single click to cast spell**, the
-  **circle of transparency** options, and the **sound/music** settings (master sound and
-  music volume, footsteps, rain, combat music, background audio). These were migrated
-  from per-character profiles.
+  **circle of transparency** options, the **sound/music** settings (master sound and
+  music volume, footsteps, rain, combat music, background audio), the **buff bar font**,
+  and the **swap equipped items on paperdoll drop** option. These were migrated from
+  per-character profiles.
 - **Server settings** (`server_settings.json` in `Data/<Server>`) apply per server —
-  currently the **turn delay** (migrated from profiles, default 80).
+  currently the **turn delay** (migrated from profiles, default 80) and the **Use KR
+  equip packet for swaps** option.
 - **Account settings** (`account_settings.json` in `Data/<Server>/<Account>`) apply
   per account — currently the **bandage agent distance**.
 

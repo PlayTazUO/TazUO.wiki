@@ -3,23 +3,71 @@
 This records how far the wiki documentation has been brought up to date, so the next
 review can start exactly where this one stopped.
 
-- **Last updated:** 2026-09-15
+- **Last updated:** 2026-10-08
 - **Repository:** PlayTazUO/TazUO
 - **Branch reviewed:** `dev` (where PRs merge)
-- **Latest commit reviewed:** `1f2eb80c4b811dae1cfce30ef9ce9e0aea85379d`
-  - `Fixed grid container items locked to the same slot double stacking (#1082)` — 2026-09-15
-- **Highest PR number included:** #1082
+- **Latest commit reviewed:** `5a8486f99beb9984d4c9426c111a36f66b8fe75c`
+  - `Stale cleanup (#1134)` — 2026-10-08
+- **Highest PR number included:** #1134
 
 ## How to resume next time
 
 Tell the assistant to review everything merged **after** the commit above, e.g.:
 
-> "Update the wiki for PRs merged after `1f2eb80c4` (the commit in wiki/LASTUPDATED.md)."
+> "Update the wiki for PRs merged after `5a8486f99` (the commit in wiki/LASTUPDATED.md)."
 
-The assistant should look at commits on `dev` newer than `1f2eb80c4` (or PRs merged after
-2026-09-15), decide which introduce user-facing features/options, and update or create
+The assistant should look at commits on `dev` newer than `5a8486f99` (or PRs merged after
+2026-10-08), decide which introduce user-facing features/options, and update or create
 the matching wiki pages. **After finishing, update this file** with the new latest
 commit SHA, date, and highest PR number.
+
+## Notes from the 2026-10-08 pass (through #1134, 46 commits in 5 batches)
+
+Pages touched: **Action-Bars.mdx (new)**, SpellBar.md (now a removal stub),
+Counter-bar.mdx, Hotkeys.mdx, Home.md, Journal.md, Login-And-Character-Select.mdx,
+Status-Gump.md, Buff-Bars.mdx, Grid-Highlighting.mdx, Grid-Containers.mdx,
+Nameplate-options.mdx, Scavenger.md, Custom-Macros.mdx, Commandline-Arguments.mdx,
+World-Map.mdx, Tooltip-Override.mdx (no direct edit; behavior noted in Notable-Options),
+PNG-Replacer.md, Data-Folder-Guide.mdx, Packet-Logger.md, Spell-Indicators.md,
+Health-Bar-Collector.mdx, Auto-Bandage.md, Notable-Options.mdx, Options-Window.mdx.
+
+Covered: the new **Action Bars** replacing spell bars and improving counter bars — any
+number of named bars, each with rows/columns, cells (spell/macro/ability/skill/script/
+dress agent or item counter), and per-cell hotkeys; **Set Rows / Set Columns** in the Size
+submenu and cells keeping their position on column changes (#1086, #1102); convert a
+counter bar via `Options -> Counters -> Convert to Action Bar`; the **spell bar system was
+removed entirely** (gump, manager, presets, Assistant tab, row macros, `SpellBar.json`)
+(#1134). Chat: **Show server prompts in a popup window** and **System chat message width**
+under Chat > Speech (#1083, #1110). Login screen options menu gained **Log History**
+(#1084). **Swap equipped items on paperdoll drop** (global, on) + per-server **Use KR
+equip packet for swaps** (0xEC) (#1095, #1097). Quick heal/cure buttons gained a **Quick
+heal action / Quick cure action** selector that can use **Bandage** (#1096). **Auto unequip
+for spells / potions** split (#1112). Grid highlights now support **multiple matching
+rules** with a colored **Matched Rules:** tooltip legend (#1098); list rows show full item
+names; select-by-name renders HTML; custom container names show in tooltips (#1099, #1100,
+#1119). Improved buff bar uses TrueType fonts (Options > Chat > Fonts > Buff bar) (#1103). Spell
+cursor indicator persists through the cursor round-trip and no longer needs
+Show Range During Cast (#1104). **Toggle Scavenging** macro + state messages on Toggle
+Auto Loot/Scavenging (#1105). `-debug` shows a cursor-following debug overlay (#1106).
+Save-conflict prompt lists differing settings (#1108). Last-attack health bars gained
+**Stack health bars** + **Anchor health bars** (#1111). Tooltips flip near screen edges
+(#1118). **Warmode** nameplate filter (#1129). `API.RequestHotkey`, `GetContainerGump`
+ground-item fix (#1088, #1127). Loose `Art/Statics`, `Art/Land`, `Gumps`, `Sounds` and
+`Clilocs.txt` overrides; external image loader gained `ExternalImages/land/` (#1107,
+#1132). Doc/status updates: compact horizontal status bar restyle (#1089), tooltip
+override malformed-format safety is internal-only. World Map **Show resurrection
+waypoints** (#1133). Relative `-uopath` resolves against the install dir (#1124).
+`old-options-window`/`optlink` and the legacy options gump removed; profiler per-packet
+timing and richer packet-log headers (#1112, #1134). Stale `SpellBar.json` references
+removed from Data-Folder-Guide (replaced with `hotkeys.json`).
+
+Skipped as internal/bugfix/perf: crash fixes (#1090, #1101, #1092, #1113), Chivalry spell
+overhead formatting fix (#1094), custom house load freeze (#1117), statics popping
+(#1120), land season regression (#1121), light culling (#1125), malformed server gumps
+(#1126), server gump handling/instant outbound sends/animation BWT + art budget
+(#1114, #1115, #1116, #1128), macOS Dock icon (#1109), relative exe-path and
+UO-inside-install warning fixes (#1130 + unnumbered exe-path fix), and the CUO upstream
+rider-height/verdata/map-patch pieces of #1107.
 
 ## Notes from the 2026-09-15 pass (through #1082, 39 commits in 4 batches)
 
@@ -124,82 +172,3 @@ Notable-Options.mdx, TazUO.Journal.md, Tooltip-Override.mdx, Visual-Effects.mdx,
 Tinkerer.mdx, Auto-Loot.mdx, Circle-of-transparency.mdx, Login-And-Character-Select.mdx,
 TazUO.Status-Gump.md, Global-Scaling.mdx, TazUO.Scavenger.md (rewritten),
 Legion-Scripting.md, World-Map.mdx, Grid-Highlighting.mdx.
-
-## Notes from the 2026-08-29 pass (batch 7 of 8, through #1030)
-
-Pages touched: TazUO.Status-Gump.md, Global-Scaling.mdx, TazUO.Journal.md.
-
-Covered: the status gump gained a **Status Gump Style** selector (Standard / Modern
-Vertical / Modern Horizontal / Compact / Old Status Gump), replacing the old "Use old
-status gump" and "Use vertical status gump" checkboxes, with automatic migration (#1028);
-**global scale max raised to 300%** (from 175%) (#1026); a new Journal option
-**Classify matching system messages as Global Chat** with a regex field (Chat > Journal)
-reclassifies matching server system messages as Global Chat (#1014).
-
-Skipped as internal/bugfix: container race-condition crash (#1022), rendered-map crash
-(#1023), multiple crash fixes (#1024, #1029), cross-thread hardening (#1025), locked
-grid-container cell fix (#1027), and settings.json startup fix (#1030).
-
-## Notes from the 2026-08-26 pass (batch 6 of 8, through #1020)
-
-Pages touched: TazUO.Scavenger.md (rewritten), Auto-Loot.mdx, Legion-Scripting.md.
-
-Covered: the **Scavenger became its own agent tab** (Assistant -> Scavenger), separate
-from Auto Loot, with its own scavenger lists, entries (graphic/hue/regex/priority/max/
-destination), Add Manual/Add from Target, and clipboard Import/Export (#1015); Legion API
-additions — `API.GetSpellsInSpellbook(serial)`, `API.Gumps.CreateGumpRenderedMapArea`,
-removal of the hard 30s `API.Pause()` limit, and `API.IsKeyPressed("CTRL+SHIFT+F1")`
-(#1018, aee049adb, #1020).
-
-Skipped as internal/bugfix: treasure-map location estimation fix in MapGump (#1012),
-right-click slider/checkbox fix (#1016), migration of sound/music filter lists and
-several global settings (skip server selection, managed zlib, global scale) from SQL to
-global_settings.json (#96d740c18), and a scaling fix.
-
-## Notes from the 2026-08-24 pass (batch 5 of 8, through #1007)
-
-Pages touched: Notable-Options.mdx.
-
-Covered: the door-blocking option was **renamed to "Block walking into doors"** and now
-exempts closed doors while **smooth doors** (pathfinding) is enabled, since they open
-during the approach (#1002's changelog companion commits + c99ed1526/ab0f248bb); the
-right/bottom dead space that appeared with global scale under 100% is now usable —
-gumps, windows, containers, and the world viewport can be dragged/interacted with there
-and gumps/dropdowns/tooltips clamp to the full visible window (#1002).
-
-Skipped as internal/build: crash reporter/CI changes (#1003), version-format change to
-YY.MMDD.BUILD# for release builds (#1007), CHANGELOG updates, version bumps, and
-main->dev merges.
-
-## Notes from the 2026-08-23 pass (batch 4 of 8, through #1001)
-
-Pages touched: Tooltip-Override.mdx, Tinkerer.mdx, Legion-Scripting.md,
-Notable-Options.mdx.
-
-Covered: tooltip overrides gained **Character/Account/Server/Global scopes** and
-Export/Import now round-trips through the **clipboard** (JSON) instead of a file dialog
-(#1000); the Tinkerer Art tab gained a **Preview hue** box and a **View ItemData**
-window (full TileData for the graphic) (#992, #995); a new **Mount distance** slider
-under Options > Combat (0-10, default 1) controls how far the saved mount can be for
-Mount/ToggleMount (#996); and `API.GetAllMobiles` gained a **sortby** parameter
-(Distance/Hits/MaxHits) (#997).
-
-Skipped as internal/bugfix: corpse grid-container position memory fix (#999), autoloot
-visual container polish (#993), expanded crash-fix suggestions (#994, #1001), and the
-peripheral-input crash fix (#998).
-
-## Notes from the 2026-08-22 pass (batch 3 of 8, through #991)
-
-Pages touched: Auto-Loot.mdx, Circle-of-transparency.mdx, Login-And-Character-Select.mdx.
-
-Covered: auto loot entries gained a **Max amount** field (limit how many matching items
-to keep in the destination; counts what's already there, 0 = no limit) (#990); the
-Enhanced Packets system gained a **Disable Features** server->client packet (feature ID 0
-= TreeToStumps, which overrides the client option) plus a per-server **Enable Enhanced
-Packets** setting, on by default (#991); login music is now independent of the in-game
-music toggle (#987).
-
-Skipped as internal/bugfix: corrupt InfoBar crash (#980), Mount/Dismount/ToggleMount
-macro debounce/behavior improvement (#982), diagonal door-movement block refinement
-(#981), extended status gump client-version fix (#985), legion API error routing (#986),
-tooltip override long-number fix (#988), PartialHue/Myra texture fix (#989).

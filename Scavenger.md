@@ -36,3 +36,8 @@ Use **Add Manual Entry** (name, graphic, hue, regex, max) or **Add from Target**
 an item in-game) to add entries. The **up/down** buttons reorder entries.
 
 **Import** / **Export** round-trip the current list through the clipboard as JSON.
+
+## Macros
+
+- **Toggle Scavenging** — enable/disable the scavenger from a macro or hotkey. Like
+  **Toggle Auto Loot**, it now reports whether it just enabled or disabled the agent.

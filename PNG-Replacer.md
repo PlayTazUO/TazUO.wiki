@@ -10,7 +10,13 @@ You will need to create a few directories in your TazUO folder:
 /ExternalImages/
 /ExternalImages/gumps/
 /ExternalImages/art/
+/ExternalImages/land/
 ```
+
+- `ExternalImages/gumps/` replaces gump art.
+- `ExternalImages/art/` replaces **static** (item/world) art.
+- `ExternalImages/land/` replaces **land tile** graphics (referenced by their raw land
+  id). The `land/` folder is created automatically when the client starts.
 
 1. Now find the gump or art id you would like to replace, lets say gump id `83`
 2. Create your art and save it under `/gumps/` like this: `ExternalImages/gumps/83.png`  

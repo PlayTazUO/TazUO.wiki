@@ -56,6 +56,14 @@ bandage, replacing the previously hardcoded beneficial type.
 - **Bandage graphic ID** — the graphic ID of the bandage item used (default 0x0E21,
   accepts hex or decimal).
 
+## Quick heal/cure buttons
+
+The quick heal/cure buttons on health bars can now use **bandaging** as their action. The
+button behavior is set with the **Quick heal action** / **Quick cure action** dropdowns
+under `Options -> Health Bars` (also in the Assistant -> General tab), choosing between
+**Bandage**, Heal, Greater Heal, Cure, Arch Cure, Remove Curse, Close Wounds, and
+Cleansing Winds.
+
 ## Macros
 - **Toggle Bandage Agent** macro — enable/disable the agent from a hotkey. See
   [Custom Macros](https://tazuo.org/?q=custom+macros).

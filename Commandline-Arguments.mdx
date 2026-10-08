@@ -137,7 +137,12 @@ skills.mul=/home/tazuo/skills/secret-skills.mul
 
 **Function:**
 
-Sets the path to the _Ultima Online_ installation directory
+Sets the path to the _Ultima Online_ installation directory.
+
+A **relative** path (or a relative `ultimaonlinedirectory` in `settings.json`) is resolved
+against the client install directory rather than the process working directory, so it
+behaves the same however the client is launched. The value is still saved as-is, so
+relative paths stay relative in `settings.json`.
 
 ---
 
@@ -577,6 +582,11 @@ effect and native `zlib.dll` is no longer shipped. See
 Enables debug mode for the environment.
 
 Can be used to unobtrusivley diagnose certain client issue.
+
+While enabled, a **cursor-following debug overlay** is shown next to the mouse cursor. It
+identifies what is under the cursor (world objects, items, land, statics, and
+gumps/controls), shows a small sprite preview where one exists, and reports the button ID
+when hovering a server gump button.
 
 > [!WARNING]
 > Debug mode increases the number of logs written and can impact performace
