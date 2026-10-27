@@ -9,6 +9,28 @@ Your xml files will go under `/TazUO/Data/XmlGumps/` and must be named `----.xml
 
 For auto opening specific gumps, `ctrl + click` them in the Xml Gump Menu that will appear in your top menu bar when you have gump files in the above directory.  
 
+## Visual editor
+An in-game editor builds and edits these gumps without hand-writing XML:
+
+- Open it with the `xmleditor` command, `Top bar -> More -> Tools -> XML Gump Editor`, or
+  the **Xml Gumps** menu -> **XML Gump Editor**.
+- **New / Open / Save / Save As** work on files in `Data/XmlGumps/`; **Export / Import**
+  copy the XML to/from the clipboard.
+- The **Elements** list shows every element in the gump. Add a new element from the
+  palette, **Copy** (duplicate), **Delete**, or move it up/down.
+- A live **XML Gump Preview** window shows the result as you edit. Drag elements on the
+  canvas to position them, or use the arrow keys to nudge the selection.
+- The property panel edits the selected element's attributes, with dedicated hue and graphic
+  pickers.
+- The **help** button on the editor lists every text-replacement tag (see
+  [Text options](#text-options)).
+- Edits stay in memory until **Save**. Starting a new gump, opening another file, or
+  importing from the clipboard asks before discarding unsaved changes; closing the editor
+  discards anything not saved.
+
+Files saved by the editor are ordinary `.xml` gumps and load exactly like hand-written
+ones.
+
 ## Example gump
 ![image](https://github.com/bittiez/TazUO/assets/3859393/ce253df9-c65b-4607-a6ec-62b67b06a44b)  
 
@@ -160,16 +182,21 @@ An example to run a macro named f12:
 ```
 
 ## HP Color bar `<hp_bar_color>`  
-`hue_normal` `hue_background` `hue_poisoned`  
+`hue_normal` `hue_background` `hue_poisoned` `hue_paralyzed`  
 `direction` Up or Right(Weather the bar moves to the right or up based on hp percentage)  
+When the player is **paralyzed**, the bar uses `hue_paralyzed` (default `49`) instead of
+`hue_poisoned`; paralysis takes precedence when both apply.  
 ```xml
 		<hp_bar_color width="20" height="500" hue_normal="60" hue_poisoned="1" hue_background="700" direction="up" />
 ```
 
 ## HP Image bar `<hp_bar_image>`  
-`hue_normal` `hue_background` `hue_poisoned`  
+`hue_normal` `hue_background` `hue_poisoned` `hue_paralyzed`  
 `direction` Up or Right(Weather the bar moves to the right or up based on hp percentage)  
-`image_background` `image_foreground`  `image_foreground_poisoned`  
+`image_background` `image_foreground` `image_foreground_poisoned` `image_foreground_paralyzed`  
+When the player is **paralyzed**, the bar uses `hue_paralyzed` and (if given)
+`image_foreground_paralyzed`; the default hue is `49`, and an unset paralyzed graphic falls
+back to the normal foreground graphic. Paralysis takes precedence over poison.  
 ```xml
 		<hp_bar_image x="100" width="20" height="500" hue_normal="60" hue_poisoned="1" hue_background="700" direction="up" image_background="31" image_foreground="31" />
 ```

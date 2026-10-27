@@ -23,6 +23,15 @@ You can select and copy text out of the journal:
 
 Selection respects your active filters, auto-scrolls, and preserves timestamps.
 
+The journal no longer takes keyboard focus from the game just because you clicked it:
+arrow-key/WASD movement, Enter to open chat, and hotkeys keep working. It only claims the
+keyboard while you are selecting text, and releases it again as soon as you press a key it
+doesn't use. A plain click clears any finished selection, so it no longer blocks the next
+key press.
+
+The journal auto-scrolls to new messages only when it is already scrolled to the bottom.
+If you have scrolled up or are selecting text, incoming messages no longer move the view.
+
 ## Settings
 You can adjust the journal opacity, background color, and choice of gump style under `Options->TazUO->Journal`
 

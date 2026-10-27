@@ -1,0 +1,76 @@
+---
+title: Enhanced Map
+description: Connect to an EnhancedMap server to share your position with other players and see them, plus their alerts, on the World Map.
+---
+
+# Enhanced Map
+
+TazUO can connect to an **EnhancedMap** server: a separate service, unrelated to the UO
+login server, that shares player positions between clients. It works with existing
+EnhancedMap servers and with TazUO's fork of the more modern EnhancedMap server.
+
+EnhancedMap is **off by default**. Nothing is sent anywhere until you enable it and fill in
+a server address.
+
+## Setup
+
+Open the settings from either place:
+
+- `Options -> Misc -> EnhancedMap settings`
+- `World Map` -> right-click -> **EnhancedMap settings**
+
+Settings:
+
+| Setting | Description |
+|---|---|
+| **Enable EnhancedMap** | Master switch. While off, no connection is attempted and no data is sent. |
+| **Server address** | Host name or IP of the EnhancedMap server. |
+| **Port** | TCP port. Defaults to `8887`. |
+| **Username** / **Password** | Login for the EnhancedMap server. The password is stored unencrypted in your profile. |
+| **Share my location** | Broadcast your position and vitals about once per second. Turn off to only receive other players. |
+| **Show in-world overlay** | Draw other players' alert markers over the game world. |
+| **Show HP/stamina/mana bars on world map** | Draw each remote player's status bars beneath their name on the World Map. |
+| **Reconnect** | Drop the current connection and reconnect immediately. |
+
+These settings are saved per character in `profile.json`, alongside your other profile
+settings. While enabled, the client reconnects automatically every 10 seconds if the
+connection drops.
+
+## Other players on the World Map
+
+Remote EnhancedMap users appear as small dots on the World Map:
+
+- **Cyan** — alive and on the map you are viewing
+- **Lime green** — poisoned
+- **Gray** — dead
+- **Dark gray** — on a different map
+
+The name is shown when the World Map's **Show Group Name** option is on, and their HP,
+stamina and mana bars are shown when **Show HP/stamina/mana bars on world map** is enabled.
+A remote user disappears from the map about 6 seconds after their last update.
+
+They are not UO entities, so they cannot be attacked, targeted or clicked like mobiles; they
+are only drawn on the map.
+
+## Alerts
+
+Alert markers let other players point something out on the map. To send one:
+
+1. **Right-click the World Map** at the location you want to mark. This both opens the
+   context menu and remembers the clicked location.
+2. Choose **Send Alert**.
+3. Pick a ready-made label — **Warning**, **Danger**, **Treasure** or **Meet here** — or
+   **New alert...** to type your own. The most recently used label is offered at the bottom
+   for quick reuse.
+
+The alert is sent at the location you right-clicked and is shown locally too, so you see
+your own marker. The server stamps your account name onto the alert that other players
+receive. Alerts expire after about 8 seconds.
+
+With **Show in-world overlay** enabled, alert markers are also drawn over the game world at
+their map position, with their label.
+
+## Chat and server messages
+
+Text chat and server announcements from the EnhancedMap service are printed to your Journal
+prefixed with `[EnhancedMap]`, so they are easy to spot and filter.

@@ -4,7 +4,7 @@ Auto sell lets you add items that you want to automatically sell when you talk t
 ## Set up
 To open, click More + in your top menu bar and select the first option:  
 
-<img width="140" height="63" alt="image" src="https://github.com/user-attachments/assets/52b80aea-bd7e-4502-aa50-9e74b16afe95" />
+<img src="https://raw.githubusercontent.com/wiki/PlayTazUO/TazUO/images/assistantbutton.png"/>
 
 You can set up graphic, hue and maximum amount of items to automatically sell.
 
@@ -12,5 +12,4 @@ There is also a **Toggle Sell Agent** macro that flips the sell agent on/off and
 
 ## Media
 
-<img width="582" height="528" alt="image" src="https://github.com/user-attachments/assets/37b42b63-8c21-4f9d-b272-f1ea7aad6ca6" />
-
+<img src="https://raw.githubusercontent.com/wiki/PlayTazUO/TazUO/images/autosell.png"/>

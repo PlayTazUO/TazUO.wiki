@@ -25,10 +25,42 @@ You can bind a Legion script directly to a hotkey. Right-click the script and ch
 
 You can also drive a script from an [Action Bar](https://tazuo.org/?q=action+bars) **Script** slot, which toggles the script and highlights green while it runs.
 
+A macro button created from the Script Manager targets the script's **folder path**, so
+same-named scripts in different folders no longer run the wrong one. The `playlscript`,
+`stoplscript` and `togglelscript` commands accept the same path (or a bare file name for
+older macros).
+
 The **Script Manager window** remembers its size and position and restores them when reopened.
 
 ## Recent API additions
 
+- `API.VisualEffects` — drive the client's full-screen [Visual Effects](https://tazuo.org/?q=visual+effects)
+  system and screen shake from a script: list/read profiles, start a shipped profile by its
+  stable `Ids` value, build custom tint/blur/distortion layers, and start/stop shakes. This
+  is an advanced API and the whole system ships **off**; scripts cannot turn it on, so
+  `Start`/`StartShake` return `0` until the user enables it under Options > Video > Visual
+  Effects. Effects are dropped when the script stops or you leave the world, and slots are
+  shared across all scripts (`SlotsFree`). See the generated `ApiVisualEffects` docs for the
+  full layer/shake API.
+- `API.CreateEffect(graphic, type, source, target, hue, ..., duration, speed, fixedDirection, doesExplode, blendMode)`
+  — create and display a purely local graphic effect (spell animation, projectile,
+  explosion, lightning) in the world. No packet is sent and only you see it. Positions come
+  from the source/target serials when given, otherwise from coordinates that default to the
+  player's position. `EffectType` selects `Moving`, `Lightning`, `FixedXYZ` or `FixedFrom`,
+  and `EffectBlendMode` controls how it is blended.
+- `API.Gumps.CreateSlider(width, min, max, value, x, y, showText)` — create a horizontal
+  slider control (`ApiUiSlider`) with readable/settable `Value`, `MinValue`/`MaxValue`, and
+  an `OnValueChanged(callback)` hook.
+- `API.Pathfind`, `API.PathfindEntity` and `API.GetPath` now try the **local pathfinder
+  first** and fall back to the **world-map pathfinder** when it cannot find a path, so
+  scripts can route long distances like world-map click-to-walk instead of failing.
+- `API.RequestTarget` and `API.RequestAnyTarget` can now select a **world map location** when
+  positional targeting is enabled on the map. The returned serial is `0` for a location, and
+  the chosen coordinates are available through `API.LastTargetPos`.
+- `API.Mount` and `API.SetMount` accept a **mount item** serial as well as a creature serial,
+  for servers that mount by double-clicking a mount item.
+- `API.MoveItemOffset()` and `API.QueueMoveItemOffset()` — an explicit `z` is now a Z offset
+  from the player; leaving `z` blank uses the ground/static Z of the destination tile.
 - `API.Virtue("justice")` — the virtue API now supports **justice** in addition to
   honor, sacrifice, and valor.
 - `API.OpenQuestLog()` — opens the quest log gump.

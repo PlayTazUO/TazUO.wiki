@@ -16,9 +16,16 @@ TazUO adds atmospheric **weather effects** on top of the standard UO weather sys
 Weather particles are positioned in the world (they no longer incorrectly follow your
 character around the screen).
 
+A denied movement step (for example walking into another mobile) no longer clears the
+weather: the server does not resend it, so rain or snow used to vanish until the weather
+changed.
+
 ## Options
 
 The effects can be toggled independently in the options:
 
 - **Enable Rain Sound** — turns the ambient rain sound on/off.
 - **Enable Weather Effects** — turns the splash/ripple visuals on/off.
+- **Lightning flash** (Video > Lighting, on by default) — lightning produces a brief
+  double flash of the whole scene, without changing the server or custom light level. Turn
+  it off to keep lighting steady during storms.

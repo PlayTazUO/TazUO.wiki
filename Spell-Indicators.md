@@ -29,6 +29,13 @@ cleared, including across the network gap before the cursor arrives. It no longe
 From `Options->TazUO->Misc` you can enable to disable this system, and download external configs(provided by friends or your server, or our shared one over [here](https://gist.github.com/bittiez/c70ddcb58fc59f74a0c4d2c5b4fc6478/raw/5b10d928c53d0cc02c61b639896ef69a9ef376d0/SpellVisualRange.json)  
 ⚠️ Make sure when using the download option you **1.** Fully trust the source of your file and **2.** Use a link that only returns the pure json text
 
+### Begin spell indicator on cast
+By default the system identifies a cast from the server's **power words**. A new
+off-by-default option, **Begin spell indicator on cast** (Options > Combat > Spells, and
+the Assistant's spell indicators tab), starts tracking the cast as soon as the client
+**sends the cast packet** instead. This makes indicators appear sooner on servers with
+delayed or missing power words. Leave it off to keep the power-word behavior.
+
 ## Setup
 After logging in once a new file will be created and populated with all spells, _**unconfigured**_ in `Data/Profiles/SpellVisualRange.json`  
 ℹ️ You can remove any spells not desired.  

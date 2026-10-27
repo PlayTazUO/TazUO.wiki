@@ -28,6 +28,8 @@ Lost a gump off screen? Try this option.
 A diagnostic window that shows per-frame timing for the client's subsystems, so you can
 see what is taking the most time. It includes:
 - Frame timing columns, including a **Peak (ms)** column for the worst recent frame.
+- **Sortable columns** — click a column header to sort by it; click again to reverse the
+  direction, and an arrow marks the active column.
 - Current process **memory** usage (working set, in MB) and a live **CPU usage** percentage.
 - Current **global action queue** and **main thread queue** counts, refreshed every
   250 ms, plus a **Clear Action Queue** button to flush the queued action list.
@@ -36,6 +38,23 @@ see what is taking the most time. It includes:
 
 Open it from `Top bar -> More -> Developer -> Profiler`. It is now available on normal
 (non-debug) releases, so you no longer need a debug build to use it.
+
+## Network stats
+A small, moveable network readout, opened from `Top bar -> More` -> **NetStats** (the
+network stats entry). Double-click it to switch between the one-line and expanded views.
+
+- The line is colour-coded by ping (green under 150 ms, yellow under 200, orange under
+  300, red above).
+- Expanded view shows `Ping: <average> ms (<last>)` — the running average followed by the
+  most recent ping — plus current `In:`/`Out:` bandwidth and total packets sent/received
+  (`Pkts In:`/`Out:`), abbreviated with k/m/b once large.
+- If a server never answers the protocol ping packet, the client falls back to an **ICMP
+  ping**. If ICMP also gets no reply, pinging is disabled for the rest of the session and
+  the readout shows **`Ping: N/A`**.
+
+While the connection is stalled, the displayed ping no longer freezes at its last value:
+once an outstanding probe is older than the running average, its age is reported so the
+number climbs with the stall.
 
 ## Log History
 A window showing the client's rolling in-memory log output, so you can check for errors

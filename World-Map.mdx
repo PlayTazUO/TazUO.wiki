@@ -161,6 +161,9 @@ Supported colors: `red`, `blue`, `green`, `yellow`, `purple`, `orange`, `cyan`, 
 - **Enable**: Context Menu → "Allow Positional Targeting"
 - When enabled and targeting is active, left-clicking the map will target that position
 - Useful for area spells and ground-targeted abilities
+- Legion scripts using `API.RequestTarget` / `API.RequestAnyTarget` can also target a map
+  location this way; the serial comes back as `0` and the coordinates are available through
+  `API.LastTargetPos`
 
 ## Keyboard Shortcuts
 
@@ -187,6 +190,22 @@ Supported colors: `red`, `blue`, `green`, `yellow`, `purple`, `orange`, `cyan`, 
 - **Open Web Map (Browser)**: Launch a web-based version of the map in your browser
 - **Auto start web map**: Automatically start the web map server when opening the World Map
 - Uses the built-in MapWebServerManager
+
+## EnhancedMap Integration
+
+When [EnhancedMap](https://tazuo.org/?q=enhanced+map) is configured and connected, other
+players on the shared map are drawn as dots on the World Map — **cyan** alive, **lime green**
+poisoned, **gray** dead, **dark gray** on another map. Their names follow the **Show Group
+Name** option, and optional HP/stamina/mana bars sit under their names.
+
+Alerts sent by other players are drawn as red labelled markers. To send your own, right-click
+the map where you want it and choose **Send Alert**, then pick a preset (**Warning**,
+**Danger**, **Treasure**, **Meet here**), **New alert...**, or the last-used label. Alerts
+last about 8 seconds and are also shown in-world when the EnhancedMap **Show in-world
+overlay** option is enabled.
+
+Right-click -> **EnhancedMap settings** opens the connection settings (address, port,
+username/password, sharing, overlay and world-map bars).
 
 ## Context Menu Options
 
@@ -245,6 +264,10 @@ Access the context menu by right-clicking on the World Map (without holding Ctrl
 ### Web Map
 - Open Web Map (Browser)
 - Auto start web map
+
+### EnhancedMap
+- EnhancedMap settings
+- Send Alert (when connected) — Warning, Danger, Treasure, Meet here, New alert..., last used label
 
 ### Utilities
 - Reset Maps Cache (clears cached map tiles)

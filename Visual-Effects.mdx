@@ -109,6 +109,20 @@ Viewport-scoped effects draw **under** gumps (over the world), while full-screen
 draw **over everything** including the UI. A profile's `FullScreen` setting governs both
 its draw scope and whether its shake displaces the window or just the viewport.
 
+## Scripting (Legion)
+
+Legion scripts can reach the same system through `API.VisualEffects`: start any of the
+built-in looks by its stable id, compose custom effect profiles (tint, blur, radial blur,
+chromatic aberration, noise fields), and trigger screen shake. Scripts **cannot turn the
+system on** — the user's switches here always win, and `Start`/`StartShake` return `0`
+while they are off. Effects are removed when the script stops or you leave the world.
+See [Legion Scripting](https://tazuo.org/?q=legion+scripting) and the generated
+`ApiVisualEffects` reference for the full API.
+
+The same photosensitive-epilepsy warning applies to scripted effects, and scripts can
+bypass some of the UI's safeguards — keep fades above a tenth of a second rather than
+starting and stopping effects in a tight loop.
+
 ---
 
 See also [Post Processing](https://tazuo.org/?q=post+processing) for the other,

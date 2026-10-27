@@ -35,6 +35,11 @@ All grid containers are resizable, just grab the blue icon in the bottom right a
 ![GIF](https://user-images.githubusercontent.com/3859393/227370623-927c6307-8b32-47b9-a79a-bb320d037dba.gif)  
 All grid containers are searchable, including anything in the item name or properties!    
 
+**Regular expressions:** start a query with `$` to search by regex instead of plain text —
+the `$` itself is not part of the pattern. Matching is case-insensitive against item names,
+tooltips, and the item's normalized name. For example, `$dragon (scale|hide)` matches both
+kinds of dragon loot. An invalid pattern simply matches nothing.
+
 Two different search modes are available in `Options>Containers>Grid Containers`  
 -`Highlight` will put a yellow border around the items matching your query  
 -`Only show` will hide all other items, only showing the ones you searched for  
@@ -82,6 +87,19 @@ highlighting, tooltips, drag & drop, targeting, quick-loot, and multi-item move.
 
 The **Select by name** sub-menu in a container's right-click context menu now renders item
 names as HTML, so embedded formatting is interpreted instead of shown as plain text.
+
+### Stacked item art
+
+Stackable items with more than one in the stack are drawn with a second copy of their art
+behind the front one (offset up-left), matching the classic container gump, so stacks are
+easy to tell apart from single items. This is automatic and has no option.
+
+### Closing nested containers
+
+Closing a container that is carried by **another mobile** — a player vendor's shop
+container, a pack animal's bag — also closes its inner containers, the same way the bank
+container behaves. Containers in your own backpack are left alone, so your own bags stay
+open when you close one of them.
 
 ### Highlight low-contrast items
 

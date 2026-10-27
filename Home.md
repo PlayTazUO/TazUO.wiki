@@ -16,6 +16,8 @@ You can also check out our new [Website / documentation](https://TazUO.org)
 # New & Notable
 Recently added features and tools:
 - [Action Bars](https://tazuo.org/?q=action+bars)
+- [Enhanced Map](https://tazuo.org/?q=enhanced+map)
+- [XML Gumps & Visual Editor](https://tazuo.org/?q=xml+gumps)
 - [Visual Effects & Overlays](https://tazuo.org/?q=visual+effects)
 - [Polls](https://tazuo.org/?q=polls)
 - [Tinkerer (Developer Window)](https://tazuo.org/?q=tinkerer)

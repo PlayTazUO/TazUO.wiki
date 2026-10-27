@@ -3,23 +3,74 @@
 This records how far the wiki documentation has been brought up to date, so the next
 review can start exactly where this one stopped.
 
-- **Last updated:** 2026-10-08
+- **Last updated:** 2026-10-26
 - **Repository:** PlayTazUO/TazUO
 - **Branch reviewed:** `dev` (where PRs merge)
-- **Latest commit reviewed:** `5a8486f99beb9984d4c9426c111a36f66b8fe75c`
-  - `Stale cleanup (#1134)` — 2026-10-08
-- **Highest PR number included:** #1134
+- **Latest commit reviewed:** `b1a45387ee65fbd0f4a32bb6b7fce533f663b5be`
+  - `Fix Myra windows scrolling when the cursor enters (#1192)` — 2026-10-26
+- **Highest PR number included:** #1192
 
 ## How to resume next time
 
 Tell the assistant to review everything merged **after** the commit above, e.g.:
 
-> "Update the wiki for PRs merged after `5a8486f99` (the commit in wiki/LASTUPDATED.md)."
+> "Update the wiki for PRs merged after `b1a45387e` (the commit in wiki/LASTUPDATED.md)."
 
-The assistant should look at commits on `dev` newer than `5a8486f99` (or PRs merged after
-2026-10-08), decide which introduce user-facing features/options, and update or create
+The assistant should look at commits on `dev` newer than `b1a45387e` (or PRs merged after
+2026-10-26), decide which introduce user-facing features/options, and update or create
 the matching wiki pages. **After finishing, update this file** with the new latest
 commit SHA, date, and highest PR number.
+
+## Notes from the 2026-10-26 pass (through #1192, 56 commits)
+
+Pages touched: **Enhanced-Map.mdx (new)**, Action-Bars.mdx, Grid-Containers.mdx,
+Macro-Button-Editor.md, XML-Gumps.md, Durability-Gump.md, Graphics-Filter.mdx,
+Spell-Indicators.md, Custom-Macros.mdx, Legion-Scripting.md, Visual-Effects.mdx,
+World-Map.mdx, Journal.md, Follow-mode.md, Trade-Gump.mdx, Weather.mdx, Ingame-tools.mdx,
+Notable-Options.mdx, Options-Window.mdx, Data-Folder-Guide.mdx, Home.md.
+
+Covered: new **EnhancedMap** integration (#1148) — per-profile connection settings
+(Options > Misc > EnhancedMap settings), shared player positions on the world map with
+optional HP/stamina/mana bars, in-world alert overlay, right-click **Send Alert** presets
+and custom labels, chat/server messages prefixed `[EnhancedMap]`. The **Macro Button
+Editor** was rewritten as a Myra window (#1131): separate Inactive/Active labels, label
+hue/opacity, button hue, graphics (number or gump-name search), scale, live preview,
+Reset/Save/Close semantics; the old Hide-label flag migrates. The new in-game **XML Gump
+Editor** (#1155) — opened with `xmleditor`, Top bar > More > Tools, or the Xml Gumps menu —
+adds element list/add/copy/delete/reorder, draggable preview canvas with arrow-key nudge,
+property panel with hue/graphic pickers, clipboard import/export, save/save-as, and a help
+button for text placeholders. XML gump HP bars gained **paralyzed** support (`hue_paralyzed`,
+`image_foreground_paralyzed`, default hue 49) (#1176). Myra windows gained per-window
+**help buttons** (#1149). The **durability tracker** now works for any mobile whose paperdoll is open, with
+the tooltip pattern customizable through `durability_regex` (#1145). **NetStats** shows
+average `(last)` ping and total packets, falls back to ICMP when the protocol ping goes
+unanswered, disables pinging as `Ping: N/A` if ICMP also fails, and climbs during a stall
+rather than freezing (#1135, #1141, #1150); the **Profiler** gained sortable columns
+(#1141). Action bars gained a per-bar **Hide label** toggle that collapses the header
+(#1135). **Begin spell indicator on cast** (off by default) starts indicators on the cast
+packet instead of power words (#1186). Graphic replacement filters gained a per-entry
+**Enabled** checkbox (#1185). Grid containers: `$`-prefixed **regex search** (#1187),
+classic-style **second art for stacks** (#1174), and closing another mobile's container
+closes its inner containers (#1175). Mount/Toggle mount/Set mount accept **mount items**
+(#1188). Script manager macro buttons target the script's **relative path** (#1182).
+Legion: **`API.VisualEffects`** VFX/shake API (#1179); `API.CreateEffect`, `API.Gumps.CreateSlider`,
+and corrected `MoveItemOffset`/`QueueMoveItemOffset` z handling (#1151); local-first
+**world-map pathfinding fallback** for `Pathfind`/`PathfindEntity`/`GetPath` (#1181, #1189);
+world-map locations for `RequestTarget`/`RequestAnyTarget` via `API.LastTargetPos` (#1190).
+Trade gold/platinum offers are capped by **combined wealth** (#1166). Journal no longer
+steals keyboard focus and only auto-scrolls at the bottom (#1180, #1153). Keyboard
+movement cancels auto follow (#1154). **Lightning flash** option under Video > Lighting
+(#1177), with weather surviving a denied step (#1178). Non-movable server gumps always
+open at the server's position and are no longer pinned by the position manager (#1173).
+Data-Folder-Guide now notes the XML editor produces normal `Data/XmlGumps/*.xml` files.
+
+Skipped as internal/bugfix/perf with no documentation change: crash/hardening fixes
+(#1137, #1142, #1183, #1184, #1191), Myra wheel-scroll replay fix (#1192), server-cadence
+movement smoothing (#1136), health-bar layout refresh (#1152), sitting-weapon art (#1162),
+death/attack/fly/ghost animation and light-cap fixes (#1159, #1168, #1170, #1171, #1172),
+the ghost always-run fix (#1169), season-packet and background music-volume fixes
+(#1160, #1161), statics/tiledata fixes (#1163, #1164), and the double-click pathfinding
+fix (#1140).
 
 ## Notes from the 2026-10-08 pass (through #1134, 46 commits in 5 batches)
 
@@ -106,63 +157,6 @@ indicator threshold percent fix (#1052), cooldown message target filter (#1057),
 city-selection gump clilocs (#1061), nameplate crash fix (#1064), autoloot queue refactor
 (#1047), iscasting clearing (#1073), Legion help message wording (#1071), grid locked-slot
 double-stack fix (#1082), and the blank `-zlib`-adjacent help changes.
-
-## Notes from the 2026-08-16 pass
-
-Pages touched this round: Visual-Effects.mdx (new), Auto-Bandage.md,
-Notable-Options.mdx, Login-And-Character-Select.mdx, Account-Selector.md,
-Legion-Scripting.md, Grid-Containers.mdx, Auto-Loot.mdx, Ingame-tools.mdx,
-Nameplate-Healthbars.mdx, Circle-of-transparency.mdx, Data-Folder-Guide.mdx,
-TazUO.Treasure-Maps-&-SOS.md, FAQ.mdx, Home.md.
-
-Notable features covered: the new Visual Effects & Overlays system (#958), the Bandage
-Agent tab redesign with configurable bandage distance / auto-target type / self-heal
-server command (#934, #939, #942, #948), pet health bar heal/cure buttons (#951),
-auto-close doors + block walking into closed doors (#919, #951), modern color picker
-for dye tubs (#920), the new Global/Server/Account scoped settings and migrations of
-WASD movement, single-click-cast, turn delay, circle of transparency, and sound/music
-settings (#918, #926, #943), corpse changes (settings moved to Mobiles > Misc, skip
-empty corpses removed, loot priority) (#955), corpse grid container position memory
-(#945), per-account saved passwords (#924), login music toggle (#956), auto-skinning
-knife presets removed (#961), map gump pin coordinates printed (#937), and Legion API
-additions (justice virtue, OpenQuestLog, OpenHelp, Pathfind run param, IsParalyzed,
-cooldown update/restart/delete/exists, CreateGumpTextBox fontSize) (#898, #912, #938,
-#947, #949).
-
-Skipped as pure bugfixes/perf/internal with no user-facing behavior change (still worth
-a glance next time): the item-packet burst processing optimization (#960), screenshot
-PNG encoding off the main thread (#959), UltimaLive chunk write/save/load improvements,
-async cliloc loading (#899), the zlib native fallback and its revert (#902/#904), the
-setting-migration bug fix (#957), numpad movement fix (#950), and the various crash-only
-fixes (nameplate gump art #901, audio disposal #916, modifier state #915, entity
-highlight #914, global-scaled target aura #911, Gump.OnMouseWheel #910, auto-reconnect
-buffer #892, "deque is empty" #897, candle flicker #953, and more).
-
-## Notes from the 2026-08-17 pass (batch 1 of 8, through #970)
-
-Pages touched: Notable-Options.mdx, TazUO.Journal.md, Tooltip-Override.mdx.
-
-Covered: door-movement blocking now blocks *all* doors (open or closed) when enabled
-(#962/#964), the Journal tab on the top bar got a right-click **Open original journal**
-context menu (#963), and the tooltip override config window was rebuilt as a list/detail
-Myra window with Add/Delete Selected/move up-down/Delete All (#965).
-
-Skipped as internal/bugfix: named artifact name lists data file (#895/ec01a0839, unused
-in code so far), audio crash fix (#967), and version bumps/merges.
-
-## Notes from the 2026-08-31 pass (batch 8 of 8, through #1039)
-
-Pages touched: World-Map.mdx, Grid-Highlighting.mdx, TazUO.Status-Gump.md.
-
-Covered: the World Map gained an **Always show markers at any zoom** context-menu option
-(global setting) that renders markers at full visibility on every zoom level (#1033); grid
-containers gained **Disable Highlights for This Container** via the container's
-right-click context menu (#1032); and two more **status gump styles** were added —
-**Modern with progress bars** and **Compact Horizontal** (#1038).
-
-Skipped as internal/bugfix/perf: flaky test fix (#1034), Mobile.Draw step-direction
-crash (#1031), extended-stats packet crash (#1036), and mouse events limited to Update()
-speed (#1039).
 
 ---
 

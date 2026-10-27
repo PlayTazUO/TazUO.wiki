@@ -10,6 +10,11 @@ TazUO has added several custom macros for your enjoyment!
 Easily mount and dismount with built-in macros!  
 <img width="357" height="148" alt="image" src="https://github.com/user-attachments/assets/bf8252fa-cdfc-47c2-97e5-d7fbaae82b7e" />
 
+**Set Mount** accepts either a creature or a **mount item** in your inventory (or inside a
+container). This supports servers where mounting is done by double-clicking a mount item
+instead of a creature. A mount item in a container is always reachable, so it is not
+subject to the **Mount distance** limit.
+
 ## Resync
 Force the client to ask the server to resend all items/mobiles/etc. useful for testing, or potential issues you may be having.
 
@@ -85,6 +90,12 @@ into the key field) — click **Set**, then press the key/mouse combination you 
 The macro **action selector** dropdown (Assistant > Macros) is a searchable/fuzzy-search
 combobox — start typing to filter the list of actions instead of scrolling through it.
 Font-picking dropdowns elsewhere in the Options window are searchable the same way.
+
+## Script macro buttons
+A macro button created from the **Script Manager** targets the script by its path relative
+to the `LegionScripts` folder (for example `Combat/heal.py`), not just its file name. Two
+scripts with the same name in different folders therefore run the correct one. Macros
+created by older versions still work: a bare file name is matched as a fallback.
 
 # Macro Loops
 TaZUO also has macro loops built in, just add a loop instead of an action, set it's loop count and delay between each loop and your all set!

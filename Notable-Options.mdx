@@ -55,7 +55,7 @@ description: These are some of the more notable options you may want to consider
 
 **Ignore tooltip overrides for mobiles**: TazUO Specific > Tooltips. On by default — shows mobiles' raw tooltip text instead of override-formatted text (items are unaffected). See [Tooltip Overrides](https://tazuo.org/?q=tooltip+overrides).
 
-**Gump Position Manager**: `Top bar -> More -> Tools -> Gump Positions` (or the `gumppositions` command) permanently pins server gump positions to a database so they reopen in the same spot across restarts, with per-gump save/center/identify actions and an option to save every gump automatically.
+**Gump Position Manager**: `Top bar -> More -> Tools -> Gump Positions` (or the `gumppositions` command) permanently pins server gump positions to a database so they reopen in the same spot across restarts, with per-gump save/center/identify actions and an option to save every gump automatically. Gumps the server does not let you move are **not** pinned — they always open where the server places them.
 
 **Named Auto Loot lists**: The Auto Loot agent has a "Loot Lists" selector (New/Rename/Delete) so you can keep multiple loot configurations and quickly swap between them. See [Auto Loot](https://tazuo.org/?q=auto+loot).
 
@@ -110,6 +110,43 @@ description: These are some of the more notable options you may want to consider
 **Show resurrection waypoints**: World Map display filter — draws server-sent healer waypoints as orange dots with their names on hover. See [World Map](https://tazuo.org/?q=world+map).
 
 **Config conflict prompt details**: When a shared config file changes on disk, the save-conflict prompt now lists exactly which settings differ (old and new values), and its buttons are shortened to fit on Windows.
+
+**Lightning flash**: Video > Lighting. On by default — lightning lights the whole scene with
+a brief double flash, without changing the server or custom light level. Turn it off to keep
+lighting steady during storms. See [Weather](https://tazuo.org/?q=weather).
+
+**EnhancedMap**: Options > Misc > **EnhancedMap settings**, or the World Map's right-click
+menu. Connects to an EnhancedMap server to share your position and see other players on the
+world map, with optional in-world alert markers. See [Enhanced Map](https://tazuo.org/?q=enhanced+map).
+
+**Per-entry graphic replacement enable**: Assistant > Filters > Graphics. Each replacement
+now has an **Enabled** checkbox, so a filter can be turned off without deleting it.
+
+**Begin spell indicator on cast**: Options > Combat > Spells (and the Assistant's spell
+indicators tab). Off by default — starts spell indicators when the client sends the cast
+packet instead of waiting for the server's power words. See [Spell Indicators](https://tazuo.org/?q=spell+indicators).
+
+**Hide action bar label**: Right-click a cell and open its **Options** submenu, then choose
+**Hide label** to collapse the bar's name header so the cells sit flush with the top. The
+setting is saved with the bar. See [Action Bars](https://tazuo.org/?q=action+bars).
+
+**Durability tracker for other mobiles**: Open any mobile's paperdoll; once its equipment
+properties are known, a tracker icon appears and opens a window titled with that mobile's
+name. The tooltip pattern is customizable through the `durability_regex` language key. See
+[Durability Gump](https://tazuo.org/?q=durability+gump).
+
+**Grid container regex search**: Start a grid-container search with `$` to use a regular
+expression (case-insensitive, against names and tooltips). See
+[Grid Containers](https://tazuo.org/?q=grid+containers).
+
+**Non-movable server gumps keep the server's position**: A gump the server places and does
+not let you move (for example a region name over the viewport) now always opens exactly where
+the server sends it. A remembered or permanently pinned position no longer overrides it, and
+"save all gump positions automatically" no longer pins non-movable gumps.
+
+**Network stats**: `Top bar -> More` -> **NetStats**. It now shows the last ping beside the
+average, total packets in/out, and falls back to an ICMP ping when the server does not
+answer the protocol ping. See [Ingame Tools](https://tazuo.org/?q=ingame+tools).
 
 ## Global / server / account scoped settings
 
