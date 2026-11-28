@@ -17,6 +17,9 @@ Nameplates have a full customization system. You can:
 - Pick a **health-bar mode**, including **split resource bars**.
 - Style the **background color and opacity**.
 - Enable an optional **Word of Death** icon overlay that appears on low-health mobiles.
+- Enable **Hovered nameplates follow their mobile** (off by default). When off, a hovered
+  nameplate stays under the mouse while you or the mobile walk, making it easy to click; when on,
+  it keeps following its mobile.
 
 ## Searching
 The nameplate search field has a **clear (X) button** to wipe the text and reset the filter.
@@ -37,6 +40,12 @@ filter: when enabled, only mobiles currently in war mode are shown.
 
 ## Profile hotkeys
 A nameplate profile can be bound to a hotkey in the profile editor. Besides a regular key combination, **modifier-only** bindings (e.g. just `Ctrl`, or `Ctrl+Shift`) are supported — while held, that profile's nameplates are shown, and they hide again on release. Only keyboard bindings can be used; mouse, wheel and controller captures are rejected with an error message since they could never trigger a nameplate profile.
+
+## Stay active and the hotkey
+
+With **Stay active** on, the nameplate options gump can be closed with right-click and reopened
+by holding the nameplate hotkey again. Previously the gump stayed closed because the showing
+state never flipped.
 
 ## Follow from a nameplate
 You can start [following](https://tazuo.org/?q=tazuo.follow+mode) a mobile by clicking its name plate while holding the follow modifier (the same binding as world-map/entity alt-click follow).

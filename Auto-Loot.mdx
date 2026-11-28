@@ -55,8 +55,14 @@ works even on servers that send a different target cursor for the skinning knife
 
 ## Info:
  - Items are looted based on `graphic` (the first number) and `hue` (the second number).  
- - If `hue` is set to `-1`, `hue` will be ignored and only `graphic` will be checked.  
+ - A `graphic` of `-1` matches **any** graphic (the "Any" sentinel), and a `hue` of `-1` ignores
+   hue, so the entry matches on whatever fields are left.
  - You can also **optionally** use regex to for matching. This is more technical and [regex101](https://regex101.com/) will be your friend.
+ - An invalid regex can't crash the client: a pattern that does not compile is logged and treated
+   as never matching. Entering one in the regex editor shows an in-game warning and clears the
+   field. The same applies to [Scavenger](https://tazuo.org/?q=tazuo.scavenger) entries.
+ - Queued corpse opens that are out of range or already gone when dequeued no longer waste an
+   object-delay cycle; the queue moves on to the next corpse in the same tick.
   
 ## Screenshot
 <img width="435" height="263" alt="image" src="https://raw.githubusercontent.com/wiki/PlayTazUO/TazUO/images/autoloot1.png" />

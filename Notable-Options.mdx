@@ -99,7 +99,7 @@ description: These are some of the more notable options you may want to consider
 
 **System chat message width**: Chat > Speech. Controls how wide system chat messages get before wrapping (defaults to the previous 320px).
 
-**Quick heal/cure action**: Health Bars (and the Assistant > General tab). Chooses what the health-bar quick heal/cure buttons do — Bandage, Heal, Greater Heal, Cure, Arch Cure, Remove Curse, Close Wounds, or Cleansing Winds.
+**Quick heal/cure action**: Health Bars (and the Assistant > General tab). Chooses what the health-bar quick heal/cure buttons do — Bandage, Heal, Greater Heal, Cure, Arch Cure, Remove Curse, Close Wounds, Cleansing Winds, or Cleanse By Fire.
 
 **Auto unequip for spells / for potions**: Assistant > General. The old combined "Auto unequip for actions" option is split into separate settings for **spells** and **potions**.
 
@@ -109,7 +109,11 @@ description: These are some of the more notable options you may want to consider
 
 **Show resurrection waypoints**: World Map display filter — draws server-sent healer waypoints as orange dots with their names on hover. See [World Map](https://tazuo.org/?q=world+map).
 
-**Config conflict prompt details**: When a shared config file changes on disk, the save-conflict prompt now lists exactly which settings differ (old and new values), and its buttons are shortened to fit on Windows.
+**Config conflict prompt details**: When a shared config file changes on disk, the save-conflict
+prompt summarizes the number of changed, disk-only and session-only settings and names the disk
+version's modified time. A **View diff** button opens a self-contained HTML report with a
+field-by-field table and a GitHub-style unified diff; choosing **Keep session** keeps the disk
+copy in the backups folder.
 
 **Lightning flash**: Video > Lighting. On by default — lightning lights the whole scene with
 a brief double flash, without changing the server or custom light level. Turn it off to keep
@@ -147,6 +151,20 @@ the server sends it. A remembered or permanently pinned position no longer overr
 **Network stats**: `Top bar -> More` -> **NetStats**. It now shows the last ping beside the
 average, total packets in/out, and falls back to an ICMP ping when the server does not
 answer the protocol ping. See [Ingame Tools](https://tazuo.org/?q=ingame+tools).
+
+**Hovered nameplates follow their mobile**: Nameplate settings. Off by default — a hovered
+nameplate stays under the mouse while you or the mobile walk, so it is easy to click; turn it on
+to keep it following the mobile. See [Nameplate Options](https://tazuo.org/?q=nameplate+options).
+
+**Options search results**: `Misc` > Options search. **Inline search results** controls whether
+result rows show the setting's own control (**Never**, Conservative, Balanced, Aggressive), and
+**Explain non-obvious matches** shows which keyword matched. See
+[Options Window](https://tazuo.org/?q=options+window).
+
+**Modern windows don't resize while dragging an item**: Holding an item no longer resizes a
+modern window when you drag over its edges. The title-bar reset-size button now appears only
+after a window has actually been manually resized (or restored with a saved size), and
+disappears when clicked to return it to automatic sizing.
 
 ## Global / server / account scoped settings
 

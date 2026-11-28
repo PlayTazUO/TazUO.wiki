@@ -30,6 +30,11 @@ Configurable in our assistant options in the top bar, you can use a macro to tog
 **or**  
 `GRAPHIC HUE`
 
+## UseSkill
+The **UseSkill** macro's skill list shows the skill names from the client's data files
+(`skills.mul`/`Skills.idx`), so custom or renamed skills match the skills menu. Saved macros
+keep the same stored value, so existing hotkeys and macros continue to work.
+
 ## Set Organizer Source
 Enter the organizer name or index and when played you will be asked to target a container to set as it's source. Useful for hot-swapping source containers.
 
@@ -101,3 +106,6 @@ created by older versions still work: a bare file name is matched as a fallback.
 TaZUO also has macro loops built in, just add a loop instead of an action, set it's loop count and delay between each loop and your all set!
 
 Re-executing a macro that contains a loop while it is already running will **stop/reset** the running instance instead of starting a second copy — so you can use the same hotkey to start and stop a looping macro.
+
+Running macros stop when you log out or disconnect. Previously a macro could keep firing
+actions while the logout request was pending and resume after logging back in.

@@ -3,23 +3,69 @@
 This records how far the wiki documentation has been brought up to date, so the next
 review can start exactly where this one stopped.
 
-- **Last updated:** 2026-10-26
+- **Last updated:** 2026-11-28
 - **Repository:** PlayTazUO/TazUO
 - **Branch reviewed:** `dev` (where PRs merge)
-- **Latest commit reviewed:** `b1a45387ee65fbd0f4a32bb6b7fce533f663b5be`
-  - `Fix Myra windows scrolling when the cursor enters (#1192)` — 2026-10-26
-- **Highest PR number included:** #1192
+- **Latest commit reviewed:** `fedd4c4401e2a76f0824bb84ba64f69504b47ff7`
+  - `Add AddControlOnDoubleClick to Legion Gumps API (#1250)` — 2026-11-26
+- **Highest PR number included:** #1250
 
 ## How to resume next time
 
 Tell the assistant to review everything merged **after** the commit above, e.g.:
 
-> "Update the wiki for PRs merged after `b1a45387e` (the commit in wiki/LASTUPDATED.md)."
+> "Update the wiki for PRs merged after `fedd4c440` (the commit in wiki/LASTUPDATED.md)."
 
-The assistant should look at commits on `dev` newer than `b1a45387e` (or PRs merged after
-2026-10-26), decide which introduce user-facing features/options, and update or create
+The assistant should look at commits on `dev` newer than `fedd4c440` (or PRs merged after
+2026-11-26), decide which introduce user-facing features/options, and update or create
 the matching wiki pages. **After finishing, update this file** with the new latest
 commit SHA, date, and highest PR number.
+
+## Notes from the 2026-11-28 pass (through #1250, 51 commits)
+
+Pages touched: **Options-Window.mdx**, **Tinkerer.mdx**, **Grid-Containers.mdx**,
+**Custom-Macros.mdx**, **Journal.md**, **Login-And-Character-Select.mdx**, **Sound-Filter.mdx**,
+**Weather.mdx**, **World-Map.mdx**, **Map-Files.mdx**, **Nameplate-options.mdx**,
+**Nameplate-Healthbars.mdx**, **Notable-Options.mdx**, **FAQ.mdx**, **Auto-Loot.mdx**,
+**Scavenger.md**, **Visual-Effects.mdx**, **Legion-Scripting.md**.
+
+Covered: the **Options window search results** were rewritten (#1216) — results are grouped by
+breadcrumb, can host a setting's own control inline (**Inline search results**: Never /
+Conservative / Balanced / Aggressive), show which keyword matched when the name doesn't
+(**Explain non-obvious matches**), and use Back/Forward plus Clear search. The Tinkerer's Art,
+Land and Texture tabs gained **Target** buttons (#1213). The grid container loot icon now opens
+the item-selection menu on single click, Alt+Click selects everything and Ctrl+Click toggles
+single-click looting (#1211). **UseSkill** macros show skill names from the client data files
+(#1212); running macros stop on logout/disconnect and login popups accept Enter (#1204); the
+server chat window is a resizable modern Myra window (#1204). The sound filter's recently played
+list keeps 30 sounds, newest first, in a scroll pane (#1227). Weather start messages no longer
+repeat on server resend, and weather ending on its timer or with a zero-intensity packet counts
+as stopped (#1167, #1214). Map markers were made fault-tolerant and format-correct (#1222,
+#1223) — UOAM facets, shared Britannia facet, multi-word icons, blank CSV lines, preserved color
+columns, uppercase extensions on Linux/macOS, malformed-record and single-file failures; marker
+icons sort alphabetically on all platforms (#1208). Servers' maps past the stock map count now
+load on first login, and UltimaLive block/static update fixes landed (#1218, #1238).
+Nameplates gained **Hovered nameplates follow their mobile** (#1220), the options gump reopens
+via hotkey with Stay active (#1158), overheads stack without overlap at any zoom (#1205, #1221),
+and the quick heal/cure action gained **Cleanse By Fire** (#1242). Config save conflicts now
+summarize the diff, offer **View diff** as an HTML report and keep the disk copy in backups
+(#1228); caught crashes return to the login screen (max 3 recoveries per 10 minutes) (#1244);
+modern windows no longer resize while dragging an item (#1193). Auto loot/scavenger invalid
+regexes are safe and the "Any" graphic sentinel works (#1224, #1225); corpse opens no longer
+waste delay (#1247). VFX gained a **Saturation** technique, a **Desaturate** built-in profile,
+radial-blur **Swirl**, Reach guidance and `OnMapChanged` (#1195). Legion gained window title
+get/set (#1249), settable `Bounds`/`ApiRect` (#1248), direct property setters (#1243),
+`AddControlOnDoubleClick` (#1250), `AddGumpOnMoved` (#1229), external URL/data-URI images
+(#1236, #1239), gump min-size setters and text box `MeasuredSize` (#1235), `RelativeScriptPath`
+(#1240), `Profile.SavedMountSerial` (#1194), modifier-only `IsKeyPressed` (#1207) and the
+script recorder direction fix (#1202).
+
+Skipped as internal/bugfix/perf with no documentation change: FNA 26.10 update (#1198), crash
+hardening (#1209, #1246), plugin packet-injection data race (#1200), duplicate marker
+icon GPU leak (#1199), main-thread queue servicing/API latency (#1241), autoloot performance
+(#1230), denied queued move cleanup (#1215), scaled scrollbar position (#1232), effects under
+roofs (#1165), scaled mobs packet (#1210), chat message thread safety (#1206), and the
+custom-house component press fix (#1245).
 
 ## Notes from the 2026-10-26 pass (through #1192, 56 commits)
 

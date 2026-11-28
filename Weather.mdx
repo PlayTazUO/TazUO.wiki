@@ -20,6 +20,12 @@ A denied movement step (for example walking into another mobile) no longer clear
 weather: the server does not resend it, so rain or snow used to vanish until the weather
 changed.
 
+The weather start message (for example "It begins to rain") is no longer repeated when the
+server resends the same weather or when you cross a short clear stretch. It shows again only
+when that weather returns more than a minute after stopping. A weather that ends on its own
+timer, or arrives with a zero-intensity packet, now counts as stopped — so the same weather
+can start again later instead of being dropped as still active.
+
 ## Options
 
 The effects can be toggled independently in the options:

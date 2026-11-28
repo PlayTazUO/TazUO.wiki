@@ -31,17 +31,55 @@ same-named scripts in different folders no longer run the wrong one. The `playls
 older macros).
 
 The **Script Manager window** remembers its size and position and restores them when reopened.
+Its menu bar (Menu, Add and the search box) stays pinned at the top; only the script and group
+list scrolls.
 
 ## Recent API additions
 
+- `API.GetWindowTitle()` and `API.SetWindowTitle(title)` — read and set the game window's title
+  bar text. The getter omits the TazUO name/version suffix; passing `None`/`""` restores the
+  default title, and the suffix is still appended automatically. If title bar stats are enabled,
+  they overwrite a custom title on the next stat update.
+- Gump controls now expose `Bounds`, a settable `ApiRect` with `X`, `Y`, `Width` and `Height`,
+  plus a matching `GetBounds()`. Reading it takes one main-thread call and assigning it applies
+  all four values in a single non-blocking task, instead of four separate property accesses.
+- Gump controls also expose `X`, `Y`, `Width`, `Height`, `Alpha`, `Tooltip`, `EntityTooltip`
+  and `AcceptMouseInput` as **directly settable properties** (e.g. `label.X = 55`), avoiding the
+  returned wrapper on every assignment when building or laying out controls.
+- `API.Gumps.AddControlOnDoubleClick(control, callback, leftOnly=True)` — run a callback when a
+  control is double-clicked. `leftOnly` restricts it to left-mouse double-clicks.
+- `API.Gumps.AddGumpOnMoved(gump, callback)` — run a callback after a gump is dragged to a new
+  position. It is debounced, so it fires once the gump settles rather than on every pixel.
+- `API.Gumps.CreateGumpExternalImage(...)` — display an image downloaded from a URL
+  (`ApiUiExternalUrlImage`). `LoadImageFromUrl(url)` swaps the image after creation. The URL may
+  also be an inline `data:` URI (base64 or percent-encoded), so an image can be supplied without
+  a web host. The image is cached per source string and the control keeps its configured size
+  while loading.
+- Modern (NineSlice) gumps expose `GetMinWidth`/`SetMinWidth` and
+  `GetMinHeight`/`SetMinHeight`, so the minimum resize size can be read or changed after
+  creation. `ApiUiTextBox.MeasuredSize` returns
+  the renderer-measured text width (`MeasuredSize.X`) and height (`MeasuredSize.Y`) in pixels.
+- `API.RelativeScriptPath` — the running script's path relative to the `LegionScripts` folder,
+  including the file name (e.g. `mygroup/MyScript.py`). It uses `/` separators and the same form
+  as `ListRunningScripts`, so it can be passed to `PlayScript`, `StopScript`, `ToggleScript` and
+  `IsScriptRunning`.
+- `API.Profile.SavedMountSerial` — the serial saved by `API.SetMount` and the **Set mount**
+  macro, or `0` when none is set. This is a property; it replaces the short-lived
+  `GetSavedMountSerial()` method.
+- `API.Events.OnMapChanged(callback)` — fires when the current map changes, such as when moving
+  to another facet.
+- `API.IsKeyPressed` now recognizes **modifier-only** inputs such as `"CTRL"` or `"CTRL+SHIFT"`,
+  not just modifier+key combinations.
 - `API.VisualEffects` — drive the client's full-screen [Visual Effects](https://tazuo.org/?q=visual+effects)
   system and screen shake from a script: list/read profiles, start a shipped profile by its
   stable `Ids` value, build custom tint/blur/distortion layers, and start/stop shakes. This
   is an advanced API and the whole system ships **off**; scripts cannot turn it on, so
   `Start`/`StartShake` return `0` until the user enables it under Options > Video > Visual
   Effects. Effects are dropped when the script stops or you leave the world, and slots are
-  shared across all scripts (`SlotsFree`). See the generated `ApiVisualEffects` docs for the
-  full layer/shake API.
+  shared across all scripts (`SlotsFree`). It can also start the shipped **Desaturate** look by
+  its id, build **saturation** layers with `NewSaturationLayer()` (raise `Saturation` toward 1
+  for a partial drain, past 1 to push colour beyond its real value), and set `Swirl` on radial
+  blur layers. See the generated `ApiVisualEffects` docs for the full layer/shake API.
 - `API.CreateEffect(graphic, type, source, target, hue, ..., duration, speed, fixedDirection, doesExplode, blendMode)`
   — create and display a purely local graphic effect (spell animation, projectile,
   explosion, lightning) in the world. No packet is sent and only you see it. Positions come
@@ -173,6 +211,10 @@ To start recording a script just hit `Record` Button, once you're recording you 
 You can pause and resume recording under your needs, move up/down or delete actions.
 
 To finish script recording click `Stop` button.
+
+Recorded walking steps now derive their direction from the actual position change, so recording
+no longer falls back to north; multi-tile jumps are ignored, and run/walk is recorded from your
+character's real movement state.
 
 You can choose to copy script or save it directly. Saved scripts will be displayed at Script manager:
 

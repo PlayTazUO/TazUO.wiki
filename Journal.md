@@ -14,6 +14,12 @@
 
 ![image](https://github.com/bittiez/ClassicUO/assets/3859393/c2c4ee71-6701-4ca6-b9f2-03b87f66dfe9)
 
+## Chat window
+The server chat window (top bar **Chat** button, or the **Chat** macro action) is now a
+resizable modern Myra window matching the rest of the client UI. It lists the channels the
+server has joined you to, and channel selection, double-click to join, leave, and create all
+work as before.
+
 ## Selectable text
 You can select and copy text out of the journal:
 * **Drag** to highlight text.

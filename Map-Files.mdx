@@ -72,6 +72,10 @@ x,y,mapindex,name,iconname,color,zoom
 - **color**: Color value (see color section below)
 - **zoom**: Zoom level (optional, defaults to 3)
 
+Blank lines are ignored rather than causing the rest of the file to be skipped, and when the
+Markers Manager saves a `.csv` it preserves each marker's color column instead of rewriting
+every marker as white.
+
 ### CSV Examples
 ```csv
 1000,1500,0,Britain Bank,bank,red,3
@@ -133,6 +137,9 @@ UOAM format files start with a "3" on the first line, followed by marker entries
 - Icon name can contain spaces
 - Coordinates and map ID are space-separated
 - Name is everything after the third number
+- The map ID is read as a **facet**, not a map index — Ilshenar, Malas and Tokuno markers land on
+  the correct map. Markers on Britannia's shared facet appear on both Felucca and Trammel.
+- A malformed record is skipped; it no longer crashes the client or invalidates the whole file
 
 ### MAP Example
 ```
@@ -176,6 +183,9 @@ Colors are mapped to predefined values in the system.
 - Use lowercase filenames without spaces
 - Reference icons by filename without extension
 - Icons are automatically loaded at startup
+- Uppercase extensions (`.PNG`, `.CUR`) work on Linux and macOS too
+- An unreadable or undecodable icon no longer aborts marker loading or blanks out a working icon
+  with the same name from another icon folder
 
 ### Icon Naming Convention
 ```
@@ -298,6 +308,14 @@ The system provides console output for:
 - Markers can specify different map indices
 - Same file can contain markers for multiple maps
 - Markers only display on matching map
+
+### Custom / server maps
+A server can send map definitions for maps beyond the stock client map count. When the map
+requested at login is past the stock count, the client now waits for its files and loads it
+instead of showing map 0; the stand-in map is not drawn while it is waiting. UltimaLive map
+updates also apply correctly: the last static in a block can be removed, blocks at the end of
+the map/statics file are no longer resent every query, and an update received before a facet's
+first block query no longer throws.
 
 ### Zoom Level Integration
 - Markers can specify minimum zoom levels

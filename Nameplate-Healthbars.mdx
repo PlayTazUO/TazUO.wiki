@@ -13,6 +13,15 @@ Enable this under `Options->Gameplay->Mobiles->Health Bars` (moved from Interfac
 If you only want to show health bars below 100% while in warmode, there is now a toggle for that 
 ![image](https://user-images.githubusercontent.com/3859393/227722943-4278f68d-7a3c-470a-aac2-90352c79bd62.png)
 
+## Overhead layout
+
+Overheads above a mobile no longer overlap. The simple healthbar, the name, the nameplate and
+the HP percentage stack from the top of the drawn sprite (mounted or not), with a small gap
+above the nameplate instead of touching its edge. This holds at any zoom, including when
+**Scale overheads with zoom** is off. The HP percentage no longer covers the nameplate's bars or
+the simple healthbar, and player/party nameplates no longer sit on the head with the name drawn
+below the bars.
+
 ## Heal/cure buttons
 
 Floating health bars can show quick **heal/cure** buttons. These are controlled by three
@@ -20,6 +29,9 @@ independent toggles in `Options->Gameplay->Mobiles->Health Bars`:
 - Show heal/cure buttons on **all** health bars (except invulnerable).
 - Show heal/cure buttons on **friends list** health bars.
 - Show heal/cure buttons on **pet** health bars.
+
+The quick heal/cure action can be set to Bandage, Heal, Greater Heal, Cure, Arch Cure, Remove
+Curse, Close Wounds, Cleansing Winds, or **Cleanse By Fire**.
 
 ***
 

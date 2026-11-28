@@ -25,7 +25,9 @@ list must remain. The selected list is remembered per profile.
 Each entry matches by:
 
 - **Graphic** (set `-1` to match any graphic) and **Hue** (`-1`/any)
-- Optional **Regex** (matches against the item's name and properties, via an Edit Regex dialog)
+- Optional **Regex** (matches against the item's name and properties, via an Edit Regex dialog).
+  A pattern that does not compile is logged and treated as never matching, and the editor warns
+  you in-game and clears the field instead of letting the invalid pattern crash the client.
 - **Priority** (Low / Normal / High) — determines the order items are processed
 - **Max** — maximum number of matching items to keep in the destination container
   (counts items already in the destination; `0` = no limit)

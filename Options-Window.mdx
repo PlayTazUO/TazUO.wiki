@@ -11,8 +11,9 @@ much faster.
 
 ## Highlights
 
-- **Searchable** — type in the search box to filter settings across all categories.
-  Search results are paginated so large result sets stay manageable.
+- **Searchable** — type in the search box to find settings across all categories. Results are
+  grouped by their category path, and a result can embed the setting's own control directly in
+  the list or link to its page (see [Search results](#search-results)).
 - **Modernized categories/tabs** — settings are grouped into clean tabs (nameplate,
   tooltip, chat, combat, video, sound, gameplay, and more).
 - **Profiles** — profile-based setting clusters let you store the same batch of settings
@@ -23,6 +24,24 @@ much faster.
 - **Per-window help buttons** — windows built on the shared resizable Myra window can carry a
   help button that opens a formatted topic or a URL (the XML Gump Editor uses this for its
   text-replacement tag reference).
+
+## Search results
+
+The search results view was rebuilt so large result sets stay readable and settings can be
+changed without leaving the search:
+
+- Results are grouped under their category **breadcrumb** (e.g. `Gameplay > Mobiles > Misc`),
+  so you can see where a setting lives. A result shown as a link has an **Open →** button that
+  opens that page with the setting highlighted.
+- **Inline controls** — results can show the setting's own editor directly in the row. How
+  eagerly that happens is set by **Inline search results** under `Misc` > Options search:
+  **Never** (always link to the page — best for narrow windows), **Conservative**, **Balanced**
+  (the default) and **Aggressive** (inline anything that fits).
+- **Explain non-obvious matches** — when a result matched through a keyword rather than its
+  visible name (for example searching `talk` finds Speech options), the row shows which term
+  matched.
+- **Back / Forward** navigation and a **Clear search** button move between pages and past
+  searches without losing your place.
 
 ## Legacy options window removed
 

@@ -103,6 +103,20 @@ The World Map can be opened through the top menu bar.
 - **Reload Markers**: Refresh marker files without restarting
 - **Import Map File**: In Map Marker Options, copies a selected `.map`/`.csv`/`.xml` file into the current server's marker directory and reloads markers
 
+Marker loading is fault-tolerant:
+
+- A malformed record in a UOAM `.map` or Ultima Mapper `.xml` file is skipped instead of
+  crashing or causing the whole file to be skipped.
+- One unreadable marker file no longer leaves the map with no markers — the file is named in a
+  warning and the rest still load. A file that failed to load is never overwritten.
+- Blank lines in a `.csv` are ignored, and editing/saving a `.csv` in the Markers Manager keeps
+  its color column instead of reloading every marker as white.
+- UOAM markers use the correct facet: Ilshenar, Malas and Tokuno markers land on their own map,
+  and markers on Britannia's shared facet appear on both Felucca and Trammel.
+- Marker and icon files with uppercase extensions (`.MAP`, `.PNG`, ...) load on Linux and macOS.
+- Multi-word icon names (`point of interest`, `warriors guild`) resolve in every marker format
+  and on the web map.
+
 #### User Markers
 - **Add Marker on Player**: Create a custom marker at your current position
 - User markers are saved to `Data/Client/userMarkers.usr`
@@ -122,6 +136,9 @@ The World Map can be opened through the top menu bar.
   - `Data/{ServerName}/MapIcons/`
 - Supports `.png` and `.cur` (cursor) formats
 - Icons are referenced by filename in marker CSV files
+- The icon picker lists icons **alphabetically** on every platform (filesystem order is not
+  guaranteed), and duplicate names across icon folders are de-duplicated — the server-specific
+  icon wins and the replaced texture is released
 
 #### Marker CSV Format
 ```

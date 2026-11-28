@@ -84,10 +84,18 @@ nothing until it fires).
 ## Profiles tab
 
 The Profiles tab is the library of **looks** (profiles). A profile is a list of layers
-drawn back-to-front, each layer an effect technique (tint, blur, radial blur, or
-chromatic aberration) with its own blend mode. Profiles also carry their own **fade**
+drawn back-to-front, each layer an effect technique (tint, blur, radial blur, chromatic
+aberration, or saturation) with its own blend mode. Profiles also carry their own **fade**
 in/out timing and an optional **shake** envelope (trauma, duration, ramp up/down,
 gradient, curve, frequency).
+
+A **saturation** layer pulls the scene's colour toward one value: `1` leaves it untouched,
+`0` drains it to grey, above `1` pushes it past its real colour, and below `0` lands on the
+opposite colour. One sample per pixel makes it the cheapest technique that reads the frame.
+A **radial blur** layer also gained **Swirl**, which twists the streaks into a spiral on their
+way to the centre (`0` is straight rays and the cheapest case; negative turns the other way).
+The **Reach** shape knob now documents that `1` reaches the centre but leaves a small hole —
+set it to `1 + Feather` or more to cover the screen evenly.
 
 A profile is a shared pool item — editing one changes every rule that points at it.
 Copying a built-in profile produces an ordinary user profile you can edit freely.
@@ -101,6 +109,7 @@ The client ships these built-in profiles:
 - **Concussion** — struck-head blur with a shake
 - **Tunnel vision** — vignette narrowing
 - **Death** — death-screen effect
+- **Desaturate** — drains the colour out of the scene
 - **Earthquake rumble** — pure screen shake with no drawn layer
 
 ## How effects are scoped
@@ -112,10 +121,12 @@ its draw scope and whether its shake displaces the window or just the viewport.
 ## Scripting (Legion)
 
 Legion scripts can reach the same system through `API.VisualEffects`: start any of the
-built-in looks by its stable id, compose custom effect profiles (tint, blur, radial blur,
-chromatic aberration, noise fields), and trigger screen shake. Scripts **cannot turn the
-system on** — the user's switches here always win, and `Start`/`StartShake` return `0`
-while they are off. Effects are removed when the script stops or you leave the world.
+built-in looks by its stable id (including **Desaturate**), compose custom effect profiles
+(tint, blur, radial blur, chromatic aberration, saturation, noise fields), and trigger screen
+shake. `NewSaturationLayer()` returns a layer set to the client's fully-drained default, and
+scripted radial blur layers expose `Swirl`. Scripts **cannot turn the system on** — the user's
+switches here always win, and `Start`/`StartShake` return `0` while they are off. Effects are
+removed when the script stops or you leave the world.
 See [Legion Scripting](https://tazuo.org/?q=legion+scripting) and the generated
 `ApiVisualEffects` reference for the full API.
 
