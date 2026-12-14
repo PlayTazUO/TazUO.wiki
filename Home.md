@@ -11,7 +11,7 @@ Join our [Discord](https://discord.gg/QvqzkB95G4) to get active, give input and 
 You can also check out our new [Website / documentation](https://TazUO.org)
 
 # Note
-**A large portion of our wiki is now in .mdx format, which github does not support, so there is more documentation available on our [Website](https://TazUO.org).**  
+**A large portion of our wiki is now in .mdx format, which GitHub does not support, so there is more documentation available on our [Website](https://TazUO.org).**  
 
 # New & Notable
 Recently added features and tools:
