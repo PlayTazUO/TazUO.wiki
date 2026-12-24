@@ -151,6 +151,17 @@ UOAM format files start with a "3" on the first line, followed by marker entries
 +stable: 1400 1750 0 Britain Stables
 ```
 
+### Converting legacy .map files
+
+Older TazUO versions read the `.map` map field as a direct map index instead of a UOAM facet,
+so markers landed one map off and some players hand-edited their files to compensate. The
+**Markers Manager** now shows a **Convert to correct .map format** button on every UOAM `.map`
+tab. After a confirmation prompt it adds 1 to every marker's facet (restoring UOAM's numbering)
+and reloads the file. The button's tooltip explains the numbering: `0` shows on both Felucca
+and Trammel, `1` Felucca, `2` Trammel, `3` Ilshenar, `4` Malas, `5` Tokuno, and so on. Only
+convert files whose markers land on the wrong maps — a file already in the correct format
+will be pushed one map too far.
+
 ## Color System
 
 Colors are mapped to predefined values in the system.

@@ -18,6 +18,16 @@ You can choose the status gump look under **Options > Gumps > Status Gump Style*
 This replaces the old separate "Use old status gump" and "Use vertical status gump"
 checkboxes; existing profiles are migrated automatically.
 
+## Status bar buttons
+
+- **Buff button** — opens the buff gump; on every status bar variant its tooltip now reads
+  `Open Buff Gump`.
+- **Stat lock button** — the modern status gump styles show a stat lock button beside the buff
+  button (`Stat Locks` tooltip). Clicking it opens a quick options window with a dropdown for
+  **Strength**, **Dexterity** and **Intelligence**, each showing whether the stat is **Up** (free
+  to rise), **Down** (free to fall) or **Locked**. Changing a dropdown applies the new lock to
+  the server immediately.
+
 ***
 
 ![image](https://user-images.githubusercontent.com/3859393/227385061-40d3778f-f9b6-4cea-bd00-5ad945c4cdd9.png)

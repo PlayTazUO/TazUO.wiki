@@ -20,6 +20,14 @@ Like Auto Loot, you can keep several scavenger lists and switch between them wit
 list selector. Use **New**, **Rename**, and **Delete List** to manage them — at least one
 list must remain. The selected list is remembered per profile.
 
+Scavenger lists are **per character**. Existing server-wide lists from older versions are
+copied to every character on that server the first time the client loads them, so nothing
+is lost; afterwards each character has its own independent list.
+
+**Import from Character** in the action row is a searchable dropdown listing the other
+characters on the server that have scavenger entries, with their entry counts. Picking a
+character imports all of their entries into the selected list (duplicates are skipped).
+
 ## Entries
 
 Each entry matches by:
@@ -34,8 +42,11 @@ Each entry matches by:
 - **Destination** — an optional per-entry container serial (hex), or leave empty to use
   the grab bag
 
-Use **Add Manual Entry** (name, graphic, hue, regex, max) or **Add from Target** (target
-an item in-game) to add entries. The **up/down** buttons reorder entries.
+Use **Add Manual Entry** (opens its own dialog with name, graphic, hue, regex, max) or
+**Add from Target** (target an item in-game) to add entries. If a new manual entry has no
+graphic, hue, or regex filter — so it would match every item — TazUO asks for confirmation
+first; cancelling leaves the dialog filled in so you can narrow the filters. The
+**up/down** buttons reorder entries.
 
 **Import** / **Export** round-trip the current list through the clipboard as JSON.
 

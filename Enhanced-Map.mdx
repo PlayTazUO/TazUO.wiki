@@ -32,9 +32,13 @@ Settings:
 | **Show HP/stamina/mana bars on world map** | Draw each remote player's status bars beneath their name on the World Map. |
 | **Reconnect** | Drop the current connection and reconnect immediately. |
 
+The settings window also shows a live connection status line — `Connected` (green),
+`Connecting...` (yellow) or `Not connected` (red-orange).
+
 These settings are saved per character in `profile.json`, alongside your other profile
 settings. While enabled, the client reconnects automatically every 10 seconds if the
-connection drops.
+connection drops. A connected session is marked with a green `[E.M]` next to the World Map's
+coordinates.
 
 ## Other players on the World Map
 
@@ -70,7 +74,19 @@ receive. Alerts expire after about 8 seconds.
 With **Show in-world overlay** enabled, alert markers are also drawn over the game world at
 their map position, with their label.
 
+## Panic mode
+
+When a remote player enters **panic mode**, the World Map flashes red for one second and draws
+a red line from you to that player while you are on the same map. A **Toggle Self Panic**
+[macro](https://tazuo.org/?q=custom+macros) broadcasts your own panic flag to other players
+(and prints `Self panic enabled.` / `Self panic disabled.` locally).
+
 ## Chat and server messages
 
-Text chat and server announcements from the EnhancedMap service are printed to your Journal
-prefixed with `[EnhancedMap]`, so they are easy to spot and filter.
+Open the room chat from `World Map` -> right-click -> **EnhancedMap chat**. The window has a
+rolling log of up to 200 messages (timestamped, oldest first; keeps your scroll position while
+you're scrolled up), a status line, a **Clear** button, and a text input with **Send** (Enter
+sends). Messages are ASCII-normalized and capped at 200 characters. Your own messages are echoed
+locally and also printed to the Journal; when the window is closed, chat still appears in the
+Journal prefixed with `[EnhancedMap]`. Text chat and server announcements from the EnhancedMap
+service are printed to your Journal the same way, so they are easy to spot and filter.

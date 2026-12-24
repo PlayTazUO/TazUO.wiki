@@ -35,14 +35,17 @@ TazUO recovers from corrupt data files instead of crashing:
   before opening it.
 
 ## A shared config file was changed by another client
-If you run multiple clients that share the same config files (for example two clients
-pointed at one `Data` folder), and a file is changed on disk after this client loaded it,
-TazUO asks which version to keep instead of silently overwriting either one. The prompt
-summarizes the differences and names the disk file's modified time. The prompt keeps the
-**disk version** by default; choosing **Keep session** overwrites the file but keeps the disk
-copy in the backups folder. Nothing is written until you answer, so the on-disk version is
-never lost by accident. **View diff** opens a full HTML report with a field-by-field table and
-a GitHub-style unified diff.
+Global, server and account settings (`global_settings.json`, `server_settings.json`,
+`account_settings.json`) now reload automatically in other running clients when one client
+saves them, and print a notice such as `Global settings were updated by another client.`
+
+For other shared config files (for example two clients pointed at one `Data` folder), if a
+file is changed on disk after this client loaded it, TazUO asks which version to keep instead
+of silently overwriting either one. The prompt summarizes the differences and names the disk
+file's modified time. The prompt keeps the **disk version** by default; choosing **Keep
+session** overwrites the file but keeps the disk copy in the backups folder. Nothing is
+written until you answer, so the on-disk version is never lost by accident. **View diff**
+opens a full HTML report with a field-by-field table and a GitHub-style unified diff.
 
 ## TazUO crashed — can I keep playing without restarting?
 If the crash is caught by the game loop, the client now returns to the **login screen** instead

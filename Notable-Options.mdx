@@ -7,7 +7,7 @@ description: These are some of the more notable options you may want to consider
 ## Settings in the Assistant Window
 **Min Gump Drag Distance**: Adjusting this can make accidental drags when you meant to click a thing of the past. If you're constantly dragging gumps instead of clicking them, try increasing this.  
 
-**Game Scale**: This allows you to scale the entire game visually, on higher resolution monitors this becomes almost a neccesity.
+**Game Scale**: This allows you to scale the entire game visually, on higher resolution monitors this becomes almost a neccesity. The login screen's **Edit settings** window also has a **Global scale** slider, and `-resetglobalscale` resets it to 100% if the login screen becomes unusable. See [Global Scaling](https://tazuo.org/?q=global+scaling).
 
 **Title Bar**: This feature offers a quick glance at your status from the title bar of the window.
 
@@ -55,7 +55,19 @@ description: These are some of the more notable options you may want to consider
 
 **Ignore tooltip overrides for mobiles**: TazUO Specific > Tooltips. On by default — shows mobiles' raw tooltip text instead of override-formatted text (items are unaffected). See [Tooltip Overrides](https://tazuo.org/?q=tooltip+overrides).
 
-**Gump Position Manager**: `Top bar -> More -> Tools -> Gump Positions` (or the `gumppositions` command) permanently pins server gump positions to a database so they reopen in the same spot across restarts, with per-gump save/center/identify actions and an option to save every gump automatically. Gumps the server does not let you move are **not** pinned — they always open where the server places them.
+**Gump Position Manager**: `Top bar -> More -> Tools -> Gump Positions` (or the `gumppositions` command) permanently pins server gump positions to a database so they reopen in the same spot across restarts, with per-gump save/center/identify actions and an option to save every gump automatically. Gumps the server does not let you move are **not** pinned — they always open where the server places them. The **Auto Close** column closes a gump automatically whenever the server sends it; toggle it off in the saved list to let the gump open again.
+
+**Item click padding (accessibility)**: `Options > Video > Zoom & Scaling`. Two sliders widen the clickable area around item art in screen pixels (0–24, default 0 = pixel-perfect hit test): **Container and trade window items** and **Ground items**. Corpses are deliberately excluded (they use their own animation-frame hit testing). This makes small or hard-to-click items easier to target without changing how they are drawn.
+
+**Stat lock button**: The modern status gump styles have a stat lock button beside the buff button (`Stat Locks` tooltip). It opens a quick options window showing Strength, Dexterity and Intelligence lock states (Up / Down / Locked); changing a dropdown applies the new choice to the server immediately. The buff button on every status bar now also has an `Open Buff Gump` tooltip. See [Status Gump](https://tazuo.org/?q=status+gump).
+
+**Corpse appearance and hitbox**: Dying mobiles keep their equipment visible during the death animation (and never display a corpse's mount as their own), corpses show equipment using the body-specific `Equipconv.def` conversion, and the whole corpse graphic responds to hover and clicks instead of only the part above its tile.
+
+**Custom hues above 3000**: Hues from 3000 and up that are defined in the loaded `hues.mul` now display as themselves on items, mobiles and overhead messages instead of falling back to black (hue 1).
+
+**Gump IDs above 0xFFFF**: Custom/repacked gump archives now load IDs past `0xFFFF` up to `0x12000` (as used by UOFiddler and some custom shards). Equipment whose paperdoll gump or `Equipconv.def` rule points to those IDs is drawn correctly; standard client files are unaffected.
+
+**Book editing safeguards**: Editing writable books no longer loses pages or lines when closing, pasting, undoing across pages, or receiving server updates, and text from one book no longer leaks into another. If the server changes a book while you have unsaved edits, the editor freezes and tells you to copy your edits before closing/reopening; unsent changes, header encoding limits and read-only layouts (use `Ctrl+C` to copy loaded pages) also show clear notices. Saving pages with multi-byte UTF-8 characters works, and a page the client can't place no longer garbles the pages after it.
 
 **Named Auto Loot lists**: The Auto Loot agent has a "Loot Lists" selector (New/Rename/Delete) so you can keep multiple loot configurations and quickly swap between them. See [Auto Loot](https://tazuo.org/?q=auto+loot).
 
@@ -175,12 +187,22 @@ broadly:
   the machine — currently **WASD movement**, **single click to cast spell**, the
   **circle of transparency** options, the **sound/music** settings (master sound and
   music volume, footsteps, rain, combat music, background audio), the **buff bar font**,
-  and the **swap equipped items on paperdoll drop** option. These were migrated from
-  per-character profiles.
+  **UI language**, **global scale**, and the **swap equipped items on paperdoll drop** option.
+  These were migrated from per-character profiles.
 - **Server settings** (`server_settings.json` in `Data/<Server>`) apply per server —
-  currently the **turn delay** (migrated from profiles, default 80) and the **Use KR
-  equip packet for swaps** option.
+  currently the **turn delay** (migrated from profiles, default 80), the **Use KR
+  equip packet for swaps** option, and the remembered **house customization** and
+  **bulletin board** view styles.
 - **Account settings** (`account_settings.json` in `Data/<Server>/<Account>`) apply
   per account — currently the **bandage agent distance**.
+
+In the Options window, settings backed by these shared files show a small orange scope badge
+beside them — `[G]` global, `[S]` server, `[A]` account — with a tooltip explaining the scope.
+See [Options Window](https://tazuo.org/?q=options+window).
+
+When one running client saves global, server or account settings, the other running clients
+reload them live and print a notice (for example `Global settings were updated by another
+client.`). Global changes such as UI language, global scale and sound/music volume apply
+immediately in the other clients too.
 
 On upgrade your existing values are carried over automatically.

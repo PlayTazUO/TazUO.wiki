@@ -1,0 +1,54 @@
+---
+title: House Customization
+description: TazUO's alternative modern House Customization window, its controls, and placement/support fixes.
+---
+
+# House Customization
+
+When a server opens its house customization tool, TazUO can show either the classic
+server-style gump or an alternative modern **Myra window**. Both views share the same
+customization session, so you can switch between them without ending the session or losing
+your place.
+
+## Switching views
+
+- The classic gump has a **Modern UI** button.
+- The modern window has a **Classic UI** button.
+
+Switching carries the current session, category and selected page across. The choice is
+remembered **per server** (`UseModernHouseCustomization` in server settings) and is reopened
+the next time you customize a house.
+
+## Modern window
+
+The modern window organizes categories as buttons across the top: **Walls**, **Doors**,
+**Floors**, **Stairs**, **Roofs**, **Miscellaneous** and **System Menu**, plus the **Erase**
+and **Eyedropper** tools.
+
+- **Scrollable item lists** — categories show every available item in scroll areas instead of
+  pages, with a **Back to Categories** button and per-category headers. Art previews are drawn
+  at full size, and hovering an item shows its graphic ID.
+- **Story controls** — a **Go to Story** dropdown jumps between stories, and each story has a
+  visibility dropdown: **Normal**, **Transparent Content**, **Hide Content**,
+  **Transparent Floor**, **Hide Floor**, **Translucent Floor**, or **Hide All**.
+- **Wall window toggle** — walls offer the window toggle option where the server supports it.
+- **Roof placement level** — the Roofs category has `-` / `+` buttons and a label showing the
+  current roof placement level (1–6).
+- **Status bar** — shows components used / maximum, fixtures used / maximum, and the current
+  cost; the counts turn to the danger color when over the limit.
+- **Erase tool** — on supported servers hold `Ctrl` to remove a single stair piece.
+- **Eyedropper** — pick an existing house component to select its graphic.
+
+## Placement and support fixes
+
+From the ClassicUO house-placement update:
+
+- Placement and support validation handle teleporters under walls, lowered and short roofs,
+  story-specific stair collisions, and floors on the entrance step row.
+- Committing a design with a piece flagged as unsupported names the first flagged piece
+  (story and tile from the northwest corner) and still lets the server confirm. Missing house
+  data or invalid plot dimensions block the commit with a message to synchronize and retry.
+- Perimeter guides only show on the active story along edges the selected wall can use, while
+  remaining clickable.
+- First-time floor tile placements on the front steps row persist after sync, and deleting a
+  component on the front steps row sticks instead of reappearing.

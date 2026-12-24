@@ -4,14 +4,32 @@ description: A general outline/guide for the many usages of the Data folder.
 ---
 
 # TazUO Data Folder Guide
-:warning: This was generated with AI and mildly proof read by a real human.
-
 
 ## Overview
 
-The `Data` folder in your TazUO installation contains all user-specific settings, configurations, and saved states. This guide explains what each file does and which ones you may want to backup, copy, or customize.
+The `Data` folder in your TazUO installation contains user-specific settings, configurations,
+caches, and saved character state. This guide explains what each file does, where it lives, and
+which ones you may want to back up, copy, or customize.
 
-**Location**: `Data/` (in the same directory as the TazUO executable)
+**Location:** `Data/` (in the same directory as the TazUO executable)
+
+TazUO stores settings in four scopes:
+
+| Scope | Location | Applies to |
+|---|---|---|
+| **Global** | `Data/` | Every character, account, and server on this install |
+| **Server** | `Data/<ServerName>/` | Every account and character on that server |
+| **Account** | `Data/<ServerName>/<Account>/` | Every character on that account/server |
+| **Character** | `Data/Profiles/<Account>/<Server>/<Character>/` | One character |
+
+Server/account/character folder names are sanitized for the filesystem. The Options window marks
+shared settings with orange `[G]`, `[S]`, and `[A]` badges. Global, server, and account
+`*_settings.json` files reload live in other running clients through a `settings.lock` file in
+the same folder.
+
+> Some important user files are **outside** `Data/`: `settings.json` in the TazUO install folder
+> (server/account/UO path/launch config), `LegionScripts/`, `ExternalImages/`, `Logs/`, saved
+> account passwords under `%APPDATA%/TazUO/`, and loose asset overrides in the UO install folder.
 
 ---
 
@@ -19,180 +37,294 @@ The `Data` folder in your TazUO installation contains all user-specific settings
 
 - [Quick Backup Checklist](#quick-backup-checklist)
 - [Database Files](#database-files)
-- [Configuration Files](#configuration-files)
+- [Shared Settings Files](#shared-settings-files)
+- [Data Root Configuration Files](#data-root-configuration-files)
+- [Server and Account Folders](#server-and-account-folders)
 - [Profile System](#profile-system)
 - [Client Data Files](#client-data-files)
+- [Backups and Corruption Recovery](#backups-and-corruption-recovery)
+- [Asset Overrides and Loose Files](#asset-overrides-and-loose-files)
+- [XmlGumps Folder](#xmlgumps-folder)
 - [File Structure Reference](#file-structure-reference)
+- [Common Scenarios](#common-scenarios)
+- [Troubleshooting](#troubleshooting)
 
 ---
 
 ## Quick Backup Checklist
 
-**Essential Files to Backup** (contains all your settings and character data):
-- `Data/Profiles/` - **All character profiles and settings**
-- `Data/settings.db` - Global application settings
-- `Data/legionvars.db` - Python script persistent variables
-- `Data/items.db` - Item database for search/loot features
+**Essential files to back up:**
+- `Data/Profiles/` — all character profiles and per-character configs
+- `Data/global_settings.json` — machine-wide settings
+- `Data/<ServerName>/server_settings.json` — per-server settings
+- `Data/<ServerName>/<Account>/account_settings.json` — per-account settings
+- `Data/legionvars.db` — script persistent variables (if you use Legion scripting)
+- `settings.json` in the TazUO install folder — account/server/UO path/launch settings (outside `Data`)
 
-**Optional Files to Backup**:
-- `Data/Language.json` - UI language customizations
-- `Data/GridHighlightSettings.json` - Grid highlight property definitions
-- `Data/DiscordSettings.json` - Discord integration settings
-- `Data/lscript.json` - Python scripting configuration
+**Optional files to back up:**
+- `Data/items.db` — item database cache (rebuilds over time)
+- `Data/lscript.json` — script auto-start and script manager settings
+- `Data/language.*.ini` — UI language/customization files
+- `Data/GridHighlightSettings.json` — editable grid-highlight property lists
+- `Data/NameplatePresets/` — shared nameplate presets
+- `Data/XmlGumps/` — custom XML gumps and XML Gump Editor saves
+- `Data/Plugins/` — plugins loaded by `settings.json`
+- `Data/Client/JournalLogs/`, `Screenshots/`, `userMarkers.usr`, marker files and `MapIcons/`
+- `Data/<ServerName>/friends.json`, `TileMarkers.json`, `GraphicReplacementFilters.json`,
+  `SpellVisualRange.json`, `tooltip_overrides.json`, `MapMarkers/`, `MapIcons/`
+- Saved account passwords in `%APPDATA%/TazUO/<server>/<account>/account.password`
 
-**Safe to Skip**:
-- `Data/Client/` - Static game data (regenerated if missing)
-- `Data/*.db.1`, `*.db.2`, `*.db.3` - Automatic backup files
+**Safe to skip:**
+- `Data/Client/` generated static text files and cached map PNGs (`map*_*.png`) — regenerate
+- `Data/Client/lightshaders.txt`, `lights.txt`, `seasons.txt`, `containers.txt` — regenerated when missing
+- `Data/backups/`, `Data/<ServerName>/backups/`, character `backups/` — automatic rotations
+- `Data/corrupt-backups/` and other `corrupt-backups/` — copies kept from failed loads
+- `settings.lock` files in the global/server/account folders — regenerated coordination files
+- `*.db-wal`, `*.db-shm` — SQLite sidecars while the client is running
 
 ---
 
 ## Database Files
 
+All SQLite database files live in `Data/` unless noted. They use WAL mode so multiple clients can
+read/write safely. If a database is corrupt or unusable, TazUO moves it aside to
+`<name>.db.corrupt` and creates a fresh database instead of crashing. If the file is marked
+read-only (cloud sync, backup restore, etc.) the flag is cleared automatically.
+
 ### `settings.db`
-**Purpose**: SQLite database storing global application settings (not character-specific)
+**Purpose:** Legacy SQLite key/value settings store retained for backwards compatibility and
+one-time migrations into the JSON settings files.
 
-**Contains**:
-- Window positions and sizes
-- Global UI preferences
-- Application-level configurations
+Most settings that used to live here now live in `global_settings.json`,
+`server_settings.json`, `account_settings.json`, or per-character files. Some old rows are read
+once during upgrade (for example old global scale, web map journal sizes, UI language, season
+filters, sound filters) and then cleared.
 
-**Backup Priority**: Medium (settings can be reconfigured, but saves time)
-
-**Automatic Backups**: Yes - creates `settings.db.1`, `settings.db.2`, `settings.db.3` automatically
-
-**When to Restore**:
-- Migrating TazUO to a new computer
-- Recovering from corrupted settings
-- Reverting problematic configuration changes
+**Automatic Backups:** Yes — creates `settings.db.1`, `settings.db.2`, `settings.db.3` beside the
+database on startup.
 
 ---
 
 ### `items.db`
-**Purpose**: SQLite database caching item information for fast search and filtering
+**Purpose:** SQLite cache of item information for the Item Database and item search/filtering.
 
-**Contains**:
-- Item IDs, names, and properties seen in-game
-- Used by grid loot system and item search features
-- Built dynamically as you encounter items
+**Contains:** Item graphics/names/properties/custom names observed in-game. Entries older than
+120 days are pruned automatically at startup.
 
-**Backup Priority**: Low (regenerates automatically during gameplay)
+**Backup Priority:** Low (rebuilds as you play).
 
-**Notes**:
-- Deleting this file is safe - it will rebuild as you play
-- Larger file = more comprehensive item database
-- Useful to copy if you want another character to have same item recognition
+**Notes:** Deleting it is safe; it will repopulate. Copying it can preserve seen item data.
 
 ---
 
 ### `legionvars.db`
-**Purpose**: SQLite database storing persistent variables for Python scripts
+**Purpose:** Persistent variables saved by Legion scripts.
 
-**Contains**:
-- Variables saved by scripts using `PersistentVars` API
-- Supports global, server, account, and character scopes
-- Critical for scripts that maintain state between sessions
+**Scopes:** Global, Server, Account, and Character (keyed internally by server/account/character).
 
-**Backup Priority**: High (if you use Python scripting)
+**Backup Priority:** High if you rely on scripts that keep state between sessions.
 
-**Scopes**:
-- **Global**: Shared across all characters and servers
-- **Server**: Shared across all accounts on a specific server
-- **Account**: Shared across all characters on a server/account
-- **Character**: Specific to one character
-
-**When to Restore**:
-- Script data is missing or corrupted
-- Transferring script configurations between installations
-- Recovering script state after reinstallation
+**Notes:** Deleting it resets all persistent script variables. Scripts still run without it if the
+database cannot be opened.
 
 ---
 
-## Configuration Files
+### `friendlies.db`
+**Purpose:** Cached serial→name entries for friendlies seen in party/guild/status/world-map data.
 
-### `Language.json`
-**Purpose**: Customizable UI text and localization strings
+Used so party chat and overhead labels still know members' names when they are out of range,
+on another facet, or relogged.
 
-**Contains**:
-- Button labels, menu text, tooltips
-- Error messages and notifications
-- All user-facing text in modern UI elements
+**Backup Priority:** Low (repopulates as you encounter friendlies).
 
-**Backup Priority**: Low-Medium
+---
 
-**Customization**:
-```json
-{
-  "TazUOWiki": "TazUO Wiki",
-  "TazUODiscord": "TazUO Discord",
-  "CommandGump": "Available Client Commands"
-}
-```
+### `gump_positions.db`
+**Purpose:** Permanently pinned server gump positions for the **Gump Position Manager**, including
+the **Auto Close** flag for each gump.
 
-**Notes**:
-- Auto-regenerates with default values if deleted
-- Edit to create custom translations or modify UI text
-- File is updated automatically when new UI elements are added
+Pinned rows untouched for 120 days are purged at startup.
+
+**Backup Priority:** Medium if you have spent time arranging pinned gumps.
+
+---
+
+## Shared Settings Files
+
+These JSON files are managed by `JsonSave` and support atomic writes, rotating backups, conflict
+handling, and live reload across clients.
+
+### `global_settings.json`
+**Location:** `Data/global_settings.json` (Global scope)
+
+**Purpose:** Machine-wide settings shared by every character and server.
+
+**Contains (examples):** auto-close doors, modern color picker, drag item preview, swap equipped
+items on paperdoll drop, circle of transparency, sound/music volumes and enabled flags, footsteps/
+rain/combat/background audio, filtered sound and music IDs, WASD movement, single-click icon use,
+hide journal timestamp, system chat width, always-show world map markers, skip server select,
+global scale, buff bar font/size, web map journal layout, voted polls, campfire character select,
+UI language, and the crash report opt-out (`SendCrashReports`).
+
+**Notes:** Saves are debounced and announced via `Data/settings.lock`. Other running clients
+reload the file live and print `Global settings were updated by another client.`
+
+### `server_settings.json`
+**Location:** `Data/<ServerName>/server_settings.json` (Server scope)
+
+**Contains:** turn delay, enhanced packets toggle, **Don't reopen corpses that have already been
+opened**, remembered **Modern/Classic House Customization** view, remembered **Modern/Classic
+Bulletin Board** view, and the **Use KR equip packet for swaps** option.
+
+### `account_settings.json`
+**Location:** `Data/<ServerName>/<Account>/account_settings.json` (Account scope)
+
+**Contains:** bandage agent distance, season filter overrides, and per-character last-equipment
+snapshots used by the character-select paperdoll.
+
+### `tooltip_overrides.json`
+**Location:** `Data/tooltip_overrides.json`, `Data/<Server>/tooltip_overrides.json`,
+`Data/<Server>/<Account>/tooltip_overrides.json`, and the character folder.
+
+**Purpose:** Tooltip override rules at all four scopes. More specific scopes win (character >
+account > server > global).
+
+**Backup Priority:** Medium if you maintain custom tooltip rules.
+
+### `backups/` and `settings.lock`
+Every folder containing `JsonSave` files has a `backups/` subfolder holding the last five rotated
+copies (see [Backups and Corruption Recovery](#backups-and-corruption-recovery)). The
+`settings.lock` file in the global, server, and account folders announces shared-settings saves to
+other clients; it can be deleted and will be recreated.
+
+---
+
+## Data Root Configuration Files
+
+### `language.<code>.ini` (UI Language)
+**Example:** `Data/language.EN.ini`, `Data/language.DE.ini`, `Data/language.FR.ini`
+
+**Purpose:** TazUO UI text, tooltips, labels, and messages.
+
+**Notes:**
+- `language.EN.ini` is extracted from the built-in English table on first run.
+- `language.<code>.ini` files in `Data/` are listed in the language selector and are also how
+  custom translations are added.
+- On load, missing keys are added from the built-in English table and unknown keys are removed;
+  existing values you have customized are preserved.
+- Older TazUO versions used `Language.json`; current versions use the `.ini` files.
+
+**Backup Priority:** Low-Medium if you maintain custom translations.
 
 ---
 
 ### `GridHighlightSettings.json`
-**Purpose**: Defines item properties available for grid container highlighting
+**Purpose:** Global definitions of property names/categories offered by the grid highlight rule
+editor.
 
-**Contains**:
-- Property names (e.g., "Damage Increase", "Hit Chance Increase")
-- Resistance types (Physical, Fire, Cold, Poison, Energy)
-- Negative properties (Antique, Brittle, Cursed, etc.)
-- Slayer types (Demon Slayer, Dragon Slayer, etc.)
-- Rarity tiers (Minor Artifact, Legendary Artifact, etc.)
+**Contains:** `Properties` (e.g. `Damage Increase`, `Gargoyles Only`), `Resistances`, `Negatives`,
+`SuperSlayers`, `Slayers`, and `Rarities`.
 
-**Backup Priority**: Low (rarely customized)
+**Notes:** This file does **not** contain your highlight rules. Per-character rules live in
+`grid_highlights.json` in each character profile. Delete `GridHighlightSettings.json` to regenerate
+the default property lists.
 
-**Customization Use Cases**:
-- Adding custom property names for specific shards
-- Removing properties not relevant to your server
-- Organizing properties in a preferred order
-
-**Example Section**:
-```json
-{
-  "Properties": [
-    "Damage Increase",
-    "Hit Chance Increase",
-    "Swing Speed Increase"
-  ],
-  "Slayers": [
-    "Dragon Slayer",
-    "Demon Slayer"
-  ]
-}
-```
-
----
-
-### `DiscordSettings.json`
-**Purpose**: Discord Rich Presence integration configuration
-
-**Contains**:
-- Discord application ID
-- Rich presence settings
-
-**Backup Priority**: Low
-
-**Notes**:
-- Only relevant if using Discord integration
-- Auto-generated if missing
+**Backup Priority:** Low (only if you customized the property lists).
 
 ---
 
 ### `lscript.json`
-**Purpose**: Python scripting system configuration
+**Purpose:** Legion Script Manager global settings.
 
-**Contains**:
-- Script editor settings
-- Script execution preferences
-- Legion scripting system configuration
+**Contains:** global auto-start scripts, per-character auto-start scripts, collapsed script groups,
+and the `DisableModuleCache` toggle.
 
-**Backup Priority**: Low-Medium (if customized)
+**Location:** `Data/lscript.json` (Global scope).
+
+**Backup Priority:** Low-Medium.
+
+---
+
+### `spelldef.json` (optional)
+**Purpose:** Custom spell definitions.
+
+If present in `Data/` or in the UO install directory, spells are loaded from it at startup (the UO
+directory copy is applied second). The client can also write the current spell list to
+`Data/spelldef.json` when exporting spells.
+
+**Backup Priority:** Medium if you maintain custom spell definitions.
+
+---
+
+### `installid`
+**Purpose:** Random anonymous installation GUID used only to group crash reports from the same
+install. It contains no hardware, account, or network information.
+
+Safe to delete; a new ID is generated on next use. Keep it if you want crash reports from this
+install grouped together.
+
+---
+
+### `NameplatePresets/`
+**Purpose:** Shared saved nameplate presets.
+
+One `.json` file per preset, stored under a filename derived from a SHA-256 hash of the preset name
+(the visible preset name is stored inside the JSON). Presets are shared across characters rather
+than saved in `profile.json`.
+
+**Backup Priority:** Medium if you have custom presets.
+
+---
+
+### `XmlGumps/`
+**Location:** `Data/XmlGumps/`
+
+**Purpose:** Custom XML-based UI gumps created by the **XML Gump Editor**, supplied by a server, or
+placed manually.
+
+- One `.xml` file per gump; the filename (without extension) is the gump's name in the Xml Gumps
+  menu.
+- Missing folder is recreated automatically.
+- See [XML Gumps](https://tazuo.org/?q=xml+gumps) for format and editor details.
+
+**Backup Priority:** Low-Medium if you maintain custom gumps.
+
+---
+
+### `Plugins/`
+**Purpose:** DLLs loaded as plugins by the `plugins` entry in `settings.json`.
+
+Plugins are resolved under `Data/Plugins/`. Not created automatically unless needed.
+
+---
+
+## Server and Account Folders
+
+### `Data/<ServerName>/` (Server scope)
+**Files:**
+- `server_settings.json` — see [Shared Settings Files](#shared-settings-files)
+- `friends.json` — friends list shared by all characters on this server (migrated from per-character)
+- `TileMarkers.json` — marked map tiles shared by all characters on this server (migrated from per-character)
+- `SpellVisualRange.json` — spell indicator/visual-range config for this server
+- `GraphicReplacementFilters.json` — graphic replacement filters for this server (migrated from old global `MobileReplacementFilter.json`)
+- `tooltip_overrides.json` — server-scope tooltip overrides
+- `MapMarkers/` — server-specific marker files (the World Map **Import Map File** copies files here)
+- `MapIcons/` — server-specific marker icons
+- `backups/` and `corrupt-backups/` — automatic recovery copies
+- `settings.lock` — live-reload coordination token
+
+**Legacy:** An old server-scoped `Scavenger.json` is copied into every character profile on that
+server once and then removed; new scavenger lists are per character.
+
+### `Data/<ServerName>/<Account>/` (Account scope)
+**Files:**
+- `account_settings.json`
+- `tooltip_overrides.json` — account-scope tooltip overrides
+- `backups/` and `corrupt-backups/`
+- `settings.lock`
+
+**Note:** Saved login passwords are **not** stored in this folder. They are stored encrypted under
+`%APPDATA%/TazUO/<server>/<account>/account.password` when **Save Account** is enabled.
 
 ---
 
@@ -201,251 +333,365 @@ The `Data` folder in your TazUO installation contains all user-specific settings
 ### Directory Structure
 ```
 Data/Profiles/
-├── lastcharacter.json          # Last played character reference
-├── default.json                # Default profile template
-└── [account-name]/
-    └── [server-name]/
-        └── [character-name]/
-              ├── profile.json
-              ├── gumps.xml
-              ├── macros.xml
-              ├── AutoLoot.json
-              ├── grid_containers.json
-              └── ...
+├── lastcharacter.json          # Last played character per account/server
+├── default.json                # Template for new character profiles
+├── macros.xml                  # Optional default macro template for new characters
+└── <account>/
+    └── <server>/
+        └── <character>/
+            ├── profile.json
+            ├── gumps.xml
+            ├── macros.xml
+            ├── hotkeys.json
+            ├── ...
+            ├── backups/
+            ├── corrupt-backups/
+            └── ...
 ```
 
 ### `Profiles/lastcharacter.json`
-**Purpose**: Remembers which character was last played
+**Purpose:** List of last-played character names keyed by account and server.
 
-**Backup Priority**: Low (convenience only)
+**Backup Priority:** Low (convenience only).
 
 ---
 
 ### `Profiles/default.json`
-**Purpose**: Template for new character profiles
+**Purpose:** Template used when a character has no `profile.json` yet.
 
-**Backup Priority**: Medium (if you've customized default settings)
-
-**Use Cases**:
-- Set preferred default settings for all new characters
-- Quickly configure new characters with your preferences
+**Backup Priority:** Medium if you have customized default settings for new characters.
 
 ---
 
-### `Profiles/[account]/[server]/[character]/`
-**Purpose**: Character-specific settings and configurations
-
-**Backup Priority**: **CRITICAL** - This contains all your character customizations
-
-#### Files in `character/` Folder:
-
-##### `profile.json`
-**Contains**:
-- Window positions (paperdoll, skills, containers, etc.)
-- Video settings (resolution, FPS, graphics options)
-- Audio settings (volume, music, sound effects)
-- Macro definitions
-- Game options (tooltip settings, filters, UI preferences)
-- Grid highlight configurations
-- Cooldown bar settings
-- Nameplate preferences
-- Combat and spell settings
-- EnhancedMap connection settings and preferences
-
-**Backup Priority**: **CRITICAL**
-
-**Auto-Backups**: Creates `.bak1`, `.bak2`, `.bak3` automatically
-
-**Notes**:
-- This is the most important file per character
-- Contains EVERYTHING about how your character's client is configured
-- Loss of this file means reconfiguring all settings from scratch
+### `Profiles/macros.xml`
+**Purpose:** Optional default macro template. If present at the `Profiles` root, it is copied into
+a new character's macros when that character has no `macros.xml` yet.
 
 ---
 
-##### `gumps.xml`
-**Contains**:
-- Positions and states of all UI windows
-- Which gumps (UI windows) were open/closed
-- Window anchoring and grouping
+### Character Folder Files
 
-**Backup Priority**: High
+#### `profile.json`
+**Contains:** Main per-character settings — world/interface options, combat/spell options, nameplate
+and world-map settings, speech/journal options, enhanced map connection settings, voice
+recognition settings, and other character-specific preferences. Many large or separately scoped
+features now live in their own files beside it (see below).
 
-**Recovery**: Deleting resets all window positions to defaults
+**Backup Priority:** **CRITICAL**
 
----
-
-##### `macros.xml`
-**Contains**:
-- All macro definitions
-- Keybindings and hotkey assignments
-- Macro sequences and actions
-
-**Backup Priority**: High (if you use custom macros)
-
-**Sharing**: Can copy this file to share macros between characters
+**Backups:** Rotating copies in `backups/profile.json.1` through `.5` (newest in `.1`).
+Unreadable copies are preserved in `corrupt-backups/profile.json.corrupt.<timestamp>-<seq>.bak`.
 
 ---
 
-##### `AutoLoot.json`
-**Contains**:
-- Auto-loot rule configurations
-- Item filters for automatic looting
-- Loot priority settings
+#### `gumps.xml`
+**Contains:** Open/anchored gump and Myra-window state plus saved window positions.
 
-**Backup Priority**: High (if configured)
-
-**Auto-Backups**: Creates `.backup1`, `.backup2`, `.backup3`
+**Backup Priority:** High. Deleting resets window positions/layout.
 
 ---
 
-##### `grid_containers.json`
-**Contains**:
-- Grid container configurations
-- Item highlighting rules per container
-- Grid layout preferences
+#### `macros.xml`
+**Contains:** Macro definitions and macro hotkey assignments.
 
-**Backup Priority**: High (if customized)
-
-**Auto-Backups**: Creates `.backup1`, `.backup2`, `.backup3`
+**Backup Priority:** High if you use custom macros. Safe to copy between characters.
 
 ---
 
-##### `OrganizerConfig.json`
-**Contains**:
-- Item organizer agent configurations
-- Rules for organizing items between containers
+#### `hotkeys.json`
+**Contains:** Central hotkey registry bindings (assigned keys, mouse buttons, mouse wheel, and
+controller buttons) for action bars, counter cells, scripts, screenshots, and built-in hotkeys.
 
-**Backup Priority**: Medium (if configured)
-
-**Auto-Backups**: Creates `.backup1`, `.backup2`, `.backup3`
+**Backup Priority:** High if you customized hotkeys.
 
 ---
 
-##### `journal_filters.json`
-**Contains**:
-- Journal/chat filter rules
-- Message filtering preferences
+#### `infobar.xml`
+**Contains:** Info bar layout and which entries are displayed.
 
-**Backup Priority**: Medium (if customized)
-
-**Auto-Backups**: Creates `.backup1`, `.backup2`, `.backup3`
+**Backup Priority:** Low.
 
 ---
 
-##### `skillsgroups.xml`
-**Contains**:
-- Skill grouping configurations
-- Custom skill organization in skills gump
+#### `nameoverhead.xml`
+**Contains:** Name-overhead options (which items, mobiles, corpses, and notorieties show overhead
+names and related nameplate assignments).
 
-**Backup Priority**: Low-Medium
-
----
-
-##### `TileMarkers.json`
-**Contains**:
-- Map markers and waypoints
-- Custom tile markers placed on the world map
-
-**Backup Priority**: Low-Medium
+**Backup Priority:** Low-Medium.
 
 ---
 
-##### `infobar.xml`
-**Contains**:
-- Info bar configuration
-- Which information to display in the info bar
+#### `skillsgroups.xml`
+**Contains:** Custom skill groups and ordering in the skills gump.
 
-**Backup Priority**: Low
+**Backup Priority:** Low-Medium.
 
 ---
 
-##### `nameoverhead.xml`
-**Contains**:
-- Nameplate/overhead display settings
-- Custom nameplate configurations
+#### `ignore_list.xml`
+**Contains:** Character names on this character's ignore list.
 
-**Backup Priority**: Low-Medium
+**Backup Priority:** Low.
 
 ---
 
-### Character-Specific Data Folders
+#### `AutoLoot.json`
+**Contains:** Named Auto Loot lists, selected list, and entries (graphic/hue/regex/priority/max/
+destination container).
 
-#### `[character-name]/`
+**Backup Priority:** High if configured. Backups go to `backups/AutoLoot.json.1`…`.5`.
 
-##### `friends.json`
-**Contains**:
-- Friends list for this character
+---
 
-**Backup Priority**: Medium
+#### `Scavenger.json`
+**Contains:** Named Scavenger lists and entries for **this character** (per-character since the
+server-wide file was migrated).
 
-**Auto-Backups**: Creates `.backup1`, `.backup2`, `.backup3`
+**Backup Priority:** High if configured. Backups go to `backups/Scavenger.json.1`…`.5`.
+
+---
+
+#### `OrganizerConfig.json`
+**Contains:** Organizer agent configurations (item move rules/rulesets).
+
+**Backup Priority:** Medium if configured. Backups go to `backups/`.
+
+---
+
+#### `BuyAgentConfig.json` / `SellAgentConfig.json`
+**Contains:** Auto Buy Agent and Auto Sell Agent item lists/thresholds.
+
+**Backup Priority:** Medium if configured.
+
+---
+
+#### `journal_filters.json`
+**Contains:** Journal/chat filter strings for this character.
+
+**Backup Priority:** Medium if customized. Backups go to `backups/`.
+
+---
+
+#### `grid_containers.json`
+**Contains:** Per-container grid state: saved container entries, locked slots, custom names/positions
+and saved grid settings. Inactive containers older than 120 days are pruned at load, and locked
+slots absent for 60 days expire.
+
+**Backup Priority:** High if customized.
+
+**Backups:** Creates `grid_containers.json.backup1`, `.backup2`, `.backup3` beside the file.
+Legacy `GridContainers.xml` is migrated automatically.
+
+---
+
+#### `grid_highlights.json`
+**Contains:** Per-character grid highlight rules (migrated out of `profile.json` when first loaded).
+Uses snake_case JSON naming.
+
+**Backup Priority:** High if you built highlight rules. Backups go to `backups/`.
+
+---
+
+#### `grid_container_bands.json`
+**Contains:** Grid band layout configs for **Corpses**, **Backpack**, and **Other** containers,
+plus band padding. Loaded per profile.
+
+**Backup Priority:** Medium if you use grid bands.
+
+---
+
+#### `cooldownbars.json`
+**Contains:** Cooldown bar rules (trigger text, duration, hue, message source, replace/skip options),
+migrated from old in-profile lists.
+
+**Backup Priority:** Medium if customized. Backups go to `backups/`.
+
+---
+
+#### `dress_configs.json`
+**Contains:** Dress Agent configs (outfit names, items, undress bag, KR equip option).
+
+**Backup Priority:** Medium if configured. Backups go to `backups/`.
+
+---
+
+#### `screen_decorations.json`
+**Contains:** Visual effects/overlay and screen-shake configuration (master switches, overlay layers,
+triggers, shake settings). Only created once you save non-default settings.
+
+**Backup Priority:** Medium if you created custom effects. Backups go to `backups/`.
+
+---
+
+#### `tooltip_overrides.json` (character scope)
+**Contains:** Character-specific tooltip override rules. Merged with account/server/global rules
+(character rules win).
+
+**Backup Priority:** Medium if customized.
+
+---
+
+#### `SpellVisualRange.json` (optional per-character override)
+An optional per-character override array is read if present. The normal shared spell indicator
+config lives in `Data/<ServerName>/SpellVisualRange.json`.
 
 ---
 
 ## Client Data Files
 
-**Location**: `Data/Client/`
+**Location:** `Data/Client/`
 
-These files contain static game data definitions that rarely change:
+### Generated/static text files
+These are created with defaults when missing and can be edited to customize client behavior:
 
-### Static Data Files:
-- `cave.txt` - Cave tile definitions
-- `chair.txt` - Chair/furniture tile IDs for sit macro
-- `containers.txt` - Container gump definitions
-- `lightshaders.txt` - Light shader configurations
-- `lights.txt` - Light source definitions
-- `seasons.txt` - Season tile variations
-- `tree.txt` - Tree tile definitions
-- `vegetation.txt` - Vegetation tile definitions
+- `cave.txt` — cave tile IDs used by cave filtering
+- `chair.txt` — chair/furniture tile data for sitting animations
+- `containers.txt` — container gump definitions (open/close sounds, bounds, minimized icon, etc.)
+- `lightshaders.txt` — light shader definitions
+- `lights.txt` — item light source/shader assignments
+- `seasons.txt` — seasonal land/static graphic mappings
+- `tree.txt` — tree tile definitions
+- `vegetation.txt` — vegetation tile definitions
+- `buff.txt` — optional buff icon table override (read if present; built-in defaults used otherwise)
 
-**Backup Priority**: Very Low
+**Backup Priority:** Very Low unless you customized them.
 
-**Notes**:
-- These files are regenerated from embedded resources if missing
-- Safe to delete if corrupted
-- Rarely need customization unless modifying game rendering
+### `MapIcons/`
+Marker icons for the World Map (`*.ico`, `*.cur`, `*.png`, `*.jpg`). Also searched in the UO
+install folder's `MapIcons/` and `Data/<ServerName>/MapIcons/`.
 
-### `Client/JournalLogs/`
-**Purpose**: Game journal/chat logs organized by date
+### Marker and zone files
+Marker files (`*.map`, `*.csv`, `*.xml`, `*.usr`) and zone files (`*.zones.json`) can be placed
+directly in `Data/Client/`, in the UO folder's `MapMarkers/`, or in `Data/<ServerName>/MapMarkers/`.
+`userMarkers.usr` lives in `Data/Client/` and is created automatically.
 
-**Backup Priority**: Low (unless you want to preserve chat history)
+### `JournalLogs/`
+**Purpose:** Saved journal/chat logs when **Save journal to file** is enabled in a profile.
+
+Files are named like `yyyy_MM_dd_HH_mm_ss_<character>_journal.txt`. Only the newest 100 logs are
+kept; older logs are pruned when a new log is created.
+
+### `Screenshots/`
+**Purpose:** Screenshots captured by the screenshot hotkeys and the optional **Take a screenshot on
+death** feature.
+
+Files are named `screenshot_<timestamp>.png` / `death_<timestamp>.png`.
+
+### Map cache PNGs
+World Map textures are cached as `map<index>_<hash>.png` in `Data/Client/`. They are regenerated
+from your map/static files when missing or outdated and are safe to delete (the World Map's **Reset
+Maps Cache** action clears cached PNGs).
+
+### `Data/Client` backup note
+Most of `Data/Client/` regenerates automatically, but `JournalLogs/`, `Screenshots/`,
+`userMarkers.usr`, custom markers/zones, and custom `MapIcons/` may contain data you want to keep.
 
 ---
 
-## Asset Overrides (Loose Files)
+## Backups and Corruption Recovery
 
-TazUO can load loose game assets that add to or override the client's archives, without
-repacking `.mul`/`.uop` files. Place them in the client folder:
+### Rotating backups for `JsonSave` files
+Most JSON configs (`profile.json`, `global_settings.json`, `server_settings.json`,
+`account_settings.json`, `AutoLoot.json`, `Scavenger.json`, `friends.json`, `TileMarkers.json`,
+`grid_highlights.json`, `cooldownbars.json`, `dress_configs.json`, `screen_decorations.json`,
+`journal_filters.json`, `OrganizerConfig.json`, `lscript.json`, `tooltip_overrides.json`,
+`SpellVisualRange.json`, `GraphicReplacementFilters.json`) keep up to five rotated backups in a
+`backups/` subfolder beside the file:
 
-- **Static art** — `Art/Statics/<id>.art` (referenced by the static graphic id).
-- **Land tiles** — `Art/Land/<id>.art` (referenced by the raw land id, a 2024-byte tile).
-- **Gumps** — `Gumps/<id>.gump`.
-- **Sounds** — `Sounds/<id>.wav` (22050 Hz, mono, 16-bit WAV).
+```
+<folder>/backups/profile.json.1   # newest
+<folder>/backups/profile.json.2
+<folder>/backups/profile.json.3
+<folder>/backups/profile.json.4
+<folder>/backups/profile.json.5   # oldest
+```
 
-### `Clilocs.txt`
-**Purpose**: A plain-text cliloc override file placed in the client folder. Each line has a
-cliloc `number`, whitespace, then the text; `#` starts a comment. Use it to add or
-override cliloc strings without editing the `.cliloc` files.
+When the main file is missing/corrupt, TazUO tries the backups newest-first, then falls back to
+defaults. A file written by a newer TazUO build is left untouched and not overwritten.
 
-**Backup Priority**: Low-Medium (if you maintain custom strings)
+### Corrupt-file copies
+When a config file cannot be parsed/loaded, a copy is placed in a `corrupt-backups/` folder beside
+the file, named:
+
+```
+<filename>.corrupt.<UTC yyyyMMdd-HHmmssfff>-<sequence>.bak
+```
+
+Up to 10 copies per file are retained; identical consecutive copies are not duplicated. You are
+notified in-game which file was affected and what fallback was used.
+
+### Other backup layouts
+- `settings.db` — rotated copies `settings.db.1`, `.2`, `.3` beside it at startup.
+- `grid_containers.json` — `grid_containers.json.backup1`, `.backup2`, `.backup3` beside it.
+- SQLite databases — an unusable file is quarantined as `<name>.db.corrupt` and a fresh database is
+  created.
+
+### Shared config conflicts
+For files shared by multiple clients, if another client changes a file on disk after this client
+loaded it, TazUO asks which version to keep instead of silently overwriting. The prompt shows a
+summary, keeps the disk copy by default, and offers **View diff** (HTML report). Choosing **Keep
+session** moves the disk copy into the backups folder first. Shared `*_settings.json` files instead
+reload live across clients (see [Shared Settings Files](#shared-settings-files)).
 
 ---
 
-## XmlGumps Folder
+## Asset Overrides and Loose Files
 
-**Location**: `Data/XmlGumps/`
+### UO install folder overrides
+These are loaded from your **Ultima Online installation directory** (`ultimaonlinedirectory`, not
+the TazUO `Data` folder):
 
-**Purpose**: Custom XML-based UI gumps from servers
+- **Static art** — `Art/Statics/<id>.art` (referenced by static graphic ID)
+- **Land tiles** — `Art/Land/<id>.art` (referenced by raw land ID, 2024-byte tile)
+- **Gumps** — `Gumps/<id>.gump` (IDs up to `0x12000` supported)
+- **Sounds** — `Sounds/<id>.wav` (22050 Hz, mono, 16-bit WAV)
+- **Marker icons/markers** — `MapIcons/`, `MapMarkers/`
+- **Clilocs** — `Clilocs.txt` (one per line: `number` whitespace `text`; `#` comments; overrides/adds
+  cliloc strings without editing `.cliloc` files; numbers above 3,100,000 are free to use)
 
-**Contains**:
-- Server-provided custom UI elements
-- Gumps you create or edit in-game with the **XML Gump Editor**
-- One `.xml` file per gump (the file name is the gump's name in the Xml Gumps menu)
+### `ExternalImages/` (TazUO install folder)
+PNG/BMP replacements placed in the **TazUO executable folder**:
 
-**Backup Priority**: Low
+```
+ExternalImages/
+├── gumps/<id>.png
+├── art/<id>.png
+└── land/<id>.png
+```
 
-See [XML Gumps](https://tazuo.org/?q=xml+gumps) for the file format and the visual editor.
+Decimal or hex filenames are accepted; subfolders are searched recursively. `ExternalImages/` is
+also used for UI images such as `rain.png` and `tazuo.png`. See [PNG Replacer](https://tazuo.org/?q=png+replacer).
+
+### `LegionScripts/` (TazUO install folder)
+Legion script files live outside `Data/` in `LegionScripts/`. The client creates this folder and
+generates helper files (`API.py`, `__builtins__.py`, `_ScriptContext.cs`, `LegionScripts.csproj`)
+as needed.
+
+---
+
+## Other Install-Folder Files
+
+### `settings.json`
+**Location:** TazUO install folder (or the file passed with `-settings`)
+
+**Purpose:** Startup/client configuration: account name and saved password (when Save Account is
+on), server IP/port, UO directory, client version, FPS/window settings, plugins list, driver
+override, and other launch settings.
+
+**Backup Priority:** High. This file is **outside** `Data/` — include it when migrating installs.
+
+### `Logs/`
+**Location:** TazUO install folder
+
+**Contains:** `Logs/crash.txt` and `Logs/Network/packets.log` (when packet logging is used). HTML
+crash reports are written to the system temporary folder and opened in your browser.
+
+**Backup Priority:** Low (useful when reporting a crash).
+
+### Saved account passwords
+When **Save Account** is enabled, encrypted passwords are stored outside the game folder under
+`%APPDATA%/TazUO/<server>/<account>/account.password` (Linux: the equivalent application-data
+directory). Copy them separately if you want saved passwords on a new machine.
 
 ---
 
@@ -453,54 +699,93 @@ See [XML Gumps](https://tazuo.org/?q=xml+gumps) for the file format and the visu
 
 ```
 Data/
-├── settings.db              # Global settings database
-├── global_settings.json     # Machine-wide settings (WASD movement, circle of transparency, sound/music, etc.)
-├── items.db                 # Item database cache
-├── legionvars.db           # Script persistent variables
-├── Language.json            # UI text/localization
-├── GridHighlightSettings.json  # Grid highlight properties
-├── DiscordSettings.json     # Discord integration
-├── lscript.json            # Script configuration
+├── global_settings.json          # Machine-wide settings (Global scope)
+├── settings.db (+ .1 .2 .3)      # Legacy SQLite settings / migrations
+├── items.db                      # Item database cache
+├── legionvars.db                 # Legion script persistent vars
+├── friendlies.db                 # Cached friendly names for party/guild/party chat
+├── gump_positions.db             # Pinned gump positions + Auto Close flags
+├── lscript.json                  # Legion script manager settings
+├── GridHighlightSettings.json    # Grid highlight property definitions
+├── spelldef.json                 # Optional custom spell definitions
+├── installid                     # Anonymous crash-report install ID
+├── language.EN.ini               # Default UI language (other language.XX.ini files)
+├── language.XX.ini
+├── settings.lock                 # Global shared-settings notification token
+├── backups/                      # Rotating backups for Data/*.json saves
+├── corrupt-backups/              # Copies of failed config loads
 │
-├── [ServerName]/
-│   ├── server_settings.json     # Per-server settings (e.g. turn delay)
-│   └── [Account]/
-│       └── account_settings.json # Per-account settings (e.g. bandage distance)
+├── NameplatePresets/             # Shared saved nameplate presets
+├── XmlGumps/                     # Custom XML gumps
+├── Plugins/                      # Plugin DLLs
+│
+├── <ServerName>/                 # Server scope
+│   ├── server_settings.json
+│   ├── friends.json
+│   ├── TileMarkers.json
+│   ├── SpellVisualRange.json
+│   ├── GraphicReplacementFilters.json
+│   ├── tooltip_overrides.json
+│   ├── settings.lock
+│   ├── backups/
+│   ├── corrupt-backups/
+│   ├── MapMarkers/
+│   ├── MapIcons/
+│   └── <Account>/                # Account scope
+│       ├── account_settings.json
+│       ├── tooltip_overrides.json
+│       ├── settings.lock
+│       ├── backups/
+│       └── corrupt-backups/
 │
 ├── Profiles/
 │   ├── lastcharacter.json
 │   ├── default.json
-│   └── [account]/
-│       └── [server]/
-│           └── [character]/
-│               ├── friends.json
-│               ├── profile.json         # CRITICAL
+│   ├── macros.xml                # Optional default macro template
+│   └── <Account>/
+│       └── <Server>/
+│           └── <Character>/
+│               ├── profile.json
 │               ├── gumps.xml
 │               ├── macros.xml
+│               ├── hotkeys.json
 │               ├── infobar.xml
 │               ├── nameoverhead.xml
 │               ├── skillsgroups.xml
+│               ├── ignore_list.xml
 │               ├── AutoLoot.json
-│               ├── grid_containers.json
+│               ├── Scavenger.json
 │               ├── OrganizerConfig.json
+│               ├── BuyAgentConfig.json
+│               ├── SellAgentConfig.json
 │               ├── journal_filters.json
-│               ├── hotkeys.json
-│               └── TileMarkers.json
+│               ├── grid_containers.json (+ .backup1 .backup2 .backup3)
+│               ├── grid_highlights.json
+│               ├── grid_container_bands.json
+│               ├── cooldownbars.json
+│               ├── dress_configs.json
+│               ├── screen_decorations.json
+│               ├── tooltip_overrides.json
+│               ├── SpellVisualRange.json  # optional per-character override
+│               ├── backups/
+│               └── corrupt-backups/
 │
-├── Client/
-│   ├── cave.txt
-│   ├── chair.txt
-│   ├── containers.txt
-│   ├── lightshaders.txt
-│   ├── lights.txt
-│   ├── seasons.txt
-│   ├── tree.txt
-│   ├── vegetation.txt
-│   └── JournalLogs/
-│       └── [date-based logs]
-│
-└── XmlGumps/
-    └── [server-provided gumps]
+└── Client/
+    ├── cave.txt
+    ├── chair.txt
+    ├── containers.txt
+    ├── lightshaders.txt
+    ├── lights.txt
+    ├── seasons.txt
+    ├── tree.txt
+    ├── vegetation.txt
+    ├── buff.txt                  # optional override
+    ├── userMarkers.usr
+    ├── map<index>_<hash>.png     # cached world map PNGs (regenerated)
+    ├── MapIcons/
+    ├── *.map / *.csv / *.xml / *.zones.json  # optional global markers/zones
+    ├── JournalLogs/
+    └── Screenshots/
 ```
 
 ---
@@ -508,90 +793,110 @@ Data/
 ## Common Scenarios
 
 ### Backing Up Before Major Changes
-**Recommended to backup**:
-- `Data/Profiles/` (entire folder)
-- `Data/settings.db`
-- `Data/legionvars.db` (if using scripts)
+Back up `Data/Profiles/`, `Data/global_settings.json`, server/account `*_settings.json`,
+`Data/legionvars.db`, and the install-folder `settings.json`. Copy `Data/NameplatePresets/`,
+`Data/XmlGumps/`, and any custom `Data/Client/` marker/icon files if you use them.
 
-### Migrating to New Computer
-**Copy these**:
-- `Data/Profiles/` (entire folder)
-- `Data/settings.db`
-- `Data/legionvars.db`
-- `Data/Language.json` (if customized)
-- `Data/GridHighlightSettings.json` (if customized)
+### Migrating to a New Computer
+Copy:
+- `Data/` (at minimum `Profiles/`, shared settings JSON, databases, language files, presets,
+  custom gumps, markers/icons)
+- `settings.json` from the TazUO install folder
+- `LegionScripts/` if you have scripts
+- `%APPDATA%/TazUO/` if you want saved account passwords
+- `ExternalImages/` if you use PNG replacements
 
-### Sharing Configuration with Friend
-**For same settings across characters**:
-- `Data/Profiles/[account]/[server]/[character]/profile.json`
-- Adjust paths as needed, some settings are server/character specific
+### Sharing Configuration with a Friend
+- Full character settings: `Data/Profiles/<account>/<server>/<character>/profile.json`
+- Macros only: `macros.xml`
+- Hotkeys only: `hotkeys.json`
+- Auto-loot: `AutoLoot.json`; Scavenger: `Scavenger.json`
+- Grid highlights: `grid_highlights.json`
+- Tooltip overrides: `tooltip_overrides.json` (check which scope folder it came from)
+- Shared presets: files in `Data/NameplatePresets/`
 
-**For sharing macros only**:
-- `Data/Profiles/[account]/[server]/[character]/macros.xml`
-
-**For sharing auto-loot rules**:
-- `Data/Profiles/[account]/[server]/[character]/AutoLoot.json`
+Remember that some options now live in `global_settings.json`, `server_settings.json`, or
+`account_settings.json`, and server/account/character paths are specific to that server.
 
 ### Recovering from Corruption
-1. Check for automatic backups (`.bak1`, `.bak2`, `.bak3`, `.backup1`, etc.)
-2. Restore most recent backup by renaming (remove `.bak1` suffix)
-3. If no backups available, delete the corrupted file to regenerate defaults
+1. Check the file's `backups/` folder for `<filename>.1`…`.5` (`.1` is newest) or the bespoke
+   backups listed above (`settings.db.1`…`.3`, `grid_containers.json.backup1`…`.3`).
+2. Check `corrupt-backups/` for the failed copy's exact contents (`.corrupt.<timestamp>-<seq>.bak`).
+3. Restore by copying the backup over the original filename.
+4. For SQLite files, if `<name>.db.corrupt` exists, the original was unusable and a fresh database
+   was already created; copy the `.corrupt` file aside for inspection or restore a backup if you
+   have one.
+5. If no backups exist, deleting a corrupted config file regenerates defaults for most settings.
 
 ### Testing Experimental Settings
-1. Create backup of relevant files first
-2. Make changes
-3. If issues occur, restore from backup
+Copy the relevant files/folders first, make changes, then restore from the backup if needed.
+
+### Running Multiple Clients
+Global/server/account `*_settings.json` changes reload live in other clients. For other shared
+config files, TazUO shows a conflict prompt if another client changed the file since it loaded.
+Keep one `Data` folder per independent install if you want completely isolated settings.
+
+### Full Reset vs Character Reset
+- **Delete one character's folder** under `Data/Profiles/<account>/<server>/<character>/` to reset
+  that character only.
+- **Delete `Data/`** to reset profiles, shared settings, caches, and databases (it will regenerate);
+  `settings.json` outside `Data/` keeps your login/server/UO path config.
+- **Delete both `Data/` and `settings.json`** for a completely fresh setup.
 
 ---
 
 ## Tips and Best Practices
 
-1. **Regular Backups**: Copy `Data/Profiles/` folder regularly if you heavily customize settings
-
-2. **Cloud Storage**: Consider placing `Data/Profiles/` in cloud storage (Dropbox, Google Drive, etc.) for automatic backups
-
-3. **Version Control**: Advanced users can use Git to track changes to configuration files
-
-4. **Multiple Characters**: Each character has separate settings, but you can copy settings files inside character folders to copy settings over
-
-5. **Automatic Backups**: TazUO creates automatic backups for most critical files (look for `.bak1`, `.bak2`, `.bak3`, `.backup1`, `.backup2`, `.backup3`)
-
-6. **Fresh Start**: To reset everything to defaults, delete the `Data/` folder and restart TazUO (it will regenerate with defaults)
-
-7. **Per-Setting Reset**: Delete individual files to reset just those settings (e.g., delete `macros.xml` to reset only macros)
+1. **Regular Backups:** Copy `Data/Profiles/` and shared settings files regularly if you heavily
+   customize settings.
+2. **Backups Are Automatic (Mostly):** Look for `backups/`, `corrupt-backups/`, `settings.db.*`, and
+   `grid_containers.json.backup*`.
+3. **Cloud Storage:** You can sync `Data/Profiles/`, but avoid having two running clients edit the
+   same profile simultaneously and pause syncing while the game is running to avoid file locks.
+4. **Multiple Characters:** Each character has its own profile folder. Server-shared data
+   (`friends.json`, `TileMarkers.json`, `server_settings.json`, etc.) is shared on purpose.
+5. **Don't Edit SQLite While Running:** Close the client before manually copying or repairing `.db`
+   files; SQLite also keeps `-wal`/`-shm` sidecar files while open.
+6. **Respect Scopes:** Check whether an option is `[G]`/`[S]`/`[A]` in the Options window before
+   hunting for it in `profile.json`.
+7. **Keep `settings.json` With Your Backup:** It is outside `Data/` and is needed to log back in
+   with the same server/account/UO path setup.
 
 ---
 
 ## Troubleshooting
 
 ### Settings Not Saving
-- Check file permissions on `Data/` folder
-- Ensure TazUO has write access
-- Look for error messages in logs
+- Check write permissions on `Data/` and its subfolders
+- Ensure no other process has locked the file
+- Check `settings.lock`/filesystem permissions for shared settings
+- Look in `Logs/` and the in-game log for errors
 
-### Lost Macros/Settings After Update
-- Check automatic backup files (`.bak1`, `.bak2`, `.bak3`)
-- Restore from backup by renaming
+### Lost Macros/Settings After an Update or Crash
+- Check `Data/Profiles/<account>/<server>/<character>/backups/<filename>.1` (or `.2`…`.5`)
+- Check `corrupt-backups/` for the exact failed copy
+- For `grid_containers.json`, check `.backup1`…`.backup3`
+- For `settings.db`, check `settings.db.1`…`.3`
+- Restore by copying the backup back to the original filename
 
 ### Corrupted Database
-- Delete the `.db` file to regenerate
-- For `items.db`: Safe to delete (rebuilds automatically)
-- For `settings.db`: Use backup or reconfigure
-- For `legionvars.db`: Restore from backup if you have script data
+- A `.db.corrupt` file next to the database means the client quarantined an unusable database and
+  created a fresh one automatically
+- `items.db`: safe to delete; rebuilds as you play
+- `legionvars.db`: restore a backup if you have script data; deleting resets script variables
+- `friendlies.db`: safe to delete; repopulates
+- `gump_positions.db`: restore a backup or reconfigure pinned gumps
 
 ### Profile Not Loading
-- Verify folder structure matches: `Profiles/[account]/[server]/[character]/`
-- Check that `profile.json` is valid JSON (use JSON validator)
-- Try using automatic backup: `profile.json.bak1`
+- Verify structure: `Data/Profiles/<account>/<server>/<character>/`
+- Validate `profile.json` with a JSON validator
+- Restore `backups/profile.json.1` if the main file is invalid
+- Check `corrupt-backups/` for the unreadable copy and the in-game notice for which fallback was used
 
----
+### "Database disk image is malformed" / Database Errors
+Close the client, back up the `.db` file (and any `.db-wal`/`.db-shm` sidecars), then let the
+client quarantine and recreate it, or restore a backup if available.
 
-## Summary
-
-**Most Important to Backup**:
-1. `Data/Profiles/` - All character settings
-2. `Data/legionvars.db` - Script data (if using scripts)
-
-**Everything Else**: Either regenerates automatically or is less critical
-
-**Best Practice**: Periodically backup the entire `Data/` folder for complete peace of mind
+### Login Config / Server Info Missing
+Check `settings.json` in the TazUO install folder (not `Data/`). If you moved installs, copy it over
+or re-enter your server/UO path/account details.

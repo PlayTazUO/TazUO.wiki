@@ -16,9 +16,9 @@ description: TazUO has a build in, powerful auto loot option.
  - Autoloot Human corpses `Will autoloot human corpses, warning it might not check for criminal flagging`
  - Set Grab Bag `Target a container within your backpack to keep the autoloot or scavenger items inside`
  - Export/Import Json `Share your config with a friend or let them do the job`
- - Import from Character `If a existing character already has an autoloot config, you will be able to choose it`
- - Add Entry `Manual add any item`
- - Target Item to add `This option will prompt a target to choose an item`
+ - Import from Character `Searchable dropdown in the action row listing other characters on the server with their entry counts; picking one imports their list immediately`
+ - Add Manual Entry `Opens its own dialog to enter a name, graphic, hue, optional regex, and max amount. Entries that filter nothing (any graphic, any hue, no regex) prompt for confirmation first; cancelling keeps the form filled in`
+ - Target Item to add `This option will prompt a target to choose an item (also warns before adding an entry that would match every item)`
  - Max amount per entry `A "Max" column and input on each entry — the maximum number of matching items to keep in the destination container when looting that entry. It counts items already in the destination and only moves what's needed. `0` = no limit (loot everything).`
  - Corpse retry delay `How long (in ms, 0-300000) to wait before retrying a recently-looted corpse. Previously a fixed 5000ms.`
  - Disable corpse retry `Turn off retrying corpses entirely if you don't want auto loot to re-check corpses`

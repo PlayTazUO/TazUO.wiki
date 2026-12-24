@@ -17,6 +17,8 @@ You can also check out our new [Website / documentation](https://TazUO.org)
 Recently added features and tools:
 - [Action Bars](https://tazuo.org/?q=action+bars)
 - [Enhanced Map](https://tazuo.org/?q=enhanced+map)
+- [House Customization](https://tazuo.org/?q=house+customization)
+- [Bulletin Board](https://tazuo.org/?q=bulletin+board)
 - [XML Gumps & Visual Editor](https://tazuo.org/?q=xml+gumps)
 - [Visual Effects & Overlays](https://tazuo.org/?q=visual+effects)
 - [Polls](https://tazuo.org/?q=polls)

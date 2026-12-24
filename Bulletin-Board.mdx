@@ -1,0 +1,31 @@
+---
+title: Bulletin Board
+description: TazUO's alternative modern bulletin board window for reading, replying to and posting board messages.
+---
+
+# Bulletin Board
+
+Server bulletin boards can be shown as the classic gump or as an alternative modern **Myra
+window**. Both views share the same loaded message list, so switching between them does not
+ask the server for the list again.
+
+## Switching views
+
+- The classic board gump has a **Modern UI** button.
+- The modern window has a **Classic UI** button.
+
+The choice is remembered **per server** (`UseModernBulletinBoard` in server settings) and is
+reopened the next time you use a bulletin board on that server.
+
+## Modern window
+
+- **Message list** — a scrollable list of loaded messages (poster, subject and date). Click a
+  message to open it. An empty board shows **No messages**.
+- **New Post** — opens the compose window with title and body fields and a **Post** button.
+- **Message windows** — show the author, date, subject and body in a read-only text area.
+  - Incoming messages offer **Reply** (opens a compose window pre-filled with `RE: <subject>`).
+  - Your own messages offer **Remove**.
+  - Compose/reply windows offer **Post**.
+- **Live updates** — messages added or removed by the server update the open board; messages
+  deleted on the server are removed from open boards and any open read/compose windows for
+  that message are closed.

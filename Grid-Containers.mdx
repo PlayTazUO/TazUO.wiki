@@ -19,6 +19,7 @@ The main reason for this version of ClassicUO!
 * Target the background of the gump to target the corpse or container
 * Drop an item onto a **minimized** container's background to drop it inside (the label shows the item count)
 * Reopening an already-open but minimized container **restores it and brings it to the front**
+* Highlight low-contrast items in both grid and original containers (under `Options>Containers>General`)
 * More small QOL features not listed here
 
 ### Resizable
@@ -105,9 +106,11 @@ open when you close one of them.
 
 ***
 
-An optional setting highlights items that are hard to see against the grid background
-(low contrast). You can choose the highlight style — **Border**, **Spotlight**, or
-**Full** (a full-cell color wash) — in `Options>Containers>Grid Containers`.
+An optional setting highlights items that are hard to see against their container background
+(low contrast), drawing the highlight behind the item. It works in both **grid and original
+containers**, so it lives with the general container options under
+`Options>Containers>General`. You can choose the highlight style — **Border**, **Spotlight**,
+or **Full** (a full-cell color wash) — and the minimum contrast threshold.
 
 ### Container style
 
@@ -156,6 +159,14 @@ are saved per character in `grid_container_bands.json` (first matching band wins
 
 The grid container sort menu has a **Sort by Layer** option, ordering items by their
 equipment layer (using graphic and hue as tiebreakers when layers match).
+
+### Sort by Weight
+
+***
+
+The sort menu also has a **Sort by Weight** option, ordering items **heaviest first** (using
+graphic and hue as tiebreakers). Items whose weight is not known yet go last; with always-on
+sorting, the container re-sorts as item property/weight data arrives.
 
 ### Target the container itself
 

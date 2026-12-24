@@ -122,7 +122,7 @@ Marker loading is fault-tolerant:
 - User markers are saved to `Data/Client/userMarkers.usr`
 - Default color: Blue
 - Default zoom level: 3
-- **Markers Manager**: Open the dedicated UI for managing all markers. It can edit both `.usr` and **`.csv`** marker files, and supports per-row checkboxes, **bulk delete**, and **bulk move** of markers between files.
+- **Markers Manager**: Open the dedicated UI for managing all markers. It can edit both `.usr` and **`.csv`** marker files, and supports per-row checkboxes, **bulk delete**, and **bulk move** of markers between files. On UOAM `.map` tabs it also has a **Convert to correct .map format** button to fix files whose facet field was hand-edited while older TazUO versions read it as a direct map index (see [Map Files](https://tazuo.org/?q=map+files)).
 - **Scripting API**: Add/remove markers programmatically
   ```
   AddUserMarker(name, x, y, mapId, color)
@@ -215,14 +215,21 @@ players on the shared map are drawn as dots on the World Map — **cyan** alive,
 poisoned, **gray** dead, **dark gray** on another map. Their names follow the **Show Group
 Name** option, and optional HP/stamina/mana bars sit under their names.
 
-Alerts sent by other players are drawn as red labelled markers. To send your own, right-click
-the map where you want it and choose **Send Alert**, then pick a preset (**Warning**,
-**Danger**, **Treasure**, **Meet here**), **New alert...**, or the last-used label. Alerts
-last about 8 seconds and are also shown in-world when the EnhancedMap **Show in-world
-overlay** option is enabled.
+A connected session is marked with a green `[E.M]` next to the coordinates in the map's
+top-left corner. Alerts sent by other players are drawn as red labelled markers. To send your
+own, right-click the map where you want it and choose **Send Alert**, then pick a preset
+(**Warning**, **Danger**, **Treasure**, **Meet here**), **New alert...**, or the last-used
+label. Alerts last about 8 seconds and are also shown in-world when the EnhancedMap **Show
+in-world overlay** option is enabled.
 
-Right-click -> **EnhancedMap settings** opens the connection settings (address, port,
-username/password, sharing, overlay and world-map bars).
+When a remote player enters **panic mode**, the world map flashes red for one second and draws
+a red line from you to that player while you are on the same map. Use the **Toggle Self Panic**
+[macro](https://tazuo.org/?q=custom+macros) to broadcast your own panic state to other players.
+
+Right-click -> **EnhancedMap chat** opens the room chat window (rolling log, input to send,
+Clear button, connection status). Right-click -> **EnhancedMap settings** opens the connection
+settings (address, port, username/password, sharing, overlay and world-map bars), including a
+live connection status line (`Connected`, `Connecting...` or `Not connected`).
 
 ## Context Menu Options
 
@@ -253,6 +260,8 @@ Access the context menu by right-clicking on the World Map (without holding Ctrl
 - Show Your Healthbar
 - Show Group Name
 - Show Group Healthbar
+- Hide names outside the map view (off by default) — hides names for players and members
+  pinned at the map edge
 
 ### Map Options
 - Go to Location
@@ -266,6 +275,8 @@ Access the context menu by right-clicking on the World Map (without holding Ctrl
 - Show Party Members
 - Show my Corpse
 - Show Mobiles
+- Only show players on the same map as you (off by default) — hides party, guild and
+  EnhancedMap players on other facets instead of showing them as edge-pinned gray dots
 - Show Houses/Boats
 - Show resurrection waypoints
 - Show Your Coordinates
@@ -284,6 +295,7 @@ Access the context menu by right-clicking on the World Map (without holding Ctrl
 
 ### EnhancedMap
 - EnhancedMap settings
+- EnhancedMap chat
 - Send Alert (when connected) — Warning, Danger, Treasure, Meet here, New alert..., last used label
 
 ### Utilities

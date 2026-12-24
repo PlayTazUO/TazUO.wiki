@@ -26,6 +26,7 @@ You will need to create a few directories in your TazUO folder:
 ## File naming and formats
 - **Formats**: `.png` and `.bmp` (24-bit and 32-bit BMP) are both supported.
 - **Filenames**: either decimal (`83.png`) or hex (`0x53.png`) graphic IDs are accepted.
+  Gump IDs above `0xFFFF` (up to `0x12000`, as used by custom shards/UOFiddler) are supported.
 - **Subfolders**: images are found recursively, so you can organize files into
   subfolders under `gumps/` or `art/` instead of keeping everything in one flat folder.
 - A missing or unreadable image (bad format, corrupt file, etc.) is skipped with a

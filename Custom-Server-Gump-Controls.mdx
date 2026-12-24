@@ -4,13 +4,45 @@ description: These are custom gump controls that TazUO supports for creating cus
 ---
 
 # Custom server gump controls
-TazUO has added for now one additional html gump control that you can use, we are open to adding more.
+TazUO has added several extra gump commands and control extensions that you can use, we are open to adding more.
 
 Most of these are intended for ServUO, if you use another server software you will need to create your own. The main thing is sending ascii text in the proper order with supported values.
 
 ## htmlgump border support
 The standard `htmlgump` command now accepts an optional 9th parameter — set it to `1` to
 render the text with a black border/outline style: `{ htmlgump x y width height textid hasboundbox hasscrollbar 1 }`.
+
+## Hitbox buttons: `{ hitbox ... }`
+`{ hitbox x y width height action param buttonID }` adds an invisible button that draws
+nothing but accepts clicks across its rectangle. `action` is `0` to switch to page
+`param`, or any other value to send a button activation with `buttonID`. It is added in
+command order, so place it after other controls to sit on top of them for hit testing.
+
+## Clickable controls: `{ onclick ... }`
+`{ onclick buttonID type param }` makes the **previously sent control** behave like a button,
+so server gump art (including HTML controls) can be clickable without covering it with a
+separate button. `type` is `0` to switch to page `param`, or any other value to send a button
+activation with `buttonID`. The control is raised to high click priority and starts accepting
+mouse input if it did not already.
+
+## Long text fields: `longtext` / `longtextlines`
+Gump responses are no longer forcibly truncated to 239 characters by the packet writer.
+Servers can opt a `textentrylimited` field into a larger single-line/multiline editor by
+appending a mode and character limit (240–4096):
+
+```
+{ textentrylimited x y width height hue index id size longtext 2048 }
+{ textentrylimited x y width height hue index id size longtextlines 4096 }
+```
+
+- `longtext` normalizes line breaks/pasted text to spaces.
+- `longtextlines` preserves line breaks (use only when the server accepts LF in the field).
+- An optional third value after the limit is the number of fallback `textentrylimited`
+  controls (`1`–`16`) supplied for older clients; TazUO collapses them into one editor and
+  replies once under the last control's ID.
+- Unsupported characters or exceeding the limit cancel the edit with a message. If the whole
+  response would exceed the packet's 16-bit length, the client prints `Response too long.
+  Shorten the text before submitting.` and keeps the gump open.
 
 ## Map Area
 Packet text: `maparea x y w h mapindex mapx mapy mapendingx mapendingy` (For a class you can use in your server see below)

@@ -24,6 +24,23 @@ much faster.
 - **Per-window help buttons** — windows built on the shared resizable Myra window can carry a
   help button that opens a formatted topic or a URL (the XML Gump Editor uses this for its
   text-replacement tag reference).
+- **Setting scope badges** — settings stored in shared files show a small orange badge beside
+  them so you can tell where each value is saved (see [Setting scope badges](#setting-scope-badges)).
+
+## Setting scope badges
+
+Most options are saved per character in your profile. Settings backed by shared files show a
+small orange marker beside the label, with a tooltip explaining the scope:
+
+| Badge | Scope | Saved in |
+|---|---|---|
+| `[G]` | Global — shared across all characters and servers | `Data/global_settings.json` |
+| `[S]` | Server — shared across all characters on this server | `Data/<Server>/server_settings.json` |
+| `[A]` | Account — shared across all characters on this account | `Data/<Server>/<Account>/account_settings.json` |
+
+When another running client saves one of these shared files, live clients reload it
+automatically and notify you. See [Notable Options](https://tazuo.org/?q=notable+options) for
+which settings live in each scope.
 
 ## Search results
 

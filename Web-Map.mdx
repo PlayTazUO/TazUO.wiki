@@ -13,10 +13,11 @@ Right click your **World Map**, scroll down and select Open Web Map. (You can al
 - **Marker search**: A search box filters the displayed markers by name — markers that don't match are hidden, and clearing the search restores them all.
 - **Marker icons**: The web map renders the actual marker **icon images** (served from disk), not just colored circles. Use the **Icons** toggle to switch between showing icons and plain circles.
 - **Go to location**: A text input (accepting raw map coordinates like `1639, 1532` or sextant coordinates like `100o25'S, 40o04'E`) sets your in-game Go-To location remotely from the browser, the same as the World Map's "Go to location" option.
+- **Multi-client support**: A client that cannot bind the web map port (because another client is already hosting it on that port) joins the existing server and adds its own character rather than failing on the busy port. If the hosting client disconnects, a joined client takes over hosting automatically.
+- **Per-client browser views**: Each browser tab shows the client that opened it — its own character, facet, markers and mobiles — instead of the hosting client's. One client changing facet no longer changes the other tabs. A joined client's browser shows a notice banner and hides the host's journal.
 
 ## Limitations
-- Currently the web map opens on port 8088, this will be configurable later.
-- Can only view one character from your PC at a time, currently no way to connect to multiple clients on a single map.
+- The web map listens on port 8088 by default (configurable per profile as `WebMapServerPort`).
 
 ## Media
 <img width="411" height="664" alt="image" src="https://github.com/user-attachments/assets/8e47ba1d-2f83-4de6-933d-e107994378f7" />  

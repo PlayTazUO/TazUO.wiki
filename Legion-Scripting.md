@@ -36,6 +36,20 @@ list scrolls.
 
 ## Recent API additions
 
+- `ApiUiGumpPic.Graphic` is now a `uint` (gump IDs above `0xFFFF` up to `0x12000` are
+  supported for custom shards).
+- `API.GetClientGumps(typeFilter)` — lists currently open **client-side** gumps as wrapped gump
+  objects. The optional `typeFilter` is a case-insensitive partial match against the gump's type
+  name (e.g. `"WorldMap"`), and each wrapped gump has `GetGumpType()` returning the underlying
+  runtime type name such as `"WorldMapGump"`. Server-side gumps still come from
+  `API.GetServerGumps()`.
+- Item and mobile wrappers compare by **serial**: `item1 == item2` is true when both refer to the
+  same in-world object even if obtained from separate API calls, and wrappers can be used as
+  `set`/`dict` keys. `is` still checks whether they are the same Python object.
+- `API.EquipItem(serial, kr=False)`, `API.ClearLeftHand(kr=False)` and
+  `API.ClearRightHand(kr=False)` gained an optional `kr` parameter that uses the faster KR
+  equip/unequip packet instead of the normal pickup/drop sequence (not supported on every
+  server).
 - `API.GetWindowTitle()` and `API.SetWindowTitle(title)` — read and set the game window's title
   bar text. The getter omits the TazUO name/version suffix; passing `None`/`""` restores the
   default title, and the suffix is still appended automatically. If title bar stats are enabled,
@@ -160,6 +174,50 @@ list scrolls.
 - `ApiItem.GetContainerGump()` — now reliably finds the container window for a **ground**
   item whose overhead name is also showing (previously the name-overhead gump could be
   returned instead of the container window).
+
+## Graceful script shutdown
+
+Stopping a script is graceful before the hard teardown:
+
+- `API.StopRequested` becomes true while an `OnStop` callback runs and stays true afterwards.
+  Main-thread APIs such as `API.SysMsg` keep working inside `OnStop`, `with` and `try-finally`
+  cleanup. The main-thread cancellation token is only cancelled when the script is actually
+  torn down.
+- `API.Pause` and blocking API waits abort when the stop grace period ends (up to 5 seconds)
+  rather than immediately on the stop request, so cleanup can still use the API during the
+  grace window. `API.Pause` raises `OperationCanceledException` when the script is stopping
+  and `ArgumentOutOfRangeException` for a negative duration.
+- `API.WaitForTarget` and `API.WaitForGump` return `false` when a script stop aborts the wait
+  (they still return `true` when the target/gump is present).
+- `item.NameAndProps(wait=True)` and mobile property waits abort when the script stops instead
+  of blocking for the full property timeout.
+- Exceptions raised by script callbacks propagate to the script runner, so cleanup still runs
+  and C# callback errors report the original exception instead of a reflection wrapper.
+- Script teardown is robust if the script thread exits on its own during the detach grace
+  period or if a cleanup step fails, so a stopped script is not left stuck as a running entry
+  that cannot be restarted.
+
+## Script Constants Editor
+
+The Script Manager's script menu has **Edit Constants**, a window for retuning a script's
+constants without opening the script editor. It analyzes the file off the UI thread and shows
+a table with **Scope**, **Ln:Col**, **Constant**, **Value**, **Comments** and **Checked**
+columns.
+
+- Supports **Python** (uppercase assignments) and **C#** (`const` declarations and uppercase
+  fields). An empty-state hint explains what each language looks for.
+- Edit values inline; each edit replaces only the initializer, so declarations keep their type,
+  modifiers and trailing comments. Type-checked rows say what kind of value is expected, while
+  untyped rows warn that nothing checks the value. List values open a small element editor
+  (Add Element / Remove) instead of a raw text field, and multi-line values are locked with a
+  hint to edit them in the script itself.
+- Filter constants by name, value or comments. **Include local constants** (off by default)
+  also shows values set inside functions, which are often working values rather than settings.
+- **Refresh** reloads from the file (discarding edits); **Save** writes changes back. If the
+  file changes on disk while the window is open, unsaved changes are dropped with a notice.
+- Saving warns about invalid values and about edits on constants hidden by the current filter,
+  and notes when the script is running (a running script keeps the values it started with, so
+  restart it to apply changes).
 
 ## Script warnings
 

@@ -53,13 +53,35 @@ Each property can have an optional minimum value threshold.
     Example:
     "Swing Speed Increase" ≥ 10
 
+Skill bonus lines (including skills a server adds or renames) also count as item
+properties: they can be configured as properties themselves and appear in the property
+suggestion list.
+
+Property suggestion dropdowns are searchable (fuzzy search), and the rule editor shows a
+hint about the `$` regex syntax.
+
+### Regular-expression matching
+
+Prefix an entry with `$` to match it as a **case-insensitive regular expression** instead
+of literally. This works for:
+
+- Item names
+- Properties
+- Disqualifying properties (Exclude Negatives)
+- Required rarities
+
+For example, `$ring of` matches any item whose name contains "ring of". The `$` itself is
+not part of the pattern; the remainder is used verbatim, so escapes such as `\d` work. Regex
+matching is unanchored unless you add `^` / `$`, and an invalid pattern simply never matches.
+Entries without the `$` prefix keep matching literally.
+
 ### Accept Extra Properties
 
 The Allow Extra Properties toggle determines whether the item is allowed to have additional properties beyond the ones listed.
 
     ✅ On: Item must match your listed properties, but can also have extras.
 
-    ❌ Off: Item must exactly match only the listed properties.
+    ❌ Off: Item must exactly match only the listed properties, with every recognized property at or above its configured minimum value.
 
 ## Exclude Negatives
 
@@ -114,6 +136,8 @@ Includes:
 
     Edit Property Lists
 
+    Searchable property suggestion dropdowns
+
     Import / Export settings
 
     Custom hue selectors
@@ -136,7 +160,7 @@ The system supports configurable property categories, allowing compatibility wit
 
 Editable categories:
 
-    Regular stats (e.g. "Hit Chance Increase")
+    Regular stats (e.g. "Hit Chance Increase", "Gargoyles Only")
 
     Slayers and Super Slayers
 
@@ -145,6 +169,8 @@ Editable categories:
     Negatives
 
     Rarities
+
+`Gargoyles Only` is included in the default Regular stats properties.
 
 Matching Engine Logic
 

@@ -22,14 +22,17 @@ page through the relevant data.
 
 - **Clilocs** — Browse the localized string table. Pick a language, then search or
   filter by cliloc ID or by text, with pagination for the large list.
-- **Hue View** — Browse every hue available in your UO install.
+- **Hue View** — Browse every hue available in your UO install. Hues above 3000 that exist
+  in the loaded hue file are valid and display as themselves in-game instead of falling back
+  to black.
 - **Art** — Browse static/item art graphics, with a **filter by name** box and a
   Go-to box for jumping to a specific graphic ID. A **Preview hue** box lets you see the
   art tinted in any hue (not saved), and a **View ItemData** button opens the graphic's
   full TileData (flags, weight, height, layer, animation ID, light index, etc.) in a
   separate window with a Copy ID button.
 - **Land** — Browse land (terrain) tiles.
-- **Gumps** — Browse gump art graphics.
+- **Gumps** — Browse gump art graphics. Custom/repacked gump archives may contain IDs above
+  `0xFFFF`; TazUO now loads them up to `0x12000` (matching UOFiddler's Gumps32).
 - **Textures** — Browse textures.
 - **Targeting entries** — The Art, Land and Texture tabs each have a **Target** button:
   target an object to jump straight to its art, land or texture entry. On the Texture tab you can
